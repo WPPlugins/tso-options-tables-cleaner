@@ -1,0 +1,3174 @@
+# TSO Options & Tables Cleaner - Catalan
+# Copyright (C) 2025 Tu Soporte Online
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TSO Options & Tables Cleaner 1.4.9\n"
+"POT-Creation-Date: 2026-11-28 20:23+0000\n"
+"PO-Revision-Date: 2026-11-28 20:23+0000\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: tso-options-tables-cleaner\n"
+
+#. Plugin header — Description (Plugins screen)
+msgid "Cleans wp_options, orphan metadata, revisions, and leftover plugin tables. Backup and table optimizer. UI: CA / ES / EN."
+msgstr "Neteja wp_options, metadades orfes, revisions i taules residuals de plugins. Còpia de seguretat i optimitzador de taules. Interfície: CA / ES / EN."
+
+#. Translation key: tab_cleanup
+msgid "🧹 General cleanup"
+msgstr "🧹 Neteja general"
+
+#. Translation key: tab_options
+msgid "⚙️ WP-OPTIONS"
+msgstr "⚙️ WP-OPTIONS"
+
+#. Translation key: tab_tables
+msgid "📦 Extra tables"
+msgstr "📦 Taules extra"
+
+#. Translation key: page_title
+msgid "🧹 TSO Options & Tables Cleaner"
+msgstr "🧹 TSO Options & Tables Cleaner"
+
+#. Translation key: stat_autoload
+msgid "Total autoload"
+msgstr "Autoload total"
+
+#. Translation key: stat_transients_expired
+msgid "Expired transients"
+msgstr "Transients expirats"
+
+#. Translation key: stat_transients_total
+msgid "Total transients"
+msgstr "Transients totals"
+
+#. Translation key: stat_revisions
+msgid "Revisions"
+msgstr "Revisions"
+
+#. Translation key: stat_trash
+msgid "Trash posts"
+msgstr "Posts paperera"
+
+#. Translation key: stat_spam
+msgid "Spam"
+msgstr "Spam"
+
+#. Translation key: stat_orphan_meta
+msgid "Orphan metadata"
+msgstr "Metadades orfes"
+
+#. Translation key: action_optimize
+msgid "Optimize fragmented tables"
+msgstr "Optimitzar taules fragmentades"
+
+#. Translation key: action_optimize_desc
+msgid "Defragments and rebuilds all fragmented database tables (WordPress core and plugin tables). Improves SQL query performance."
+msgstr "Desfragmenta i reconstrueix totes les taules fragmentades de la base de dades (core de WordPress i taules de plugins). Millora el rendiment de les consultes SQL."
+
+#. Translation key: action_optimize_btn
+msgid "🔧 Optimize fragmented tables"
+msgstr "🔧 Optimitzar taules fragmentades"
+
+#. Translation key: action_optimize_tag
+msgid "ℹ️ Maintenance"
+msgstr "ℹ️ Manteniment"
+
+#. Translation key: action_optimize_confirm
+msgid "Run OPTIMIZE TABLE on core and fragmented tables? This can lock tables briefly."
+msgstr "Executar OPTIMIZE TABLE a les taules core i fragmentades? Pot bloquejar les taules uns instants."
+
+#. Translation key: schedule_optimize_hint_kb
+#, php-format
+msgid "%s KB fragmented (InnoDB hint)"
+msgstr "%s KB fragmentats (pista InnoDB DATA_FREE)"
+
+#. Translation key: schedule_optimize_hint_none
+msgid "Maintenance — optimizes core and fragmented tables"
+msgstr "Manteniment — optimitza taules core i fragmentades"
+
+#. Translation key: filter_search_ph
+msgid "🔍 Search option..."
+msgstr "🔍 Cercar opció..."
+
+#. Translation key: filter_btn
+msgid "Filter"
+msgstr "Filtrar"
+
+#. Translation key: filter_clear
+msgid "✕ Clear"
+msgstr "✕ Netejar"
+
+#. Translation key: filter_all_groups
+msgid "All groups"
+msgstr "Tots els grups"
+
+#. Translation key: filter_autoload_all
+msgid "Autoload: all"
+msgstr "Autoload: tots"
+
+#. Translation key: filter_safety_all
+msgid "Safety: all"
+msgstr "Seguretat: tots"
+
+#. Translation key: opt_inactive
+msgid "✅ Inactive plugin (cleanable)"
+msgstr "✅ Plugin inactiu (netejable)"
+
+#. Translation key: opt_active
+msgid "⚠️ Active plugin"
+msgstr "⚠️ Plugin actiu"
+
+#. Translation key: opt_unknown
+msgid "❓ Unknown"
+msgstr "❓ Desconegut"
+
+#. Translation key: opt_core
+msgid "🔒 WP Core"
+msgstr "🔒 Core WP"
+
+#. Translation key: opt_sort_alpha
+msgid "A → Z"
+msgstr "A → Z"
+
+#. Translation key: opt_sort_size
+msgid "Size ↓"
+msgstr "Mida ↓"
+
+#. Translation key: col_name
+msgid "Option name"
+msgstr "Nom de l'opció"
+
+#. Translation key: col_size_label
+msgid "Size"
+msgstr "Mida"
+
+#. Translation key: col_autoload_label
+msgid "Autoload"
+msgstr "Autoload"
+
+#. Translation key: col_actions
+msgid "Actions"
+msgstr "Accions"
+
+#. Translation key: btn_search
+msgid "🔍 Search"
+msgstr "🔍 Cercar"
+
+#. Translation key: btn_assign
+msgid "Assign"
+msgstr "Assignar"
+
+#. Translation key: btn_reassign
+msgid "✏️ Reassign"
+msgstr "✏️ Reassignar"
+
+#. Translation key: btn_autoload_off
+msgid "🔇 Autoload off"
+msgstr "🔇 Autoload off"
+
+#. Translation key: btn_autoload_off_tip
+msgid "Disable autoload: this option will not be loaded automatically on every page, freeing memory."
+msgstr "Desactivar l'autoload: aquesta opció no es carregarà automàticament en cada pàgina, alliberant memòria."
+
+#. Translation key: badge_manual
+msgid "manual"
+msgstr "manual"
+
+#. Translation key: select_all_title
+msgid "Select all"
+msgstr "Seleccionar totes"
+
+#. Translation key: lbl_autoload_kb
+msgid "Autoload: "
+msgstr "Autoload: "
+
+#. Translation key: lbl_total_options
+msgid "Total options: "
+msgstr "Total opcions: "
+
+#. Translation key: lbl_entries
+msgid " options · "
+msgstr " opcions · "
+
+#. Translation key: lbl_showing
+msgid "Showing "
+msgstr "Mostrant "
+
+#. Translation key: lbl_showing_mid
+msgid " options. 🔒 WP Core = not deletable · ⚠️ Inactive = safe to delete · ✅ Active = plugin will regenerate it"
+msgstr " opcions. 🔒 Core WP = no eliminable · ⚠️ Inactiu = segur d'eliminar · ✅ Actiu = el plugin el regenerarà"
+
+#. Translation key: lbl_selected_zero
+msgid "0 selected"
+msgstr "0 seleccionades"
+
+#. Translation key: tables_title
+msgid "📊 Extra tables summary"
+msgstr "📊 Resum de taules extra"
+
+#. Translation key: tables_list
+msgid "📋 Extra tables list"
+msgstr "📋 Llistat de taules extra"
+
+#. Translation key: stat_tables_extra
+msgid "Extra tables"
+msgstr "Taules extra"
+
+#. Translation key: stat_tables_size
+msgid "Total extra size"
+msgstr "Mida total extra"
+
+#. Translation key: col_table
+msgid "Table"
+msgstr "Taula"
+
+#. Translation key: col_detected
+msgid "Detected plugin"
+msgstr "Plugin detectat"
+
+#. Translation key: col_status
+msgid "Status"
+msgstr "Estat"
+
+#. Translation key: col_action_table
+msgid "Action"
+msgstr "Acció"
+
+#. Translation key: tables_desc
+msgid "Tables that do not belong to WordPress core. Leftovers from plugins you have fully removed may be deletable when Status and Usage estimate indicate it. If the plugin folder still exists under wp-content/plugins and the plugin is only deactivated, dropping its tables here is not allowed."
+msgstr "Taules que no pertanyen al nucli de WordPress. Els residus d’un plugin que hagis eliminat del tot poden ser esborrables quan Estat i Ús estimat ho indiquin. Si la carpeta del plugin encara és a wp-content/plugins i només està desactivat, aquí no es permet fer DROP d’aquestes taules."
+
+#. Translation key: tables_empty
+msgid "No extra tables detected"
+msgstr "Cap taula extra detectada"
+
+#. Translation key: tables_empty_desc
+msgid "The database has no plugin table residues."
+msgstr "La base de dades no té residus de taules de plugins."
+
+#. Translation key: tables_selected
+msgid " selected"
+msgstr " seleccionades"
+
+#. Translation key: tables_bulk_delete
+msgid "🗑️ Delete selected"
+msgstr "🗑️ Eliminar seleccionades"
+
+#. Translation key: tables_export_drop_sql
+msgid "🧾 Export DROP SQL"
+msgstr "🧾 Exportar DROP SQL"
+
+#. Translation key: tables_export_invalid
+msgid "No valid tables selected for SQL export."
+msgstr "No hi ha taules vàlides seleccionades per exportar l'SQL."
+
+#. Translation key: tables_usage_estimate
+msgid "Usage estimate"
+msgstr "Estimació d'ús"
+
+#. Translation key: tables_rows
+msgid "Rows"
+msgstr "Files"
+
+#. Translation key: tables_usage_in_use
+msgid "In use"
+msgstr "En ús"
+
+#. Translation key: tables_usage_in_use_desc
+msgid "Linked to an active plugin or updated recently."
+msgstr "Vinculada a un plugin actiu o actualitzada recentment."
+
+#. Translation key: tables_usage_not_in_use
+msgid "Not in use"
+msgstr "No en ús"
+
+#. Translation key: tables_usage_not_in_use_desc
+msgid "No active signals detected. Check the Status column to see whether the plugin still exists."
+msgstr "No s'han detectat senyals d'ús actiu. Mira la columna Estat per saber si el plugin encara existeix."
+
+#. Translation key: assign_title
+msgid "➕ Assign option to a plugin"
+msgstr "➕ Assignar opció a un plugin"
+
+#. Translation key: assign_existing
+msgid "Add to existing group"
+msgstr "Afegir a un grup existent"
+
+#. Translation key: assign_select_ph
+msgid "-- Select a group --"
+msgstr "-- Selecciona un grup --"
+
+#. Translation key: assign_save_existing
+msgid "Assign to group"
+msgstr "Assignar al grup"
+
+#. Translation key: assign_new
+msgid "Create a new group"
+msgstr "Crear un grup nou"
+
+#. Translation key: assign_new_ph
+msgid "Plugin or group name..."
+msgstr "Nom del plugin o grup..."
+
+#. Translation key: assign_save_new
+msgid "Create and assign"
+msgstr "Crear i assignar"
+
+#. Translation key: js_confirm_delete
+msgid "DELETE: "
+msgstr "ELIMINAR: "
+
+#. Translation key: js_confirm_delete_active
+msgid "⚠️ WARNING: the plugin is ACTIVE.\\nDeleting this option may affect the plugin.\\n\\nDelete: "
+msgstr "⚠️ ATENCIÓ: el plugin és ACTIU.\\nEliminar l'opció pot afectar el funcionament del plugin.\\n\\nEliminar: "
+
+#. Translation key: js_confirm_table
+msgid "⛔ DELETE TABLE "
+msgstr "⛔ ELIMINAR TAULA "
+
+#. Translation key: js_confirm_irreversible
+msgid "\\nTHIS ACTION IS IRREVERSIBLE."
+msgstr "\\nAQUESTA ACCIÓ ÉS IRREVERSIBLE."
+
+#. Translation key: js_confirm_bulk_pre
+msgid "⛔ DELETE "
+msgstr "⛔ ELIMINAR "
+
+#. Translation key: js_confirm_bulk_post
+msgid " table(s)?\\n\\nTHIS ACTION IS IRREVERSIBLE."
+msgstr " taula(es)?\\n\\nAQUESTA ACCIÓ ÉS IRREVERSIBLE."
+
+#. Translation key: footer_cache
+msgid "Remember to do <strong>LiteSpeed Cache → Purge All</strong> (or clear your cache plugin) after any cleanup. Always make a <strong>backup</strong> first."
+msgstr "Recorda fer <strong>LiteSpeed Cache → Purge All</strong> (o buidar la caché del teu plugin) després de qualsevol neteja. Fes sempre <strong>backup</strong> abans."
+
+#. Translation key: status_active
+msgid "✅ Active"
+msgstr "✅ Actiu"
+
+#. Translation key: status_inactive
+msgid "⚠️ Inactive"
+msgstr "⚠️ Inactiu"
+
+#. Translation key: act_all_transients_title
+msgid "All transients"
+msgstr "Tots els transients"
+
+#. Translation key: act_revisions_title
+msgid "Post revisions"
+msgstr "Revisions de posts"
+
+#. Translation key: act_old_revisions_title
+msgid "Old post revisions"
+msgstr "Revisions antigues de posts"
+
+#. Translation key: act_auto_drafts_title
+msgid "Auto drafts"
+msgstr "Auto-esborranys"
+
+#. Translation key: act_trashed_posts_title
+msgid "Trashed posts"
+msgstr "Posts a la paperera"
+
+#. Translation key: act_old_trashed_posts_title
+msgid "Old trashed posts"
+msgstr "Posts antics de la paperera"
+
+#. Translation key: act_spam_comments_title
+msgid "Spam comments"
+msgstr "Comentaris spam"
+
+#. Translation key: act_trashed_comments_title
+msgid "Trashed comments"
+msgstr "Comentaris a la paperera"
+
+#. Translation key: act_old_trashed_comments_title
+msgid "Old trashed comments"
+msgstr "Comentaris antics de la paperera"
+
+#. Translation key: act_orphan_postmeta_title
+msgid "Orphan postmeta"
+msgstr "Postmeta orfe"
+
+#. Translation key: act_orphan_commentmeta_title
+msgid "Orphan commentmeta"
+msgstr "Commentmeta orfe"
+
+#. Translation key: act_orphan_usermeta_title
+msgid "Orphan usermeta"
+msgstr "Usermeta orfe"
+
+#. Translation key: act_orphan_termmeta_title
+msgid "Orphan termmeta"
+msgstr "Termmeta orfe"
+
+#. Translation key: risk_safe_label
+msgid "🟢 Safe"
+msgstr "🟢 Segur"
+
+#. Translation key: risk_caution_label
+msgid "🟡 Caution"
+msgstr "🟡 Precaució"
+
+#. Translation key: act_expired_transients_desc
+msgid "Transients that have passed their expiry date. They can be deleted with no risk."
+msgstr "Transients que ja han passat la seva data de caducitat. Es poden eliminar sense cap risc."
+
+#. Translation key: act_all_transients_desc
+msgid "All transients, including active ones. WordPress and plugins will regenerate them automatically."
+msgstr "Tots els transients, inclosos els actius. WordPress i els plugins els regeneraran sols."
+
+#. Translation key: act_revisions_desc
+msgid "History of previous versions of posts. Once deleted, old versions cannot be recovered."
+msgstr "Historial de versions anteriors dels posts. Un cop eliminades no podràs recuperar versions antigues."
+
+#. Translation key: act_old_revisions_desc
+msgid "Only revisions older than the configured number of days will be deleted."
+msgstr "Només s'eliminaran les revisions més antigues que el nombre de dies configurat."
+
+#. Translation key: act_auto_drafts_desc
+msgid "Drafts created automatically by WordPress. They can be deleted safely."
+msgstr "Esborranys creats automàticament per WordPress. Es poden eliminar sense risc."
+
+#. Translation key: act_trashed_posts_desc
+msgid "Posts, pages and CPTs in the WordPress trash."
+msgstr "Posts, pàgines i CPTs a la paperera de WordPress."
+
+#. Translation key: act_old_trashed_posts_desc
+msgid "Only posts, pages and CPTs that have stayed in the trash longer than the configured number of days will be deleted."
+msgstr "Només s'eliminaran els posts, pàgines i CPTs que portin a la paperera més temps que el nombre de dies configurat."
+
+#. Translation key: act_spam_comments_desc
+msgid "Comments marked as spam by Akismet or manually."
+msgstr "Comentaris marcats com a spam per Akismet o manualment."
+
+#. Translation key: act_trashed_comments_desc
+msgid "Comments that have been deleted and are in the trash."
+msgstr "Comentaris que han estat eliminats i estan a la paperera."
+
+#. Translation key: act_old_trashed_comments_desc
+msgid "Only comments that have stayed in the trash longer than the configured number of days will be deleted."
+msgstr "Només s'eliminaran els comentaris que portin a la paperera més temps que el nombre de dies configurat."
+
+#. Translation key: act_orphan_postmeta_desc
+msgid "wp_postmeta records pointing to posts that no longer exist."
+msgstr "Metadades de wp_postmeta que apunten a posts que ja no existeixen."
+
+#. Translation key: act_orphan_commentmeta_desc
+msgid "wp_commentmeta records pointing to comments that no longer exist."
+msgstr "Metadades de wp_commentmeta que apunten a comentaris que no existeixen."
+
+#. Translation key: act_orphan_usermeta_desc
+msgid "wp_usermeta records pointing to users that no longer exist."
+msgstr "Metadades de wp_usermeta que apunten a usuaris que no existeixen."
+
+#. Translation key: act_orphan_termmeta_desc
+msgid "wp_termmeta records pointing to terms/categories that no longer exist."
+msgstr "Metadades de wp_termmeta que apunten a termes/categories que no existeixen."
+
+#. Translation key: act_expired_transients_confirm
+msgid "Delete expired transients?"
+msgstr "Eliminar els transients expirats?"
+
+#. Translation key: act_all_transients_confirm
+msgid "Delete ALL transients? They will be regenerated automatically."
+msgstr "Eliminar TOTS els transients? Es regeneraran automàticament."
+
+#. Translation key: act_revisions_confirm
+msgid "Delete revisions? You will not be able to recover previous versions."
+msgstr "Eliminar les revisions? No podràs recuperar versions anteriors."
+
+#. Translation key: act_old_revisions_confirm
+msgid "Delete old revisions?"
+msgstr "Eliminar les revisions antigues?"
+
+#. Translation key: act_auto_drafts_confirm
+msgid "Delete auto drafts?"
+msgstr "Eliminar els esborranys automàtics?"
+
+#. Translation key: act_trashed_posts_confirm
+msgid "Empty the posts trash?"
+msgstr "Buidar la paperera de posts?"
+
+#. Translation key: act_old_trashed_posts_confirm
+msgid "Delete old trashed posts?"
+msgstr "Eliminar els posts antics de la paperera?"
+
+#. Translation key: act_spam_comments_confirm
+msgid "Delete spam comments?"
+msgstr "Eliminar els comentaris spam?"
+
+#. Translation key: act_trashed_comments_confirm
+msgid "Empty the comments trash?"
+msgstr "Buidar la paperera de comentaris?"
+
+#. Translation key: act_old_trashed_comments_confirm
+msgid "Delete old trashed comments?"
+msgstr "Eliminar els comentaris antics de la paperera?"
+
+#. Translation key: act_orphan_postmeta_confirm
+msgid "Delete orphan post metadata?"
+msgstr "Eliminar metadades orfes de posts?"
+
+#. Translation key: act_orphan_commentmeta_confirm
+msgid "Delete orphan comment metadata?"
+msgstr "Eliminar metadades orfes de comentaris?"
+
+#. Translation key: act_orphan_usermeta_confirm
+msgid "Delete orphan user metadata?"
+msgstr "Eliminar metadades orfes d'usuaris?"
+
+#. Translation key: act_orphan_termmeta_confirm
+msgid "Delete orphan term metadata?"
+msgstr "Eliminar metadades orfes de categories?"
+
+#. Translation key: auto_clean_title
+msgid "⏰ Scheduled automatic cleanup"
+msgstr "⏰ Neteja automàtica programada"
+
+#. Translation key: auto_clean_enable
+msgid "Enable automatic cleanup"
+msgstr "Activar neteja automàtica"
+
+#. Translation key: auto_clean_freq
+msgid "Frequency:"
+msgstr "Freqüència:"
+
+#. Translation key: auto_clean_daily
+msgid "Daily"
+msgstr "Diàriament"
+
+#. Translation key: auto_clean_weekly
+msgid "Weekly"
+msgstr "Setmanalment"
+
+#. Translation key: auto_clean_monthly
+msgid "Monthly"
+msgstr "Mensualment"
+
+#. Translation key: auto_clean_actions
+msgid "Actions to run:"
+msgstr "Accions a executar:"
+
+#. Translation key: cleanup_older_than_days
+msgid "Older than (days):"
+msgstr "Més antic que (dies):"
+
+#. Translation key: cleanup_older_than
+msgid "Older than"
+msgstr "Més antic que"
+
+#. Translation key: cleanup_days
+msgid "days"
+msgstr "dies"
+
+#. Translation key: auto_clean_email
+msgid "Send notification email to "
+msgstr "Enviar notificació per email a "
+
+#. Translation key: auto_clean_save
+msgid "Save settings"
+msgstr "Desar configuració"
+
+#. Translation key: auto_clean_last
+msgid "Last run"
+msgstr "Última execució"
+
+#. Translation key: auto_clean_next
+msgid "Next"
+msgstr "Pròxima"
+
+#. Translation key: auto_clean_none
+msgid "Not scheduled"
+msgstr "No programada"
+
+#. Translation key: auto_clean_saved_ok
+msgid "Saved. Next: "
+msgstr "Desat. Pròxima: "
+
+#. Translation key: auto_clean_saved_off
+msgid "Saved (disabled)"
+msgstr "Desat (desactivat)"
+
+#. Translation key: auto_clean_act_comments
+msgid "Deleted comments"
+msgstr "Comentaris eliminats"
+
+#. Translation key: auto_saved_label
+msgid "🧹 Total freed"
+msgstr "🧹 Total alliberat"
+
+#. Translation key: map_uninstalled
+msgid "(uninstalled)"
+msgstr "(desinstal·lat)"
+
+#. Translation key: map_notice_count
+msgid "wp_options key(s) pending confirmation"
+msgstr "clau(s) de wp_options pendents de confirmació"
+
+#. Translation key: map_notice_review
+msgid "Review now →"
+msgstr "Revisar ara →"
+
+#. Translation key: map_orphan_keys
+msgid "orphan entries removed from options map"
+msgstr "entrades orfes eliminades del mapa d'opcions"
+
+#. Translation key: map_orphan_tables
+msgid "orphan entries removed from tables map"
+msgstr "entrades orfes eliminades del mapa de taules"
+
+#. Translation key: map_pending_title
+msgid "key(s) pending confirmation"
+msgstr "clau(s) pendents de confirmació"
+
+#. Translation key: map_pending_desc
+msgid "Detected during bulk updates. Confirm which plugin they belong to."
+msgstr "Detectades durant actualitzacions massives. Confirma a quin plugin pertanyen."
+
+#. Translation key: map_pending_review
+msgid "✅ Review"
+msgstr "✅ Revisar"
+
+#. Translation key: map_pending_dismiss
+msgid "✕ Dismiss all"
+msgstr "✕ Descartar totes"
+
+#. Translation key: map_pending_dismiss_confirm
+msgid "Dismiss all pending keys?"
+msgstr "Descartar totes les claus pendents?"
+
+#. Translation key: map_pending_select
+msgid "Choose plugin"
+msgstr "Triar plugin"
+
+#. Translation key: map_pending_confirm
+msgid "✅ Confirm"
+msgstr "✅ Confirmar"
+
+#. Translation key: map_retro_btn
+msgid "🔍 Scan existing plugins"
+msgstr "🔍 Escanejar plugins existents"
+
+#. Translation key: map_retro_scanning
+msgid "⏳ Scanning..."
+msgstr "⏳ Escanejant..."
+
+#. Translation key: map_retro_done
+msgid "Scan completed"
+msgstr "Escaneig completat"
+
+#. Translation key: btn_no_clean
+msgid "✅ Nothing to clean"
+msgstr "✅ No cal netejar"
+
+#. Translation key: lbl_zero_clean
+msgid " — already clean"
+msgstr " — ja net"
+
+#. Translation key: lbl_entries2
+msgid " entries"
+msgstr " entrades"
+
+#. Translation key: lbl_transients_group
+msgid "Transients / Temporary"
+msgstr "Transients / Temporals"
+
+#. Translation key: lbl_transients_count
+msgid " entries · "
+msgstr " entrades · "
+
+#. Translation key: lbl_footer_info
+msgid "🟢 Safe: no risk &nbsp;·&nbsp; 🟡 Caution: review first &nbsp;·&nbsp; Make a <strong>backup</strong> before any bulk cleanup. Do <strong>LiteSpeed Purge All</strong> afterwards."
+msgstr "🟢 Segur: sense risc &nbsp;·&nbsp; 🟡 Precaució: revisa abans &nbsp;·&nbsp; Fes <strong>backup</strong> abans de qualsevol neteja massiva. Fes <strong>LiteSpeed Purge All</strong> després."
+
+#. Translation key: trans_expired
+msgid "⌛ expired"
+msgstr "⌛ expirat"
+
+#. Translation key: trans_timeout
+msgid "⏳ timeout"
+msgstr "⏳ timeout"
+
+#. Translation key: trans_value
+msgid "♾️ value"
+msgstr "♾️ valor"
+
+#. Translation key: lbl_view
+msgid "View"
+msgstr "Veure"
+
+#. Translation key: lbl_no_plugin
+msgid "No plugin detected"
+msgstr "Sense plugin detectat"
+
+#. Translation key: status_not_installed
+msgid "✕ Not installed"
+msgstr "✕ No instal·lat"
+
+#. Translation key: tab_history
+msgid "📅 History"
+msgstr "📅 Historial"
+
+#. Translation key: tab_cron
+msgid "⏱️ CRON"
+msgstr "⏱️ CRON"
+
+#. Translation key: hist_page_title
+msgid "📅 Plugin and theme history"
+msgstr "📅 Historial de plugins i temes"
+
+#. Translation key: hist_desc
+msgid "Event log of plugins and themes since TSO Options & Tables Cleaner was installed. Previous actions are shown in the \"Current status\" section."
+msgstr "Registre d'esdeveniments de plugins i temes des de la instal·lació de TSO Options & Tables Cleaner. Les accions anteriors es mostren a la secció «Estat actual»."
+
+#. Translation key: hist_filter_all
+msgid "All"
+msgstr "Tot"
+
+#. Translation key: hist_filter_plugins
+msgid "Plugins"
+msgstr "Plugins"
+
+#. Translation key: hist_filter_themes
+msgid "Themes"
+msgstr "Temes"
+
+#. Translation key: hist_filter_action_all
+msgid "All actions"
+msgstr "Totes les accions"
+
+#. Translation key: hist_filter_action_activated
+msgid "✅ Activated"
+msgstr "✅ Activats"
+
+#. Translation key: hist_filter_action_deactivated
+msgid "⚠️ Deactivated"
+msgstr "⚠️ Desactivats"
+
+#. Translation key: hist_filter_action_installed
+msgid "📥 Installed"
+msgstr "📥 Instal·lats"
+
+#. Translation key: hist_filter_action_updated
+msgid "🔄 Updated"
+msgstr "🔄 Actualitzats"
+
+#. Translation key: hist_filter_action_deleted
+msgid "🗑️ Deleted"
+msgstr "🗑️ Eliminats"
+
+#. Translation key: hist_col_date
+msgid "Date and time"
+msgstr "Data i hora"
+
+#. Translation key: hist_col_type
+msgid "Type"
+msgstr "Tipus"
+
+#. Translation key: hist_col_name
+msgid "Name"
+msgstr "Nom"
+
+#. Translation key: hist_col_file
+msgid "File / Slug"
+msgstr "Fitxer / Slug"
+
+#. Translation key: hist_col_details
+msgid "Details"
+msgstr "Detalls"
+
+#. Translation key: hist_filter_action_keys_mapped
+msgid "🔑 New wp_options keys"
+msgstr "🔑 Noves claus wp_options"
+
+#. Translation key: hist_filter_action_tables_mapped
+msgid "📊 New database tables"
+msgstr "📊 Noves taules de la base de dades"
+
+#. Translation key: hist_action_keys_mapped
+msgid "New wp_options keys"
+msgstr "Noves claus wp_options"
+
+#. Translation key: hist_action_tables_mapped
+msgid "New database tables"
+msgstr "Noves taules"
+
+#. Translation key: hist_detail_keys_heading
+#, php-format
+msgid "New wp_options keys (%d)"
+msgstr "Noves claus wp_options (%d)"
+
+#. Translation key: hist_detail_tables_heading
+#, php-format
+msgid "New tables (%d)"
+msgstr "Noves taules (%d)"
+
+#. Translation key: hist_detail_more
+#, php-format
+msgid "… +%d more"
+msgstr "… +%d més"
+
+#. Translation key: hist_empty
+msgid "No events recorded yet."
+msgstr "Encara no hi ha cap event registrat."
+
+#. Translation key: hist_empty_desc
+msgid "From now on, every activation, deactivation, installation, update or deletion of plugins and themes will be recorded here."
+msgstr "A partir d'ara, cada activació, desactivació, instal·lació, actualització o eliminació de plugins i temes quedarà registrada aquí."
+
+#. Translation key: hist_clear_btn
+msgid "🗑️ Clear history"
+msgstr "🗑️ Esborrar historial"
+
+#. Translation key: hist_clear_confirm
+msgid "Clear all history? This action cannot be undone."
+msgstr "Esborrar tot l'historial? Aquesta acció no es pot desfer."
+
+#. Translation key: hist_cleared
+msgid "History cleared."
+msgstr "Historial esborrat."
+
+#. Translation key: hist_section_log
+msgid "📋 Activity log"
+msgstr "📋 Registre d'activitat"
+
+#. Translation key: hist_section_current
+msgid "🔌 Current plugin and theme status"
+msgstr "🔌 Estat actual de plugins i temes"
+
+#. Translation key: hist_current_desc
+msgid "Snapshot of all installed plugins and themes, with file date as installation reference."
+msgstr "Estat instantani de tots els plugins i temes instal·lats, amb la data del fitxer com a referència d'instal·lació."
+
+#. Translation key: hist_col_version
+msgid "Version"
+msgstr "Versió"
+
+#. Translation key: hist_col_file_date
+msgid "File date (approx. install)"
+msgstr "Data fitxer (instal·lació aprox.)"
+
+#. Translation key: hist_theme_active
+msgid "🎨 Active theme"
+msgstr "🎨 Tema actiu"
+
+#. Translation key: hist_theme_inactive
+msgid "🖼️ Installed theme"
+msgstr "🖼️ Tema instal·lat"
+
+#. Translation key: hist_total_events
+msgid "Recorded events"
+msgstr "Esdeveniments registrats"
+
+#. Translation key: hist_search_ph
+msgid "🔍 Search by name..."
+msgstr "🔍 Cercar per nom..."
+
+#. Translation key: hist_action_activated
+msgid "Activated"
+msgstr "Activat"
+
+#. Translation key: hist_action_deactivated
+msgid "Deactivated"
+msgstr "Desactivat"
+
+#. Translation key: hist_action_installed
+msgid "Installed"
+msgstr "Instal·lat"
+
+#. Translation key: hist_action_updated
+msgid "Updated"
+msgstr "Actualitzat"
+
+#. Translation key: hist_action_deleted
+msgid "Deleted"
+msgstr "Eliminat"
+
+#. Translation key: hist_type_plugin
+msgid "Plugin"
+msgstr "Plugin"
+
+#. Translation key: hist_type_theme
+msgid "Theme"
+msgstr "Tema"
+
+#. Translation key: hist_recently_deactivated
+msgid "⌚ Recently deactivated (WordPress)"
+msgstr "⌚ Desactivats recentment (WordPress)"
+
+#. Translation key: hist_recently_desc
+msgid "Plugins recently deactivated as recorded by WordPress (recently_activated)."
+msgstr "Plugins desactivats recentment registrats per WordPress (recently_activated)."
+
+#. Privacy policy plugin name
+msgid "TSO Options & Tables Cleaner"
+msgstr "TSO Options & Tables Cleaner"
+
+#. Privacy policy paragraph 1
+msgid "This plugin stores one administrator preference: the interface language (Catalan, Spanish, or English). It is saved as user metadata (<code>wp_usermeta</code>, key: <code>tso_ui_lang</code>) only for the user who selected the language. No data is sent to external servers."
+msgstr "Aquest plugin emmagatzema una única preferència de l'administrador: la llengua de la interfície (català, castellà o anglès). Es desa com a metadada d'usuari (<code>wp_usermeta</code>, clau: <code>tso_ui_lang</code>) únicament per a l'usuari que ha seleccionat l'idioma. No s'envia cap dada a servidors externs."
+
+#. Privacy policy paragraph 2
+msgid "If you use the Backup tab, generated SQL files are stored locally under your uploads directory (typically <code>wp-content/uploads/tso-options-tables-cleaner/backups/</code>) and are not transmitted to third-party services. Uninstalling the plugin removes that uploads folder (download backups first if you need to keep them)."
+msgstr "Si s'utilitza la pestanya Backup, els fitxers SQL generats s'emmagatzemen localment al directori de pujades (habitualment <code>wp-content/uploads/tso-options-tables-cleaner/backups/</code>) i no es transmeten a cap servei de tercers. En desinstal·lar el plugin s'elimina aquesta carpeta d'uploads (descarrega abans els backups que vulguis conservar)."
+
+msgid "Invalid table name."
+msgstr "Nom de taula no vàlid."
+
+msgid "💾 Database backup"
+msgstr "💾 Copia de seguretat"
+
+#. Autoload diagnosis remainder row (mostly transient autoload bytes).
+msgid "Transients (temporals)"
+msgstr "Transients (temporals)"
+
+#. Autoload diagnosis remainder row fallback when remainder is not mostly transients.
+msgid "Other autoload options"
+msgstr "Altres opcions d'autoload"
+
+#. Autoload diagnosis panel title
+msgid "📊 Autoload Diagnosis"
+msgstr "📊 Diagnòstic d'autoload"
+
+#. Autoload diagnosis subtitle
+msgid "Which entries make up the total?"
+msgstr "Quines entrades componen el total?"
+
+#. Autoload diagnosis analyzed count; %d: number of entries in sample
+#, php-format
+msgid "%d entries analyzed"
+msgstr "%d entrades analitzades"
+
+#. Autoload diagnosis footer tip
+msgid "Tip: options shown in red or orange are priority candidates for disabling autoload or deleting."
+msgstr "Consell: les opcions en vermell o taronja són candidates prioritàries per desactivar autoload o eliminar."
+
+#. Autoload diagnosis: note inside expandable “remainder” row (transients / options outside top list). %d: top-N sample size.
+#, php-format
+msgid "No per-option breakdown here: this bucket estimates autoload volume not listed above—typically autoloaded transients and options smaller than the top %d ranked entries."
+msgstr "Aquí no hi ha desglossament per opció: aquest bloc estima el volum d'autoload que no apareix a dalt—sovint transients amb autoload i opcions més petites que les %d entrades classificades."
+
+#. WP-Cron custom schedule (monthly) display label.
+msgid "Once monthly"
+msgstr "Un cop al mes"
+
+#. translators: %s: table name
+#, php-format
+msgid "Invalid table for backup: %s"
+msgstr "Taula no vàlida per al backup: %s"
+
+#. translators: %s: table name
+#, php-format
+msgid "Could not read the table structure for %s."
+msgstr "No s'ha pogut llegir l'estructura de la taula %s."
+
+msgid "Only SQL backups generated by this plugin can be restored from here."
+msgstr "Des d'aquí només es poden restaurar backups SQL generats per aquest plugin."
+
+msgid "Could not read the selected backup file."
+msgstr "No s'ha pogut llegir el fitxer de backup seleccionat."
+
+msgid "Table snapshot"
+msgstr "Snapshot de taula"
+
+msgid "Legacy full backup"
+msgstr "Backup complet antic"
+
+msgid "Full database"
+msgstr "Base de dades completa"
+
+msgid "External or unknown SQL file"
+msgstr "Fitxer SQL extern o desconegut"
+
+#. translators: %d: number of errors
+#, php-format
+msgid "Table snapshot restored with %d error(s)."
+msgstr "Snapshot de taula restaurat amb %d error(s)."
+
+msgid "Table snapshot restored successfully."
+msgstr "Snapshot de taula restaurat correctament."
+
+#. translators: %d: number of errors
+#, php-format
+msgid "Database restored with %d error(s)."
+msgstr "Base de dades restaurada amb %d error(s)."
+
+msgid "Database restored successfully."
+msgstr "Base de dades restaurada correctament."
+
+#. translators: %d: number of repaired characters
+#, php-format
+msgid "%d damaged percent sign(s) from a backup made by an older plugin version were repaired."
+msgstr "S'han reparat %d signe(s) de percentatge malmesos d'un backup creat amb una versió anterior del plugin."
+
+msgid "Deleting extra tables now creates an automatic table snapshot first."
+msgstr "Ara, en eliminar taules extra, primer es crea automàticament un snapshot de taula."
+
+msgid "Only backups generated by this plugin can be restored from this screen."
+msgstr "Des d'aquesta pantalla només es poden restaurar backups generats per aquest plugin."
+
+msgid "Tables included"
+msgstr "Taules incloses"
+
+msgid "Generated by this plugin"
+msgstr "Generat per aquest plugin"
+
+msgid "Restore unavailable"
+msgstr "Restauració no disponible"
+
+msgid "Entire database"
+msgstr "Tota la base de dades"
+
+#. translators: %s: comma-separated table names
+#, php-format
+msgid "This snapshot will restore only these tables: <strong>%s</strong>. Existing versions of these tables will be overwritten."
+msgstr "Aquest snapshot restaurarà només aquestes taules: <strong>%s</strong>. Se sobreescriuran les versions existents d'aquestes taules."
+
+msgid "Plugin sections"
+msgstr "Seccions del plugin"
+
+msgid "Runs OPTIMIZE TABLE only on tables with estimated free space (DATA_FREE). On InnoDB this is a hint, not guaranteed disk reclaim. Can lock tables briefly."
+msgstr "Executa OPTIMIZE TABLE només a les taules amb espai lliure estimat (DATA_FREE). A InnoDB és una pista, no garanteix recuperar espai al disc. Pot bloquejar taules breument."
+
+msgid "Maintenance — optimizes fragmented tables (DATA_FREE)"
+msgstr "Manteniment: optimitza les taules fragmentades (DATA_FREE)"
+
+msgid "Enable autoload: load this option on every page again."
+msgstr "Activar autoload: torna a carregar aquesta opció a cada pàgina."
+
+msgid "Only backups generated by this plugin can be restored from here."
+msgstr "Des d'aquí només es poden restaurar còpies generades per aquest plugin."
+
+msgid "Recent activity"
+msgstr "Activitat recent"
+
+msgid "MySQL reports recent writes, but the linked plugin is not installed or is inactive."
+msgstr "MySQL indica escriptures recents, però el plugin associat no està instal·lat o està inactiu."
+
+msgid "This plugin stores one administrator preference: the interface language (Catalan, Spanish, or English). It is saved as user metadata (<code>wp_usermeta</code>, key: <code>tso_options_tables_cleaner_ui_lang</code>) only for the user who selected the language. No data is sent to external servers."
+msgstr "Aquest plugin desa una única preferència de l'administrador: l'idioma de la interfície (català, castellà o anglès). Es desa com a metadada d'usuari (<code>wp_usermeta</code>, clau: <code>tso_options_tables_cleaner_ui_lang</code>) només per a l'usuari que ha triat l'idioma. No s'envien dades a servidors externs."
+
+msgid "You do not have permission to download backups."
+msgstr "No tens permís per descarregar còpies de seguretat."
+
+msgid "Invalid download link. Refresh the page and try again."
+msgstr "Enllaç de descàrrega no vàlid. Recarrega la pàgina i torna-ho a provar."
+
+msgid "Backup file not found."
+msgstr "No s'ha trobat el fitxer de la còpia de seguretat."
+
+#, php-format
+msgid "Table snapshot restored with %d error(s). Re-check Extra tables detection if needed."
+msgstr "Instantània de taules restaurada amb %d error(s). Revisa la detecció de Taules extra si cal."
+
+msgid "Table snapshot restored successfully. Re-check Extra tables detection if assignments look incomplete."
+msgstr "Instantània de taules restaurada correctament. Revisa la detecció de Taules extra si les assignacions semblen incompletes."
+
+msgid "Only comments that have stayed in the trash longer than the configured number of days will be deleted (uses trash time when known, otherwise the comment date)."
+msgstr "Només s'eliminaran els comentaris que portin a la paperera més temps que el nombre de dies configurat (usa la data d'enviament a la paperera si es coneix; si no, la data del comentari)."
+
+msgid "Runs OPTIMIZE TABLE only on tables that report free space (DATA_FREE). On InnoDB this is an estimate, not a guarantee of recovered disk. Can lock tables briefly."
+msgstr "Executa OPTIMIZE TABLE només a les taules que indiquen espai lliure (DATA_FREE). A InnoDB és una estimació, no garanteix recuperar espai al disc. Pot bloquejar taules breument."
+
+msgid "Run OPTIMIZE TABLE on fragmented tables only? This can lock tables briefly."
+msgstr "Executar OPTIMIZE TABLE només a les taules fragmentades? Pot bloquejar taules breument."
+
+msgid "Once daily (TSO Options & Tables Cleaner)"
+msgstr "Un cop al dia (TSO Options & Tables Cleaner)"
+
+msgid "Once weekly (TSO Options & Tables Cleaner)"
+msgstr "Un cop per setmana (TSO Options & Tables Cleaner)"
+
+msgid "Once monthly (TSO Options & Tables Cleaner)"
+msgstr "Un cop al mes (TSO Options & Tables Cleaner)"
+
+msgid "More plugins"
+msgstr "Més plugins"
+
+msgid "More free plugins and themes"
+msgstr "Més plugins i temes gratuïts"
+
+msgid "Free tools from Tu Soporte Online. Install from WordPress.org when available, or open a product that is already active."
+msgstr "Eines gratuïtes de Tu Soporte Online. Instal·la-les des de WordPress.org quan estiguin disponibles, o obre un producte que ja estigui actiu."
+
+msgid "Visit tusoporteonline.es/blog"
+msgstr "Visita tusoporteonline.es/blog"
+
+msgid "WordPress.org profile"
+msgstr "Perfil a WordPress.org"
+
+msgid "On WordPress.org"
+msgstr "A WordPress.org"
+
+msgid "Swiss Knife"
+msgstr "Swiss Knife"
+
+msgid "Options & Tables Cleaner"
+msgstr "Options & Tables Cleaner"
+
+msgid "Link Inspector"
+msgstr "Link Inspector"
+
+msgid "Stack Inspector"
+msgstr "Stack Inspector"
+
+msgid "Login Organizer"
+msgstr "Login Organizer"
+
+msgid "Image Master"
+msgstr "Image Master"
+
+msgid "Active"
+msgstr "Actiu"
+
+msgid "View on WordPress.org"
+msgstr "Veure a WordPress.org"
+
+msgid "Other TSO products (not on WordPress.org)"
+msgstr "Altres productes TSO (no a WordPress.org)"
+
+msgid "These are distributed outside the WordPress.org plugin directory."
+msgstr "Aquests es distribueixen fora del directori de plugins de WordPress.org."
+
+msgid "Admin Notices"
+msgstr "Admin Notices"
+
+msgid "RSS Noticias"
+msgstr "RSS Notícies"
+
+msgid "Tabs Widget"
+msgstr "Widget de pestanyes"
+
+msgid "Tabla Liga"
+msgstr "Taula Lliga"
+
+msgid "TSO Blog (theme)"
+msgstr "TSO Blog (tema)"
+
+msgid "Widget / block — no admin settings page."
+msgstr "Widget / bloc — sense pàgina de configuració."
+
+msgid "Widget / shortcode — no admin settings page."
+msgstr "Widget / shortcode — sense pàgina de configuració."
+
+msgid "Theme — customize in Appearance."
+msgstr "Tema — personalitza a Aparença."
+
+msgid "Visit site"
+msgstr "Visita el lloc"
+
+msgid "Open"
+msgstr "Obrir"
+
+msgid "Not installed"
+msgstr "No instal·lat"
+
+msgid "☕ Support Tu Soporte Online"
+msgstr "☕ Dona suport a Tu Soporte Online"
+
+msgid "Install from your site"
+msgstr "Instal·la des del teu lloc"
+
+msgid "Inactive"
+msgstr "Inactiu"
+
+msgid "Activate"
+msgstr "Activa"
+
+msgid "☕ Support this plugin"
+msgstr "☕ Dona suport al plugin"
+
+msgid "All-in-one maintenance toolkit: clean options and tables, inspect the stack, manage cron, mail and developer tools from one dashboard."
+msgstr "Kit de manteniment tot-en-un: neteja opcions i taules, inspecciona l’stack, gestiona cron, correu i eines de desenvolupador des d’un sol panell."
+
+msgid "Keep your WordPress database lean and fast. Clean wp_options, orphan metadata, revisions and leftover tables — with SQL backups before you delete anything."
+msgstr "Mantén la base de dades de WordPress prima i ràpida. Neteja wp_options, metadades orfes, revisions i taules sobrants — amb còpies SQL abans d’esborrar res."
+
+msgid "Find and fix broken links across your whole site without opening each post. Checks posts, pages, menus and more for SEO hygiene and peace of mind."
+msgstr "Troba i repara enllaços trencats a tot el lloc sense obrir cada entrada. Revisa entrades, pàgines, menús i més per a l’SEO i la tranquil·litat."
+
+msgid "Know where a plugin is still used before you remove it. Scans shortcodes, blocks and meta and gives a safe, review or risk verdict."
+msgstr "Saber on encara s’usa un plugin abans de treure’l. Escaneja shortcodes, blocs i meta i dóna un veredicte segur, a revisar o de risc."
+
+msgid "Give your site its own login, registration and password-reset pages so visitors never see wp-login.php. Optional redirects, restrictions and two-factor auth."
+msgstr "Dóna al teu lloc pàgines pròpies d’accés, registre i restabliment de contrasenya perquè els visitants no vegin wp-login.php. Redireccions, restriccions i 2FA opcionals."
+
+msgid "Convert uploads to WebP or AVIF, compress PDFs and repair your media library. Finds orphan images, leftover sizes and broken image URLs."
+msgstr "Converteix pujades a WebP o AVIF, comprimeix PDF i repara la biblioteca multimèdia. Troba imatges orfes, mides sobrants i URLs d’imatge trencades."
+
+msgid "Hides annoying plugin notices (promos, backups, “please rate us”) in wp-admin while keeping WordPress core notices intact. Reveal them anytime from the admin bar."
+msgstr "Amaga els avisos molestos dels plugins (promos, còpies, “valora’ns”) a wp-admin i deixa intactes els avisos del nucli. Mostra’ls quan vulguis des de la barra d’administració."
+
+msgid "Shows news from an RSS feed in a widget or block — handy for Tu Soporte Online headlines on your own site."
+msgstr "Mostra notícies d’un feed RSS en un widget o bloc — ideal per titulars de Tu Soporte Online al teu propi lloc."
+
+msgid "Tabbed content widget and block to group posts or custom panels without cluttering the sidebar."
+msgstr "Widget i bloc de contingut amb pestanyes per agrupar entrades o panells sense omplir la barra lateral."
+
+msgid "League standings table via widget or shortcode — scores and ranking for sports sites."
+msgstr "Taula de classificació via widget o shortcode — punts i rànquing per a llocs esportius."
+
+msgid "The Tu Soporte Online blog theme. Customize layout and branding under Appearance."
+msgstr "El tema del blog de Tu Soporte Online. Personalitza el disseny i la marca a Aparença."
+
+msgid "Download ZIP"
+msgstr "Descarrega el ZIP"
+
+msgid "Widgets"
+msgstr "Ginys"
+
+msgid "Download"
+msgstr "Descarrega"
+
+msgid "Confirm automatic assignment for table:"
+msgstr "Confirmar assignació automàtica per a la taula:"
+
+msgid "Saving…"
+msgstr "Desant…"
+
+#, php-format
+msgctxt "Backup bulk bar: one table selected"
+msgid "%d selected"
+msgstr "%d seleccionat"
+
+#, php-format
+msgctxt "Backup bulk bar: several tables selected"
+msgid "%d selected"
+msgstr "%d seleccionats"
+
+#, php-format
+msgid "Delete %d selected backup(s)?"
+msgstr "Eliminar %d backup(s) seleccionat(s)?"
+
+msgid "⏳ Creating backup…"
+msgstr "⏳ Creant backup…"
+
+msgid "⏳ Deleting…"
+msgstr "⏳ Eliminant…"
+
+msgid "⚠️ WARNING: the plugin is ACTIVE.\nDeleting this option may affect the plugin.\n\nDelete: "
+msgstr "⚠️ AVÍS: el plugin està ACTIU.\nEliminar aquesta opció pot afectar el plugin.\n\nEliminar: "
+
+msgctxt "Tables screen: delete confirmation prefix"
+msgid "⛔ DELETE TABLE "
+msgstr "⛔ ELIMINAR TAULA "
+
+msgid "\nTHIS ACTION IS IRREVERSIBLE."
+msgstr "\nAQUESTA ACCIÓ ÉS IRREVERSIBLE."
+
+msgid " table(s)?\n\nTHIS ACTION IS IRREVERSIBLE."
+msgstr " taula(es)?\n\nAQUESTA ACCIÓ ÉS IRREVERSIBLE."
+
+msgctxt "Tables bulk bar: suffix, one selected (feminine)"
+msgid " selected"
+msgstr " seleccionada"
+
+msgctxt "Tables bulk bar: suffix, several selected (feminine)"
+msgid " selected"
+msgstr " seleccionades"
+
+msgid "Optimize all fragmented database tables?\nThis may take several seconds on large databases."
+msgstr "Optimitzar totes les taules fragmentades de la base de dades?\nPot trigar uns segons en bases de dades grans."
+
+msgid "⏳ Optimizing..."
+msgstr "⏳ Optimitzant..."
+
+msgid "🔧 Optimization result — "
+msgstr "🔧 Resultat de l'optimització — "
+
+msgid "tables processed"
+msgstr "taules processades"
+
+msgid "table processed"
+msgstr "taula processada"
+
+msgid "✅ Completed without errors"
+msgstr "✅ Completat sense errors"
+
+msgid "Error: "
+msgstr "Error: "
+
+msgctxt "Optimize: word after size, plural"
+msgid "fragmented"
+msgstr "fragmentats"
+
+msgid "No fragmentation"
+msgstr "Sense fragmentació"
+
+msgid "All tables are optimized"
+msgstr "Totes les taules estan optimitzades"
+
+msgid "Fragmented free space (DATA_FREE): {before} KB → {after} KB · ~{freed} KB reclaimed."
+msgstr "Espai lliure fragmentat (DATA_FREE): {before} KB → {after} KB · recuperats ~{freed} KB."
+
+msgid "No relevant DATA_FREE was reported before; {n} tables were processed (maintenance)."
+msgstr "Abans del procés no hi havia DATA_FREE rellevant; s'han processat {n} taules (manteniment)."
+
+msgid "Note: information_schema can take a few seconds to refresh; if KB do not change, reload the page."
+msgstr "Nota: information_schema pot trigar uns segons a reflectir el canvi; si els KB no canvien, recarrega la pàgina."
+
+msgid "Network error: "
+msgstr "Error de xarxa: "
+
+msgid "unknown"
+msgstr "desconegut"
+
+msgid "Unknown error"
+msgstr "Error desconegut"
+
+msgid "Error deleting table: "
+msgstr "Error eliminant la taula: "
+
+msgid "Error exporting SQL: "
+msgstr "Error exportant l'SQL: "
+
+msgid "Could not delete: "
+msgstr "No s'han pogut eliminar: "
+
+msgid "Deletion blocked: "
+msgstr "Esborrat bloquejat: "
+
+msgid "Some selected tables cannot be deleted safely:\\n"
+msgstr "Algunes taules seleccionades no es poden eliminar amb seguretat:\\n"
+
+msgid "Before deleting, a restorable backup will be created automatically. You can open it from the Database backup tab (same contents as the «💾» button—a downloadable .sql file from that tab)."
+msgstr "Abans d'esborrar, es crearà automàticament un backup restaurable des de la pestanya Copia de seguretat (mateix contingut que el botó «💾», però com a fitxer .sql descarregable des d'allà)."
+
+msgid "DELETE TABLE"
+msgstr "ELIMINAR TAULA"
+
+msgid "DELETE TABLES"
+msgstr "ELIMINAR TAULES"
+
+msgid "Type the exact table name to confirm deletion:"
+msgstr "Escriu exactament el nom de la taula per confirmar l'esborrat:"
+
+msgid "Type DELETE to confirm bulk deletion:"
+msgstr "Escriu DELETE per confirmar l'esborrat massiu:"
+
+msgid "The confirmation did not match. Deletion cancelled."
+msgstr "La confirmació no coincideix. Esborrat cancel·lat."
+
+msgid "Restore point created: "
+msgstr "Punt de restauració creat: "
+
+msgid "Table deleted."
+msgstr "Taula eliminada."
+
+msgid "Tables deleted."
+msgstr "Taules eliminades."
+
+msgid "Deleting..."
+msgstr "Eliminant..."
+
+msgid "Exporting SQL..."
+msgstr "Exportant SQL..."
+
+msgid "Some tables were skipped from the export: "
+msgstr "Algunes taules s'han omès de l'export: "
+
+msgid "❗ DELETE "
+msgstr "❗ ELIMINAR "
+
+msgid "Option deleted."
+msgstr "Opció eliminada."
+
+#, php-format
+msgid "%d options deleted."
+msgstr "%d opcions eliminades."
+
+msgid "Original name (internal):"
+msgstr "Nom original (intern):"
+
+msgctxt "Cron screen: saved message prefix"
+msgid "Saved. Next: "
+msgstr "Desat. Següent: "
+
+msgctxt "Cron screen: next run label"
+msgid "Next"
+msgstr "Següent"
+
+msgctxt "Cron screen: no schedule label"
+msgid "Not scheduled"
+msgstr "No programat"
+
+msgid "⏳ Cleaning..."
+msgstr "⏳ Netejant..."
+
+msgctxt "Cleanup screen: nothing to clean (script)"
+msgid "✅ Nothing to clean"
+msgstr "✅ Res a netejar"
+
+msgid "Content copied to clipboard."
+msgstr "Contingut copiat al porta-retalls."
+
+msgid "Nothing to copy."
+msgstr "No hi ha res per copiar."
+
+msgid "Could not copy. Select the text manually."
+msgstr "No s'ha pogut copiar. Selecciona el text manualment."
+
+msgid "Loading table data..."
+msgstr "Carregant dades de la taula..."
+
+msgid "Technical summary"
+msgstr "Resum tècnic"
+
+msgid "Columns"
+msgstr "Columnes"
+
+msgid "Indexes"
+msgstr "Índexs"
+
+msgid "Sample rows"
+msgstr "Mostra de registres"
+
+msgid "CREATE TABLE"
+msgstr "CREATE TABLE"
+
+msgid "The table has no sample rows."
+msgstr "La taula no té registres de mostra."
+
+#, php-format
+msgid "%1$s (LIMIT %2$d)"
+msgstr "%1$s (LIMIT %2$d)"
+
+msgid "(empty)"
+msgstr "(buit)"
+
+msgid "🔢 PHP serialized"
+msgstr "🔢 PHP serialitzat"
+
+msgid "👁️ Preview"
+msgstr "👁️ Vista prèvia"
+
+msgid "✏️ Edit"
+msgstr "✏️ Editar"
+
+msgid "💾 Save change"
+msgstr "💾 Desar canvi"
+
+msgid "⏳ Saving..."
+msgstr "⏳ Desant..."
+
+msgid "Saved!"
+msgstr "Desat!"
+
+msgid "Error saving."
+msgstr "Error en desar."
+
+msgctxt "Table detail: storage engine label (keep English term)"
+msgid "Engine"
+msgstr "Engine"
+
+msgid "Row format"
+msgstr "Format fila"
+
+msgid "Collation"
+msgstr "Collation"
+
+msgid "Approx. rows"
+msgstr "Registres aprox."
+
+msgid "Data"
+msgstr "Dades"
+
+msgid "Fragmentation"
+msgstr "Fragmentació"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Auto increment"
+msgstr "Auto increment"
+
+msgid "Created"
+msgstr "Creada"
+
+msgctxt "Table last updated (feminine)"
+msgid "Updated"
+msgstr "Actualitzada"
+
+msgid "Null"
+msgstr "Null"
+
+msgid "Key"
+msgstr "Clau"
+
+msgid "Default"
+msgstr "Per defecte"
+
+msgid "Extra"
+msgstr "Extra"
+
+msgid "Index"
+msgstr "Índex"
+
+msgid "Unique"
+msgstr "Únic"
+
+msgid "Yes"
+msgstr "Sí"
+
+msgid "entries"
+msgstr "entrades"
+
+msgid "Reload the page to sync."
+msgstr "Recarrega la pàgina per sincronitzar."
+
+msgid "Select at least one option."
+msgstr "Selecciona almenys una opció."
+
+msgid "Disable autoload for: "
+msgstr "Desactivar autoload de: "
+
+msgid "Enable autoload for: "
+msgstr "Activar autoload de: "
+
+msgid "Saving..."
+msgstr "Desant..."
+
+#, php-format
+msgid "%d options selected"
+msgstr "%d opcions seleccionades"
+
+msgid "Confirm automatic assignment for:"
+msgstr "Confirmar assignació automàtica per a:"
+
+msgid "Could not confirm."
+msgstr "No s'ha pogut confirmar."
+
+msgctxt "History screen: confirm clearing the log (script)"
+msgid "Clear all history? This action cannot be undone."
+msgstr "Vols esborrar tot l'historial? Aquesta acció no es pot desfer."
+
+msgid "Remove this event from cron?"
+msgstr "Eliminar aquest esdeveniment del cron?"
+
+msgid "⚠️ This hook is WordPress core maintenance. Are you sure you want to remove it?"
+msgstr "⚠️ Aquest hook és de manteniment del nucli de WordPress. Segur que vols eliminar-lo?"
+
+msgid "Remove ALL instances of this hook?"
+msgstr "Eliminar TOTES les instàncies d'aquest hook?"
+
+msgid "Run this hook right now? It may change the database."
+msgstr "Executar aquest hook ara mateix? Pot fer canvis a la base de dades."
+
+msgid "Pause (unschedule) this event?"
+msgstr "Pausar (desprogramar) aquest esdeveniment?"
+
+msgid "Restore to cron (next run ~1 min)?"
+msgstr "Restaurar al cron (propera execució ~1 min)?"
+
+msgid "Done"
+msgstr "Fet"
+
+msgid "📊 Current status"
+msgstr "📊 Estat actual"
+
+msgid "The code of recently installed, activated, or updated plugins is being scanned in the background. Reload this page in a minute to see the new keys and tables."
+msgstr "S'està analitzant en segon pla el codi dels plugins instal·lats, activats o actualitzats fa poc. Torna a carregar la pàgina d'aquí a un minut per veure les claus i taules noves."
+
+msgid "Total space freed since this plugin was installed"
+msgstr "Espai total alliberat des de la instal·lació del plugin"
+
+msgid "No tables with estimated free space (DATA_FREE)"
+msgstr "Cap taula amb espai lliure estimat (DATA_FREE)"
+
+msgid "Last results"
+msgstr "Últims resultats"
+
+msgid "Freemius (Shared library)"
+msgstr "Freemius (Llibreria compartida)"
+
+msgid "WP Toolkit (Web hosting - Do not delete)"
+msgstr "WP Toolkit (Allotjament web - No eliminar)"
+
+msgid "Softaculous (Web hosting - Do not delete)"
+msgstr "Softaculous (Allotjament web - No eliminar)"
+
+msgid "⚠️ Widget with no plugin detected"
+msgstr "⚠️ Widget sense plugin detectat"
+
+msgid "🔒 WP Core widgets"
+msgstr "🔒 Widgets Core WP"
+
+msgid "List loaded from cache (fast load)."
+msgstr "Llista carregada des de la memòria cau (càrrega ràpida)."
+
+msgid "Detection completed and cached."
+msgstr "Detecció completada i desada a la memòria cau."
+
+#, php-format
+msgid "File: wp-content/uploads/%s/"
+msgstr "Fitxer: wp-content/uploads/%s/"
+
+msgid "Cache stored in wp_options (compressed blob)."
+msgstr "Memòria cau a wp_options (blob comprimit)."
+
+msgid "Cache stored in the database (transient) — no uploads folder created."
+msgstr "Memòria cau a la base de dades (transient) — no es crea carpeta a uploads."
+
+msgid "Saved to wp_options (compressed blob) because uploads was not writable."
+msgstr "Desat a wp_options (blob comprimit) perquè uploads no era writable."
+
+#, php-format
+msgid "After scanning, data is saved under wp-content/uploads/%s/"
+msgstr "Després de l'escaneig es desa a wp-content/uploads/%s/"
+
+#, php-format
+msgid "%1$d options · %2$d unidentified groups"
+msgstr "%1$d opcions · %2$d grups sense identificar"
+
+#, php-format
+msgid "%1$d options · %2$d removed plugins"
+msgstr "%1$d opcions · %2$d plugins eliminats"
+
+msgid "Already removed"
+msgstr "Ja eliminat"
+
+msgid "Inactive plugin"
+msgstr "Plugin inactiu"
+
+msgid "Safe to clean if you do not use them"
+msgstr "Netejables si no els uses"
+
+msgid "total options"
+msgstr "opcions totals"
+
+msgid "expired"
+msgstr "expirats"
+
+msgid "❓ No plugin detected"
+msgstr "❓ Sense plugin detectat"
+
+msgid "Clear search"
+msgstr "Esborrar cerca"
+
+msgid "Uncertain only"
+msgstr "Només dubtoses"
+
+msgid "↻ Refresh detection"
+msgstr "↻ Actualitzar detecció"
+
+msgid "🔍 Detection audit"
+msgstr "🔍 Auditoria detecció"
+
+msgid "Could not load the audit panel."
+msgstr "No s'ha pogut carregar l'auditoria."
+
+msgid "Undetected"
+msgstr "Sense detectar"
+
+msgid "Rename group"
+msgstr "Reanomenar grup"
+
+msgid "Mixed group: different owners"
+msgstr "Grup heterogeni: propietaris diferents"
+
+msgid "Mixed"
+msgstr "Mixt"
+
+msgid "Some keys do not match the dominant owner"
+msgstr "Algunes claus no coincideixen amb el propietari dominant"
+
+msgid "Outliers"
+msgstr "Outliers"
+
+msgid "Assign selected"
+msgstr "Assignar sel."
+
+msgid "Delete selected"
+msgstr "Eliminar sel."
+
+msgid "WordPress widgets (classic)"
+msgstr "Widgets de WordPress (clàssics)"
+
+msgid "Core widget_* keys (categories, text, RSS, etc.) are WP Core — do not delete. Others are unidentified plugin widgets: assign manually or delete if they are leftovers."
+msgstr "Les claus widget_* del nucli (categories, text, RSS, etc.) són Core WP: no les esborris. La resta són widgets de plugins no identificats: pots assignar-los manualment o esborrar-los si són residus."
+
+msgid "fs_* keys shared by plugins or hosting services. They can be deleted like normal options, but review them first because they may contain licenses, updates, or accounts."
+msgstr "Claus fs_* compartides per plugins o serveis de hosting. Es poden eliminar com qualsevol altra clau, però revisa-les abans perquè poden contenir llicències, actualitzacions o comptes."
+
+msgid "Autoload ON: loaded on every page"
+msgstr "Autoload ACTIU: es carrega a cada pàgina"
+
+msgid "Autoload off: does not hurt performance"
+msgstr "Autoload inactiu: no penalitza el rendiment"
+
+msgid "Different owner than group"
+msgstr "Propietari diferent del grup"
+
+msgid "WP Core"
+msgstr "Core WP"
+
+msgid "Confirm auto assignment"
+msgstr "Confirmar assignació automàtica"
+
+msgid "Confirm"
+msgstr "Confirmar"
+
+msgid "🔒 Do not delete"
+msgstr "🔒 No esborrar"
+
+msgid "temporary"
+msgstr "transitori"
+
+msgid "🧩 Groups by plugin"
+msgstr "🧩 Grups per plugin"
+
+msgid "Groups ordered by total size so you can quickly spot inactive or probably orphaned residues."
+msgstr "Grups ordenats per mida total per detectar ràpidament residus inactius o probablement orfes."
+
+msgid "Probably orphaned tables"
+msgstr "Taules probablement orfes"
+
+msgid "Fragmented extra space"
+msgstr "Espai extra fragmentat"
+
+msgid "🧹 Probably orphaned"
+msgstr "🧹 Probablement òrfena"
+
+msgid "tables"
+msgstr "taules"
+
+msgctxt "Table detail card: fragmented (singular)"
+msgid "fragmented"
+msgstr "fragmentat"
+
+msgctxt "Table detail card: storage engine label"
+msgid "Engine"
+msgstr "Motor"
+
+msgid "No data"
+msgstr "Sense dades"
+
+msgid "🔹 Active component"
+msgstr "🔹 Component actiu"
+
+msgid "Review only"
+msgstr "Només revisió"
+
+msgid "Tables that do not belong to WordPress core. Deletion is locked by default. Enable “Allow table deletion” to unlock delete for any extra table (WordPress core tables stay protected). A confirmation and automatic SQL backup are still required before each drop."
+msgstr "Taules que no formen part del nucli de WordPress. L'eliminació està bloquejada per defecte. Activa «Permetre eliminar taules» per desbloquejar l'eliminació de qualsevol taula extra (les taules del nucli de WordPress continuen protegides). Encara cal una confirmació i un backup SQL automàtic abans de cada eliminació."
+
+msgid "Allow table deletion"
+msgstr "Permetre eliminar taules"
+
+msgid "Everything is locked by default. When enabled, you can delete any extra table in this list (with confirmation and automatic backup). Turn it off when you finish."
+msgstr "Per defecte tot està bloquejat. Si l'actives, podràs eliminar qualsevol taula extra d'aquesta llista (amb confirmació i backup automàtic). Desactiva-la després d'acabar."
+
+#, php-format
+msgid "Deep scan completed: %d table signatures indexed."
+msgstr "Escaneig profund completat: %d signatures de taula indexades."
+
+msgid "Deep-scan installed plugin migrations and schemas to identify more unknown tables."
+msgstr "Escaneja en profunditat les migracions i esquemes dels plugins instal·lats per identificar més taules desconegudes."
+
+msgid "Scanning…"
+msgstr "Escanejant…"
+
+msgid "Scan in progress: it can take a few seconds. Do not click again; the page reloads when it finishes."
+msgstr "Escaneig en curs: pot trigar uns segons. No tornis a prémer el botó; la pàgina es recarregarà en acabar."
+
+msgid "↻ Deep table scan"
+msgstr "↻ Escaneig profund de taules"
+
+msgid "How to read these columns: «Status» shows whether we recognize the plugin and if it is active, inactive, an active component (shared dependency), or a possible orphan leftover. «Usage estimate»: orange = recent activity (Update_time); blue = active plugin; gray = no recent signals. Source badges (e.g. Auto, Table map, Manual) show how the table was assigned; the number is confidence when confirmation is needed. Use «✓ Confirm» or «Assign» when mapping is uncertain. Before deleting, use «💾» (CREATE, INSERT and DROP)."
+msgstr "Com llegir aquestes columnes: «Estat» indica si coneixem el plugin i si el tens actiu, inactiu, component actiu (dependència compartida) o possible residu orfe. «Ús estimat»: taronja = activitat recent (Update_time); blau = plugin actiu; gris = sense senyals recents. Les insígnies de font (p. ex. Auto, Mapa taula, Manual) indiquen com s'ha assignat la taula; el nombre és la confiança quan cal confirmar. Fes servir «✓ Confirmar» o «Assignar» quan l'assignació sigui incerta. Abans d'esborrar, usa «💾» (CREATE, INSERT i DROP)."
+
+msgid "Status from plugin↔table mapping (active / inactive / active component / unknown / possible leftover)."
+msgstr "Estat segons el mapa plugin↔taula (actiu / inactiu / component actiu / desconegut / possible residu)."
+
+msgid "Usage estimate: server signals (e.g. recent MySQL update time) or an active plugin."
+msgstr "Ús estimat: senyals del servidor (p. ex. data d’actualització recent) o plugin actiu."
+
+msgid "Download a .sql with DROP, CREATE and INSERT (restorable snapshot). Available for every table in this list."
+msgstr "Descarrega un .sql amb DROP, CREATE i INSERT (snapshot restaurable). Disponible per a totes les taules d’aquesta llista."
+
+msgid "Delete the table (a .sql backup is saved on the server first)"
+msgstr "Eliminar la taula (abans es desa una còpia .sql al servidor)"
+
+msgid "Search table, plugin or status…"
+msgstr "Cercar taula, plugin o estat…"
+
+msgid "Search"
+msgstr "Cercar"
+
+msgid "No tables match this search."
+msgstr "Cap taula coincideix amb la cerca."
+
+msgid "Sort by "
+msgstr "Ordenar per "
+
+msgid "Deletion is locked. Enable “Allow table deletion” to unlock the delete buttons."
+msgstr "L'eliminació està bloquejada. Activa «Permetre eliminar taules» per desbloquejar els botons d'eliminar."
+
+msgid "⚠️ WARNING: this table was modified less than 30 days ago. A plugin may still be using it. Delete it only if you are sure."
+msgstr "⚠️ ATENCIÓ: aquesta taula s'ha modificat fa menys de 30 dies. Pot ser que algun plugin encara l'estigui fent servir. Elimina-la només si n'estàs segur."
+
+msgid "Evidence: "
+msgstr "Evidències: "
+
+msgid "Candidates: "
+msgstr "Candidats: "
+
+#, php-format
+msgid "⚠️ The history uses <strong>%s KB</strong> in the database. Clearing it is recommended to free space."
+msgstr "⚠️ L'historial ocupa <strong>%s KB</strong> a la base de dades. Es recomana esborrar-lo per alliberar espai."
+
+#, php-format
+msgid "ℹ️ The history already uses <strong>%s KB</strong>. You can clear it if you do not need the full log."
+msgstr "ℹ️ L'historial ja ocupa <strong>%s KB</strong>. Pots esborrar-lo si no necessites el registre complet."
+
+msgid "Database size"
+msgstr "Mida a la BD"
+
+msgid "OK"
+msgstr "Correcte"
+
+msgid "Growing"
+msgstr "Creixent"
+
+msgid "Too large"
+msgstr "Massa gran"
+
+msgid "History is stored in <code>wp_options</code> → <code>tso_options_tables_cleaner_plugin_history</code> · autoload: <strong>no</strong>"
+msgstr "L'historial es desa a <code>wp_options</code> → <code>tso_options_tables_cleaner_plugin_history</code> · autoload: <strong>no</strong>"
+
+msgid "From"
+msgstr "Des de"
+
+msgid "To"
+msgstr "Fins a"
+
+msgid "No results for the applied filters."
+msgstr "No hi ha resultats per als filtres aplicats."
+
+msgid "Create backup"
+msgstr "Crear backup"
+
+msgid "Exports the full database to a SQL file. It is saved under <code>uploads/tso-options-tables-cleaner/backups/</code>."
+msgstr "Exporta tota la base de dades a un fitxer SQL. Es desa a <code>uploads/tso-options-tables-cleaner/backups/</code>."
+
+msgid "Create backup now"
+msgstr "Crear backup ara"
+
+msgid "May take several seconds on large databases."
+msgstr "Pot trigar uns segons en bases de dades grans."
+
+msgid "Important"
+msgstr "Important"
+
+msgid "<strong>Copies are only stored on the server</strong> — download them to keep them safe."
+msgstr "<strong>Només es desen còpies al servidor</strong> — descarrega'ls per tenir-los segurs."
+
+msgid "When deleting extra tables, an <strong>automatic table snapshot is created first</strong>."
+msgstr "Ara, en eliminar taules extra, <strong>primer es crea automàticament un snapshot de taula</strong>."
+
+#, php-format
+msgid "Restore is <strong>IRREVERSIBLE</strong> — type <strong>%s</strong> to confirm."
+msgstr "La restauració és <strong>IRREVERSIBLE</strong> — escriu <strong>%s</strong> per confirmar."
+
+msgid "From this screen, <strong>only backups generated by this plugin can be restored</strong>."
+msgstr "Des d'aquesta pantalla <strong>només es poden restaurar backups generats per aquest plugin</strong>."
+
+msgid "Available backups"
+msgstr "Backups disponibles"
+
+msgid "files"
+msgstr "fitxers"
+
+msgid "No backups yet."
+msgstr "Encara no hi ha backups."
+
+msgid "File"
+msgstr "Fitxer"
+
+msgid "Date"
+msgstr "Data"
+
+msgctxt "Backup screen: download button"
+msgid "Download"
+msgstr "Descarregar"
+
+msgid "Restore"
+msgstr "Restaurar"
+
+msgid "Delete this backup?"
+msgstr "Eliminar aquest backup?"
+
+msgid "IRREVERSIBLE RESTORE"
+msgstr "RESTAURACIÓ IRREVERSIBLE"
+
+#, php-format
+msgid "This will overwrite the ENTIRE database with file <strong>%s</strong>. This action cannot be undone."
+msgstr "Això sobreescriurà TOTA la base de dades amb el fitxer <strong>%s</strong>. Aquesta acció no es pot desfer."
+
+msgid "RESTORE"
+msgstr "RESTAURAR"
+
+msgid "Confirm restore"
+msgstr "Confirmar restauració"
+
+msgid "Cancel"
+msgstr "Cancel·lar"
+
+msgid "Marked as removed but the component still exists on disk (theme or plugin)."
+msgstr "Marcat com eliminat però el component encara existeix al disc (tema o plugin)."
+
+msgid "Marked active/inactive but no theme folder under wp-content/themes."
+msgstr "Marcat actiu/inactiu però no hi ha carpeta de tema a wp-content/themes."
+
+msgid "Marked active/inactive but no plugin folder under wp-content/plugins."
+msgstr "Marcat actiu/inactiu però no hi ha carpeta de plugin a wp-content/plugins."
+
+msgid "Displayed status does not match wp-content."
+msgstr "L'estat mostrat no coincideix amb wp-content."
+
+msgid "Group options point to different owners (mixed sample)."
+msgstr "Opcions del grup apunten a propietaris diferents (mostra mixta)."
+
+msgid "Detection audit"
+msgstr "Auditoria de detecció"
+
+msgid "Compares the options-list status (including cache) with what exists under wp-content/plugins and wp-content/themes."
+msgstr "Compara l'estat de la llista d'opcions (inclosa la memòria cau) amb el que existeix a wp-content/plugins i wp-content/themes."
+
+msgid "Group"
+msgstr "Grup"
+
+msgid "History"
+msgstr "Historial"
+
+msgid "UI status"
+msgstr "Estat UI"
+
+msgid "On disk"
+msgstr "Al disc"
+
+msgid "Method"
+msgstr "Mètode"
+
+msgid "Evidence"
+msgstr "Evidència"
+
+msgid "Expected path"
+msgstr "Ruta esperada"
+
+msgid "Sample option"
+msgstr "Opció mostra"
+
+msgid "Mismatch"
+msgstr "Conflicte"
+
+msgid "N/A"
+msgstr "N/D"
+
+msgid "Close audit"
+msgstr "Tancar auditoria"
+
+msgid "Mismatches only"
+msgstr "Només conflictes"
+
+msgid "No conflicts match the current filter."
+msgstr "Cap conflicte amb el filtre actual."
+
+#, php-format
+msgid "%d group(s) where UI status does not match disk."
+msgstr "%d grup(s) amb estat que no coincideix amb el disc."
+
+msgid "Shared library"
+msgstr "Llibreria compartida"
+
+msgid "Not authorized"
+msgstr "No autoritzat"
+
+msgid "Incomplete data"
+msgstr "Dades incompletes"
+
+msgid "Error: no options selected"
+msgstr "Error: cap opció seleccionada"
+
+#, php-format
+msgid "%d options assigned"
+msgstr "%d opcions assignades"
+
+msgid "Empty name"
+msgstr "Nom buit"
+
+msgid "Not enough evidence to confirm this key"
+msgstr "No hi ha prou evidència per confirmar aquesta clau"
+
+msgid "Assignment confirmed"
+msgstr "Assignació confirmada"
+
+msgid "Invalid name"
+msgstr "Nom no vàlid"
+
+msgid "Not enough evidence to confirm this table"
+msgstr "No hi ha prou evidència per confirmar aquesta taula"
+
+msgid "Freemius (do not delete)"
+msgstr "Freemius (no borrar)"
+
+msgid "🗑️ Plugin removed from server"
+msgstr "🗑️ Plugin eliminat del servidor"
+
+msgid "🗑️ REMOVED — leftovers probably safe to delete"
+msgstr "🗑️ ELIMINAT — residus probablement segurs d'esborrar"
+
+msgid "this plugin"
+msgstr "aquest plugin"
+
+msgid "Server folder:"
+msgstr "Carpeta al servidor:"
+
+msgid "DOES exist right now."
+msgstr "SÍ existeix ara mateix."
+
+msgid "does not exist (looks removed)."
+msgstr "no existeix (sembla eliminada)."
+
+msgid "⚠️ Careful: this looks like it is still installed"
+msgstr "⚠️ Compte: sembla que encara està instal·lat"
+
+#, php-format
+msgid "Automatic detection grouped these entries under \"%1$s\" as uninstalled, but its folder still exists on the server. This may be a false positive (an ambiguous key, or the real owner is a different plugin) — review it before deleting anything."
+msgstr "La detecció automàtica ha agrupat aquestes entrades sota «%1$s», donant-lo per desinstal·lat, però la seva carpeta encara existeix al servidor. Pot ser un fals positiu (una clau ambigua, o el plugin real és un altre); revisa-ho abans d'eliminar res."
+
+msgid "✅ You can probably delete this safely"
+msgstr "✅ Probablement el pots esborrar sense por"
+
+#, php-format
+msgid "Based on automatic detection, %1$s is NO LONGER installed on WordPress (its folder does not exist on the server). These rows look like database leftovers in wp_options only — the plugin does not use them and they will not come back if you reinstall from scratch."
+msgstr "Segons la detecció automàtica, «%1$s» ja NO està instal·lat a WordPress (la seva carpeta no existeix al servidor). Aquestes entrades semblen només residus a la base de dades (wp_options): el plugin no les llegeix i no tornaran a aparèixer si el reinstal·les des de zero."
+
+msgid "Deleting them should not break your website, but if in doubt, make a backup first."
+msgstr "Eliminar-les no hauria de trencar el teu lloc web, però si dubtes, fes primer un backup."
+
+msgid "Unconfirmed"
+msgstr "Sense confirmar"
+
+msgid "Cannot access the WordPress uploads directory."
+msgstr "No es pot accedir al directori uploads de WordPress."
+
+msgid "Could not create the cache folder under uploads."
+msgstr "No s'ha pogut crear la carpeta de memòria cau a uploads."
+
+msgid "The cache folder is not writable."
+msgstr "La carpeta de memòria cau no té permisos d'escriptura."
+
+msgid "Could not write the cache file."
+msgstr "No s'ha pogut escriure el fitxer de memòria cau."
+
+msgid "❓ Unconfirmed"
+msgstr "❓ Sense confirmar"
+
+#, php-format
+msgid "[binary value: %d bytes]"
+msgstr "[valor binari: %d bytes]"
+
+#, php-format
+msgid "From row data (%s)"
+msgstr "Dades del registre (%s)"
+
+#, php-format
+msgid "From oldest row (%s)"
+msgstr "Registre més antic (%s)"
+
+#, php-format
+msgid "From newest row (%s)"
+msgstr "Registre més recent (%s)"
+
+#, php-format
+msgid "TSO history (%s)"
+msgstr "Historial TSO (%s)"
+
+msgid "TSO plugin history"
+msgstr "Historial de plugins TSO"
+
+msgid "MySQL metadata (maintenance — may not reflect real table age)"
+msgstr "Metadada MySQL (manteniment — pot no reflectir l'antiguitat real)"
+
+msgid "Unknown — no reliable dates in rows, TSO history, or MySQL"
+msgstr "Desconeguda — sense dates fiables als registres, historial TSO ni MySQL"
+
+#, php-format
+msgid "MySQL metadata (%s)"
+msgstr "Metadada MySQL (%s)"
+
+msgid "MySQL metadata (last write)"
+msgstr "Metadada MySQL (última escriptura)"
+
+msgid "Table not found."
+msgstr "No s'ha trobat la taula."
+
+#, php-format
+msgid "Table: %s"
+msgstr "Taula: %s"
+
+#, php-format
+msgid "Rows (approx.): %s"
+msgstr "Registres (aprox.): %s"
+
+#, php-format
+msgid "Size: %s KB"
+msgstr "Mida: %s KB"
+
+msgid "This is a protected WordPress core option and cannot be deleted."
+msgstr "Aquesta és una opció protegida del nucli de WordPress i no es pot eliminar."
+
+msgid "Error"
+msgstr "Error"
+
+msgid "SQL error: "
+msgstr "Error SQL: "
+
+#, php-format
+msgid "Option deleted: %s"
+msgstr "Opció eliminada: %s"
+
+msgid "Some selected options belong to WordPress core and cannot be deleted."
+msgstr "Algunes opcions seleccionades són del nucli de WordPress i no es poden eliminar."
+
+#, php-format
+msgid "%d options deleted"
+msgstr "%d opcions eliminades"
+
+msgid "This option cannot be modified here for security reasons."
+msgstr "Aquesta opció no es pot modificar des d'aquí per seguretat."
+
+msgid "Table deletion is protected. Enable “Allow table deletion” above to unlock it."
+msgstr "L'eliminació de taules està protegida. Activa «Permetre eliminar taules» a dalt per desbloquejar-la."
+
+msgid "This table is part of WordPress core (including multisite / other sites) and must not be deleted from this screen."
+msgstr "Aquesta taula és del nucli de WordPress (inclòs multisite / altres llocs) i no s'ha d'eliminar des d'aquí."
+
+msgid "This table cannot be deleted from this screen."
+msgstr "Aquesta taula no es pot eliminar des d'aquesta pantalla."
+
+msgid "DROP SQL export generated by TSO Options & Tables Cleaner"
+msgstr "Export SQL DROP generat per TSO Options & Tables Cleaner"
+
+msgid "Site"
+msgstr "Lloc"
+
+msgid "Incomplete confirmation. Make a backup and type the exact table name."
+msgstr "Confirmació incompleta. Fes backup i escriu exactament el nom de la taula."
+
+msgid "Invalid table or wrong prefix"
+msgstr "Taula no vàlida o sense el prefix correcte"
+
+msgid "The table still exists after DROP."
+msgstr "La taula encara existeix després del DROP."
+
+msgid "Could not delete the table: "
+msgstr "No s'ha pogut eliminar la taula: "
+
+msgid "Table deletion unlocked. You can delete any extra table (with confirmation and backup)."
+msgstr "Eliminació de taules desbloquejada. Pots eliminar qualsevol taula extra (amb confirmació i còpia de seguretat)."
+
+msgid "Table deletion protected. Tables cannot be deleted until you enable the option again."
+msgstr "Eliminació de taules protegida. No es poden eliminar taules fins que tornis a activar l'opció."
+
+msgid "No tables selected"
+msgstr "Cap taula seleccionada"
+
+msgid "Incomplete confirmation. Make a backup and type DELETE to continue."
+msgstr "Confirmació incompleta. Fes backup i escriu DELETE per continuar."
+
+msgid "There are no safe tables to delete."
+msgstr "Cap taula segura per eliminar."
+
+msgid "Could not delete any table."
+msgstr "No s'ha pogut eliminar cap taula."
+
+msgid "No valid table"
+msgstr "Cap taula vàlida"
+
+msgid "Invalid table name or outside this site prefix."
+msgstr "Nom de taula no vàlid o fora del prefix d'aquest lloc."
+
+msgid "This backup is too large to download here. Use the Database backup tab or export smaller tables separately."
+msgstr "Aquest backup és massa gran per descarregar-lo aquí. Fes servir la pestanya “Backup de la base de dades” o exporta taules més petites per separat."
+
+msgid "Invalid data"
+msgstr "Dades invàlides"
+
+msgid "Event not found"
+msgstr "No s'ha trobat l'esdeveniment"
+
+msgid "Event removed from cron"
+msgstr "Esdeveniment eliminat del cron"
+
+msgid "Empty hook"
+msgstr "Hook buit"
+
+msgid "All instances of the hook were cleared"
+msgstr "Totes les instàncies del hook s'han eliminat"
+
+msgid "The active plugin registers this hook outside the admin. It runs on WP-Cron or the front end, not from this screen."
+msgstr "El plugin actiu registra aquest hook fora de l'admin. S'executa amb WP-Cron o al frontal, no des d'aquesta pantalla."
+
+msgid "No callback registered for this hook (may be orphaned)"
+msgstr "Cap callback registrat per aquest hook (pot ser un residu)"
+
+msgid "Hook executed"
+msgstr "Hook executat"
+
+msgid "Hook executed. Next run rescheduled."
+msgstr "Hook executat. Propera execució reprogramada."
+
+msgid "Hook executed. One-time event removed from cron."
+msgstr "Hook executat. Esdeveniment únic eliminat del cron."
+
+msgid "Could not unschedule the event"
+msgstr "No s'ha pogut desprogramar l'esdeveniment"
+
+msgid "Could not reschedule; original time restored"
+msgstr "No s'ha pogut reprogramar; s'ha restaurat l'hora original"
+
+msgid "Next run postponed"
+msgstr "Propera execució ajornada"
+
+msgid "Could not pause the event"
+msgstr "No s'ha pogut pausar l'esdeveniment"
+
+msgid "Event paused (will not run until restored)"
+msgstr "Esdeveniment pausat (no s'executarà fins restaurar)"
+
+msgid "Empty ID"
+msgstr "ID buit"
+
+msgid "Pause entry not found"
+msgstr "Pausa no trobada"
+
+msgid "Could not restore the event to cron"
+msgstr "No s'ha pogut restaurar l'esdeveniment al cron"
+
+msgid "Event restored to cron"
+msgstr "Esdeveniment restaurat al cron"
+
+msgid "Pause record deleted"
+msgstr "Registre de pausa eliminat"
+
+msgid "One-off"
+msgstr "Un cop"
+
+msgid "Every minute"
+msgstr "Cada minut"
+
+#, php-format
+msgid "Every %d minutes"
+msgstr "Cada %d minuts"
+
+#, php-format
+msgid "Every %d hours"
+msgstr "Cada %d hores"
+
+#, php-format
+msgid "Every %d days"
+msgstr "Cada %d dies"
+
+msgid "Hook"
+msgstr "Hook"
+
+msgid "Next run"
+msgstr "Propera execució"
+
+msgid "Schedule"
+msgstr "Programació"
+
+msgid "Arguments"
+msgstr "Arguments"
+
+msgid "Source"
+msgstr "Origen"
+
+msgid "Overdue"
+msgstr "Endarrerit"
+
+msgid "WP core"
+msgstr "Nucli WP"
+
+msgid "No callback"
+msgstr "Sense callback"
+
+msgid "Possibly orphaned"
+msgstr "Possiblement orfe"
+
+msgid "Run now"
+msgstr "Executar ara"
+
+msgid "Postpone 1 hour"
+msgstr "Ajornar 1 hora"
+
+msgid "Pause (unschedule and save)"
+msgstr "Pausar (desprogramar i guardar)"
+
+msgid "Remove this instance"
+msgstr "Eliminar aquesta instància"
+
+msgid "Clear all instances of this hook"
+msgstr "Eliminar totes les instàncies d'aquest hook"
+
+msgid "WordPress cron"
+msgstr "Cron de WordPress"
+
+msgid "Lists all events scheduled in the database «cron» option. You can delete, pause, postpone, or run manually (use with care)."
+msgstr "Llista tots els esdeveniments programats a l'opció «cron» de la base de dades. Pots eliminar, pausar, ajornar o executar manualment (amb precaució)."
+
+msgid "Active events"
+msgstr "Esdeveniments actius"
+
+msgid "Paused"
+msgstr "Pausats"
+
+msgid "DISABLE_WP_CRON"
+msgstr "DISABLE_WP_CRON"
+
+msgid "DISABLE_WP_CRON is set: WordPress does not trigger cron over HTTP; a server cron should run wp-cron.php."
+msgstr "DISABLE_WP_CRON està definit: WordPress no llança el cron via HTTP; un cron del servidor ha d'executar wp-cron.php."
+
+#, php-format
+msgid "%s event(s) with no registered callback (possibly orphaned)."
+msgstr "%s esdeveniment(s) sense callback registrat (possiblement orfes)."
+
+msgid "No PHP function is listening for this hook right now (often leftovers from removed plugins). Review each marked row, then delete the instance (🗑️) or all instances of that hook (🧹). Do not delete WP core hooks."
+msgstr "No hi ha cap funció PHP que escolti aquest hook ara mateix (sovint residus de plugins eliminats). Revisa cada fila marcada, després elimina la instància (🗑️) o totes les d'aquest hook (🧹). No esborris hooks del nucli WP."
+
+msgid "Show only these"
+msgstr "Mostrar només aquests"
+
+msgid "— All —"
+msgstr "— Tots —"
+
+msgid "Recurring"
+msgstr "Recurrent"
+
+msgid "Search hook…"
+msgstr "Cercar hook…"
+
+msgid "No events match these filters."
+msgstr "Cap esdeveniment amb aquests filtres."
+
+#, php-format
+msgid "%s ago"
+msgstr "fa %s"
+
+#, php-format
+msgid "in %s"
+msgstr "d'aquí %s"
+
+msgid "Paused events"
+msgstr "Esdeveniments pausats"
+
+msgid "Restore to cron"
+msgstr "Restaurar al cron"
+
+msgid "Delete pause record"
+msgstr "Eliminar registre de pausa"
+
+msgid "Unknown"
+msgstr "Desconegut"
+
+#, php-format
+msgid "Confidence %d"
+msgstr "Confiança %d"
+
+msgid "Automatic cleanup report"
+msgstr "Informe de neteja automàtica"
+
+msgid "Open in cleaner"
+msgstr "Obrir al netejador"
+
+#, php-format
+msgid "This notification was sent by %1$s on %2$s."
+msgstr "Aquesta notificació l'ha enviat %1$s a %2$s."
+
+msgid "Result:"
+msgstr "Resultat:"
+
+msgid "Date:"
+msgstr "Data:"
+
+msgid "Completed"
+msgstr "Completat"
+
+msgid "Empty key"
+msgstr "Clau buida"
+
+#, php-format
+msgid "Scan completed: %1$d keys mapped, %2$d pending confirmation."
+msgstr "Escaneig completat: %1$d claus mapejades, %2$d pendents de confirmació."
+
+msgid "Version:"
+msgstr "Versió:"
+
+msgid "Folder:"
+msgstr "Carpeta:"
+
+msgid "Bootstrap:"
+msgstr "Bootstrap:"
+
+msgid "Replaces:"
+msgstr "Substitueix:"
+
+msgid "Mapped when the theme was deleted"
+msgstr "Mapejat en eliminar el tema"
+
+msgid "Activation"
+msgstr "Activació"
+
+msgid "Install"
+msgstr "Instal·lació"
+
+msgid "Update"
+msgstr "Actualització"
+
+msgid "Remap"
+msgstr "Reassignació"
+
+msgid "Table family"
+msgstr "Família de taules"
+
+msgid "Source:"
+msgstr "Origen:"
+
+msgid "This option cannot be edited here for security reasons."
+msgstr "Aquesta opció no es pot editar des d'aquí per seguretat."
+
+msgid "Saved successfully."
+msgstr "Desat correctament."
+
+msgid "Custom display name..."
+msgstr "Nom visible personalitzat..."
+
+msgid "💾 Save"
+msgstr "💾 Desar"
+
+msgid "↩ Reset to original"
+msgstr "↩ Restaurar original"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Tree"
+msgstr "Arbre"
+
+msgid "Raw"
+msgstr "Raw"
+
+msgid "Copy"
+msgstr "Copiar"
+
+msgid "Save change"
+msgstr "Desar canvi"
+
+msgid "There are no valid tables to create the backup."
+msgstr "No hi ha taules vàlides per crear el backup."
+
+msgid "Could not create the backups directory (uploads)."
+msgstr "No s'ha pogut crear el directori de backups (uploads)."
+
+msgid "Could not write the backup file."
+msgstr "No s'ha pogut escriure el fitxer de backup."
+
+#, php-format
+msgid "Backup created: %1$s (%2$s KB)"
+msgstr "Backup creat: %1$s (%2$s KB)"
+
+msgid "Backup deleted."
+msgstr "Backup eliminat."
+
+msgid "Could not delete the backup."
+msgstr "No s'ha pogut eliminar el backup."
+
+msgid "No backups selected."
+msgstr "No has seleccionat cap backup."
+
+msgid "1 backup deleted."
+msgstr "1 backup eliminat."
+
+#, php-format
+msgid "%d backups deleted."
+msgstr "%d backups eliminats."
+
+msgid "Could not delete the selected backups."
+msgstr "No s'han pogut eliminar els backups seleccionats."
+
+#, php-format
+msgid "Type %s to confirm the restore."
+msgstr "Cal escriure %s per confirmar la restauració."
+
+msgctxt "Backup: file not found message"
+msgid "Backup file not found."
+msgstr "No s'ha trobat el fitxer de backup."
+
+#, php-format
+msgid "%1$d revisions older than %2$d days deleted"
+msgstr "%1$d revisions de més de %2$d dies eliminades"
+
+#, php-format
+msgid "%1$d trashed posts older than %2$d days deleted"
+msgstr "%1$d entrades de la paperera de més de %2$d dies eliminades"
+
+#, php-format
+msgid "%1$d trashed comments older than %2$d days deleted"
+msgstr "%1$d comentaris de la paperera de més de %2$d dies eliminats"
+
+#, php-format
+msgid "%1$d tables optimized (estimated fragmentation: %2$d → %3$d KB)."
+msgstr "%1$d taules optimitzades (fragmentació estimada: %2$d → %3$d KB)."
+
+msgid "Table deletion is protected. Enable “Allow table deletion” on the Extra tables tab."
+msgstr "L'eliminació de taules està protegida. Activa «Permetre eliminar taules» a la pestanya Taules extra."
+
+msgid "Error: invalid table"
+msgstr "Error: taula no vàlida"
+
+#, php-format
+msgid "Table %s dropped"
+msgstr "Taula %s eliminada"
+
+#, php-format
+msgid "Autoload disabled: %s"
+msgstr "Autoload desactivat: %s"
+
+msgid "This action cannot be run via AJAX"
+msgstr "Aquesta acció no es pot fer via AJAX"
+
+#, php-format
+msgid "%d orphan entries removed from the option map"
+msgstr "%d entrades òrfenes eliminades del mapa d'opcions"
+
+#, php-format
+msgid "%d orphan entries removed from the table map"
+msgstr "%d entrades òrfenes eliminades del mapa de taules"
+
+msgid "TSO Options & Tables Cleaner — Automatic cleanup"
+msgstr "TSO Options & Tables Cleaner — Neteja automàtica"
+
+#, php-format
+msgid "An automatic cleanup has run on %s."
+msgstr "S'ha executat una neteja automàtica a %s."
+
+msgid "An automatic cleanup has run:\n\n"
+msgstr "S'ha executat una neteja automàtica:\n\n"
+
+msgid "Date: "
+msgstr "Data: "
+
+msgid "Site: "
+msgstr "Lloc: "
+
+msgid "No actions were selected. Automatic cleanup has been disabled."
+msgstr "No hi ha cap acció seleccionada. La neteja automàtica s'ha desactivat."
+
+msgid "Saved."
+msgstr "Desat."
+
+msgid "Unknown cleanup action."
+msgstr "Acció de neteja desconeguda."
+
+msgid "Cleanup finished but no details were returned."
+msgstr "La neteja s'ha completat però no s'ha retornat cap detall."
+
+msgid "Invalid cleanup action."
+msgstr "Acció de neteja no vàlida."
+
+msgid "✅ Optimized"
+msgstr "✅ Optimitzada"
+
+msgid "✅ Already up to date"
+msgstr "✅ Ja estava al dia"
+
+msgid "🔧 Rebuilt"
+msgstr "🔧 Reconstruïda"
+
+msgid "ℹ️ Note: "
+msgstr "ℹ️ Nota: "
+
+msgid "replaces"
+msgstr "substitueix"
+
+msgctxt "History event: plugin updated"
+msgid "Updated"
+msgstr "Actualitzat"
+
+msgid "Options mapped"
+msgstr "Opcions assignades"
+
+msgid "Tables mapped"
+msgstr "Taules assignades"
+
+msgid "daily"
+msgstr "diària"
+
+msgid "weekly"
+msgstr "setmanal"
+
+msgid "monthly"
+msgstr "mensual"
+
+#, php-format
+msgid "Autoload is very high (%s KB) — it may slow every page load."
+msgstr "Autoload molt alt (%s KB) — pot alentir cada càrrega de pàgina."
+
+msgid "Review wp_options"
+msgstr "Revisar wp_options"
+
+#, php-format
+msgid "Autoload is elevated (%s KB) — review large or unnecessary autoloaded options."
+msgstr "Autoload elevat (%s KB) — convé revisar opcions grans o autoload innecessari."
+
+msgid "Clean transients"
+msgstr "Netejar transients"
+
+msgid "General cleanup"
+msgstr "Neteja general"
+
+msgid "Review options"
+msgstr "Revisar opcions"
+
+msgid "Options inventory cache is not ready yet — open wp_options once to complete the diagnosis."
+msgstr "Encara no hi ha inventari d'opcions en memòria cau — obre wp_options per completar el diagnòstic."
+
+msgid "Refresh now"
+msgstr "Actualitza ara"
+
+msgid "Review tables"
+msgstr "Revisar taules"
+
+msgid "View tables"
+msgstr "Veure taules"
+
+#, php-format
+msgid "Approx. %s KB of estimated fragmentation on prefixed tables."
+msgstr "Aprox. %s KB de fragmentació estimada a les taules del prefix."
+
+msgid "Optimize tables"
+msgstr "Optimitzar taules"
+
+msgid "Review CRON"
+msgstr "Revisar CRON"
+
+msgid "Show without callback"
+msgstr "Veure sense callback"
+
+msgid "DISABLE_WP_CRON is enabled — a server cron should run scheduled tasks."
+msgstr "DISABLE_WP_CRON està actiu — cal un cron del servidor per executar tasques programades."
+
+msgid "View CRON"
+msgstr "Veure CRON"
+
+msgid "No persistent object cache detected (Redis, Memcached…) — every request re-reads wp_options from the database."
+msgstr "No s'ha detectat cap cache d'objectes persistent (Redis, Memcached…) — cada petició torna a llegir wp_options de la base de dades."
+
+#, php-format
+msgid "You recently uninstalled «%1$s»: check for leftovers. Site-wide totals%2$s"
+msgstr "Has desinstal·lat «%1$s» fa poc: revisa si en queden restes. Total al lloc%2$s"
+
+msgid "Recommended: create a full database backup (includes wp_options and all extra tables) before cleaning. Single-table backups do not replace it."
+msgstr "Recomanat: fes un backup complet de la base de dades (inclou wp_options i totes les taules extra) abans de netejar. Els backups d'una sola taula no el substitueixen."
+
+msgid "Create full backup now"
+msgstr "Fer backup complet ara"
+
+msgid "Manage backups"
+msgstr "Gestionar backups"
+
+msgid "No relevant issues were detected with the current thresholds."
+msgstr "No s'han detectat problemes rellevants amb els llindars actuals."
+
+msgid "Urgent action"
+msgstr "Acció urgent"
+
+msgid "Attention recommended"
+msgstr "Atenció recomanada"
+
+msgid "Good standing"
+msgstr "Bon estat"
+
+msgid "There are critical items to review before cleaning or deleting."
+msgstr "Hi ha punts crítics que convé revisar abans de fer neteja o eliminacions."
+
+msgid "Some indicators need review; most actions are safe with a backup."
+msgstr "Alguns indicadors demanen revisió; la majoria d'accions són segures amb backup."
+
+msgid "Nothing notable outside usual thresholds. Keep backups and review periodically."
+msgstr "Res rellevant fora dels llindars habituals. Mantén backups i revisa periòdicament."
+
+msgid "No full backup"
+msgstr "Cap complet"
+
+msgid "Today"
+msgstr "Avui"
+
+msgid "Yesterday"
+msgstr "Ahir"
+
+#, php-format
+msgid "%d days ago"
+msgstr "Fa %d dies"
+
+msgid "📊 Current database status"
+msgstr "📊 Estat actual de la base de dades"
+
+msgid "Read-only summary of what is happening in your WordPress right now. Each action links to the right tab."
+msgstr "Resum de lectura del que passa ara mateix al teu WordPress. Cada acció et porta a la pestanya adequada."
+
+msgctxt "Status screen: expired transients label"
+msgid "Expired transients"
+msgstr "Transients caducats"
+
+msgid "Plugin tables"
+msgstr "Taules de plugins"
+
+msgid "Latest backup"
+msgstr "Darrer backup"
+
+msgid "Overdue CRON"
+msgstr "CRON endarrerit"
+
+msgid "DB size"
+msgstr "Mida BD"
+
+msgid "«Plugin tables»: tables plugins created in the database that are not part of WordPress core."
+msgstr "«Taules de plugins»: taules que els plugins han creat a la base de dades i que no formen part del nucli de WordPress."
+
+msgid "Computed:"
+msgstr "Calculat:"
+
+msgid "figures are kept for up to 5 minutes"
+msgstr "les xifres es guarden fins a 5 minuts"
+
+msgid "Refresh data"
+msgstr "Actualitza les dades"
+
+msgid "wp_options inventory: cache OK"
+msgstr "Inventari wp_options: memòria cau OK"
+
+msgid "wp_options inventory: open the wp_options tab once"
+msgstr "Inventari wp_options: cal obrir la pestanya wp_options"
+
+#, php-format
+msgid "CRON: %1$s active · %2$s overdue · %3$s without callback · %4$s paused"
+msgstr "CRON: %1$s actius · %2$s endarrerits · %3$s sense callback · %4$s pausats"
+
+msgid "View CRON →"
+msgstr "Veure CRON →"
+
+msgid "Recommended priorities"
+msgstr "Prioritats recomanades"
+
+msgid "Hide this notice for 7 days"
+msgstr "Amagar aquest avís durant 7 dies"
+
+msgid "Hide 7 days"
+msgstr "Amaga 7 dies"
+
+msgid "Space freed by this plugin"
+msgstr "Espai alliberat amb aquest plugin"
+
+msgid "wp_options summary"
+msgstr "Resum wp_options"
+
+msgid "Total options, excluding transients"
+msgstr "Opcions totals, sense transients"
+
+msgid "Options from plugins that are gone"
+msgstr "Opcions de plugins que ja no hi són"
+
+msgid "Options from inactive plugins"
+msgstr "Opcions de plugins inactius"
+
+msgid "Options with no plugin detected"
+msgstr "Opcions sense plugin detectat"
+
+msgid "Open wp_options →"
+msgstr "Obrir wp_options →"
+
+msgid "Auto-drafts"
+msgstr "Esborranys automàtics"
+
+msgid "Posts in trash"
+msgstr "Entrades a la paperera"
+
+msgid "Comments in trash"
+msgstr "Comentaris a la paperera"
+
+msgid "Autoloaded options"
+msgstr "Opcions amb autoload"
+
+msgid "Accumulated content"
+msgstr "Contingut acumulat"
+
+msgid "Go to General cleanup →"
+msgstr "Anar a Neteja general →"
+
+msgid "Biggest tables"
+msgstr "Taules més grans"
+
+msgid "View tables →"
+msgstr "Veure taules →"
+
+msgid "Top autoload (heaviest options)"
+msgstr "Top autoload (opcions més pesades)"
+
+msgid "Full diagnosis →"
+msgstr "Diagnòstic complet →"
+
+#, php-format
+msgid "These options add up to %1$s KB of the %2$s KB total autoload."
+msgstr "Aquestes opcions sumen %1$s KB dels %2$s KB d'autoload total."
+
+msgid "Recent plugin and theme changes"
+msgstr "Darrers canvis de plugins i temes"
+
+msgid "Full history →"
+msgstr "Historial complet →"
+
+msgid "No events recorded yet. Installs, uninstalls, activations, and updates will be logged from now on."
+msgstr "Encara no hi ha esdeveniments registrats. A partir d'ara s'anotaran instal·lacions, desinstal·lacions, activacions i actualitzacions."
+
+msgid "⏰ Automatic cleanup"
+msgstr "⏰ Neteja automàtica"
+
+#, php-format
+msgid "Automatic cleanup is enabled (%s schedule)."
+msgstr "La neteja automàtica està activa (freqüència %s)."
+
+msgid "Next run:"
+msgstr "Propera execució:"
+
+msgid "We recommend enabling scheduled cleanup to prevent database clutter from building up."
+msgstr "Recomanem activar la neteja programada per mantenir la base de dades sense acumular residus."
+
+msgid "Suggestion:"
+msgstr "Suggeriment:"
+
+msgid "Actions:"
+msgstr "Accions:"
+
+#, php-format
+msgid "Current fragmentation: %s KB. It will be optimized on the next scheduled cleanup."
+msgstr "Fragmentació actual: %s KB. S'optimitzarà a la propera neteja programada."
+
+#, php-format
+msgid "Current fragmentation: %s KB. It is not part of the scheduled cleanup."
+msgstr "Fragmentació actual: %s KB. No està inclosa a la neteja programada."
+
+msgid "Last automatic run:"
+msgstr "Darrera execució automàtica:"
+
+msgid "Manage schedule"
+msgstr "Gestionar programació"
+
+msgid "Set up automatic cleanup"
+msgstr "Configurar neteja automàtica"
+
+msgid "Tip: create a backup before any bulk deletion. After cleanup, purge cache (e.g. LiteSpeed Purge All)."
+msgstr "Consell: crea un backup abans de qualsevol eliminació massiva. Després de netejar, purga la memòria cau (p. ex. LiteSpeed Purge All)."
+
+msgid "Day mode"
+msgstr "Mode dia"
+
+msgid "Night mode"
+msgstr "Mode nit"
+
+msgid "Auto mode"
+msgstr "Mode auto"
+
+msgid "Follows sunrise and sunset (changes with the seasons)"
+msgstr "Segueix la sortida i la posta de sol (canvia amb les estacions)"
+
+#, php-format
+msgid "%d expired transient group removed"
+msgid_plural "%d expired transient groups removed"
+msgstr[0] "%d grup de transients expirat eliminat"
+msgstr[1] "%d grups de transients expirats eliminats"
+
+#, php-format
+msgid "%d transient deleted"
+msgid_plural "%d transients deleted"
+msgstr[0] "%d transient eliminat"
+msgstr[1] "%d transients eliminats"
+
+#, php-format
+msgid "%d revision deleted"
+msgid_plural "%d revisions deleted"
+msgstr[0] "%d revisió eliminada"
+msgstr[1] "%d revisions eliminades"
+
+#, php-format
+msgid "%d auto-draft deleted"
+msgid_plural "%d auto-drafts deleted"
+msgstr[0] "%d esborrany automàtic eliminat"
+msgstr[1] "%d esborranys automàtics eliminats"
+
+#, php-format
+msgid "%d trashed post deleted"
+msgid_plural "%d trashed posts deleted"
+msgstr[0] "%d entrada de la paperera eliminada"
+msgstr[1] "%d entrades de la paperera eliminades"
+
+#, php-format
+msgid "%d spam comment deleted"
+msgid_plural "%d spam comments deleted"
+msgstr[0] "%d comentari spam eliminat"
+msgstr[1] "%d comentaris spam eliminats"
+
+#, php-format
+msgid "%d trashed comment deleted"
+msgid_plural "%d trashed comments deleted"
+msgstr[0] "%d comentari de la paperera eliminat"
+msgstr[1] "%d comentaris de la paperera eliminats"
+
+#, php-format
+msgid "%d orphan postmeta row deleted"
+msgid_plural "%d orphan postmeta rows deleted"
+msgstr[0] "%d metadada òrfena de postmeta eliminada"
+msgstr[1] "%d metadades òrfenes de postmeta eliminades"
+
+#, php-format
+msgid "%d orphan commentmeta row deleted"
+msgid_plural "%d orphan commentmeta rows deleted"
+msgstr[0] "%d metadada òrfena de commentmeta eliminada"
+msgstr[1] "%d metadades òrfenes de commentmeta eliminades"
+
+#, php-format
+msgid "%d orphan usermeta row deleted"
+msgid_plural "%d orphan usermeta rows deleted"
+msgstr[0] "%d metadada òrfena d'usermeta eliminada"
+msgstr[1] "%d metadades òrfenes d'usermeta eliminades"
+
+#, php-format
+msgid "%d orphan termmeta row deleted"
+msgid_plural "%d orphan termmeta rows deleted"
+msgstr[0] "%d metadada òrfena de termmeta eliminada"
+msgstr[1] "%d metadades òrfenes de termmeta eliminades"
+
+#, php-format
+msgid "%d option deleted"
+msgid_plural "%d options deleted"
+msgstr[0] "%d opció eliminada"
+msgstr[1] "%d opcions eliminades"
+
+#, php-format
+msgid "%s new option"
+msgid_plural "%s new options"
+msgstr[0] "%s opció nova"
+msgstr[1] "%s opcions noves"
+
+#, php-format
+msgid "%s new table"
+msgid_plural "%s new tables"
+msgstr[0] "%s taula nova"
+msgstr[1] "%s taules noves"
+
+#, php-format
+msgid "%s expired transient is using space in wp_options."
+msgid_plural "%s expired transients are using space in wp_options."
+msgstr[0] "%s transient caducat ocupa espai a wp_options."
+msgstr[1] "%s transients caducats ocupen espai a wp_options."
+
+#, php-format
+msgid "%s orphan metadata row detected."
+msgid_plural "%s orphan metadata rows detected."
+msgstr[0] "%s registre de metadades orfe detectat."
+msgstr[1] "%s registres de metadades òrfenes detectats."
+
+#, php-format
+msgid "%s option from an uninstalled plugin remains in wp_options."
+msgid_plural "%s options from uninstalled plugins remain in wp_options."
+msgstr[0] "%s opció d'un plugin desinstal·lat encara és a wp_options."
+msgstr[1] "%s opcions de plugins desinstal·lats encara són a wp_options."
+
+#, php-format
+msgid "%s option has no plugin detected — manual review recommended."
+msgid_plural "%s options have no plugin detected — manual review recommended."
+msgstr[0] "%s opció sense plugin detectat — cal revisió manual."
+msgstr[1] "%s opcions sense plugin detectat — cal revisió manual."
+
+#, php-format
+msgid "%s plugin-created table looks like a leftover from a removed plugin."
+msgid_plural "%s plugin-created tables look like leftovers from removed plugins."
+msgstr[0] "%s taula creada per un plugin sembla resta d'un plugin eliminat."
+msgstr[1] "%s taules creades per plugins semblen restes de plugins eliminats."
+
+#, php-format
+msgid "%s plugin-created table (not WordPress core) — review before deleting anything."
+msgid_plural "%s plugin-created tables (not WordPress core) — review before deleting anything."
+msgstr[0] "%s taula creada per un plugin (no és del nucli de WordPress) — revisa abans d'eliminar res."
+msgstr[1] "%s taules creades per plugins (no són del nucli de WordPress) — revisa abans d'eliminar res."
+
+#, php-format
+msgid "%s overdue CRON event."
+msgid_plural "%s overdue CRON events."
+msgstr[0] "%s esdeveniment CRON endarrerit."
+msgstr[1] "%s esdeveniments CRON endarrerits."
+
+#, php-format
+msgid "%s CRON event has no registered callback (possibly orphaned)."
+msgid_plural "%s CRON events have no registered callback (possibly orphaned)."
+msgstr[0] "%s esdeveniment CRON sense callback registrat (possiblement orfe)."
+msgstr[1] "%s esdeveniments CRON sense callback registrat (possiblement orfes)."
+
+#, php-format
+msgid "%s suspect table"
+msgid_plural "%s suspect tables"
+msgstr[0] "%s taula sospitosa"
+msgstr[1] "%s taules sospitoses"
+
+#, php-format
+msgid "%s orphan option"
+msgid_plural "%s orphan options"
+msgstr[0] "%s opció orfa"
+msgstr[1] "%s opcions òrfenes"
+
+#, php-format
+msgid "Latest full backup is %s day old — download it or create a new one."
+msgid_plural "Latest full backup is %s days old — download it or create a new one."
+msgstr[0] "L'últim backup complet té %s dia — descarrega'l o crea'n un de nou."
+msgstr[1] "L'últim backup complet té %s dies — descarrega'l o crea'n un de nou."
+
+msgid "Custom map"
+msgstr "Mapa manual"
+
+msgid "Activation key map"
+msgstr "Mapa activació"
+
+msgid "Bootstrap file"
+msgstr "Fitxer bootstrap"
+
+msgid "Code scan"
+msgstr "Escaneig de codi"
+
+msgid "Plugin folder slug"
+msgstr "Carpeta plugin (slug)"
+
+msgid "Plugin file"
+msgstr "Fitxer plugin"
+
+msgid "Prefix map"
+msgstr "Mapa prefixos"
+
+msgid "Name heuristic"
+msgstr "Nom / heurística"
+
+msgid "Auto prefix group"
+msgstr "Prefix automàtic"
+
+msgid "Map"
+msgstr "Mapa"
+
+msgid "Widget"
+msgstr "Widget"
+
+msgid "Auto"
+msgstr "Auto"
+
+msgid "Manual"
+msgstr "Manual"
+
+msgid "Installed plugin"
+msgstr "Plugin instal·lat"
+
+msgid "Uncertain"
+msgstr "Incert"
+
+msgid "Hint"
+msgstr "Hint"
+
+msgid "Table map"
+msgstr "Mapa taula"
+
+msgid "Table prefix"
+msgstr "Prefix taula"
+
+msgctxt "Detection source: table family"
+msgid "Table family"
+msgstr "Família taules"
+
+msgid "Codescan family"
+msgstr "Família codescan"
+
+msgid "Table signature"
+msgstr "Signatura taula"
+
+msgid "Table slug"
+msgstr "Slug taula"
+
+msgid "Once every hour"
+msgstr "Cada hora"
+
+msgid "Twice daily"
+msgstr "Dues vegades al dia"
+
+msgid "Once daily"
+msgstr "Un cop al dia"
+
+msgid "Once weekly"
+msgstr "Un cop per setmana"
+
+msgid "Once daily (TSO)"
+msgstr "Un cop al dia (TSO)"
+
+msgid "Once weekly (TSO)"
+msgstr "Un cop per setmana (TSO)"
+
+msgid "Once monthly (TSO)"
+msgstr "Un cop al mes (TSO)"
+
+#, php-format
+msgid "%s frequency."
+msgstr "Freqüència %s."
+
+#, php-format
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] "%d segon"
+msgstr[1] "%d segons"
+
+#, php-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] "%d minut"
+msgstr[1] "%d minuts"
+
+#, php-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d hora"
+msgstr[1] "%d hores"
+
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d dia"
+msgstr[1] "%d dies"
+
+#, php-format
+msgid "%d week"
+msgid_plural "%d weeks"
+msgstr[0] "%d setmana"
+msgstr[1] "%d setmanes"
+
+#, php-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] "%d mes"
+msgstr[1] "%d mesos"
+
+#, php-format
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] "%d any"
+msgstr[1] "%d anys"

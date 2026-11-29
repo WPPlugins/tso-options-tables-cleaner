@@ -1,0 +1,3174 @@
+# TSO Options & Tables Cleaner - template
+# Copyright (C) 2025 Tu Soporte Online
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: TSO Options & Tables Cleaner 1.4.9\n"
+"POT-Creation-Date: 2026-11-28 20:23+0000\n"
+"PO-Revision-Date: 2026-11-28 20:23+0000\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: tso-options-tables-cleaner\n"
+
+#. Plugin header — Description (Plugins screen)
+msgid "Cleans wp_options, orphan metadata, revisions, and leftover plugin tables. Backup and table optimizer. UI: CA / ES / EN."
+msgstr ""
+
+#. Translation key: tab_cleanup
+msgid "🧹 General cleanup"
+msgstr ""
+
+#. Translation key: tab_options
+msgid "⚙️ WP-OPTIONS"
+msgstr ""
+
+#. Translation key: tab_tables
+msgid "📦 Extra tables"
+msgstr ""
+
+#. Translation key: page_title
+msgid "🧹 TSO Options & Tables Cleaner"
+msgstr ""
+
+#. Translation key: stat_autoload
+msgid "Total autoload"
+msgstr ""
+
+#. Translation key: stat_transients_expired
+msgid "Expired transients"
+msgstr ""
+
+#. Translation key: stat_transients_total
+msgid "Total transients"
+msgstr ""
+
+#. Translation key: stat_revisions
+msgid "Revisions"
+msgstr ""
+
+#. Translation key: stat_trash
+msgid "Trash posts"
+msgstr ""
+
+#. Translation key: stat_spam
+msgid "Spam"
+msgstr ""
+
+#. Translation key: stat_orphan_meta
+msgid "Orphan metadata"
+msgstr ""
+
+#. Translation key: action_optimize
+msgid "Optimize fragmented tables"
+msgstr ""
+
+#. Translation key: action_optimize_desc
+msgid "Defragments and rebuilds all fragmented database tables (WordPress core and plugin tables). Improves SQL query performance."
+msgstr ""
+
+#. Translation key: action_optimize_btn
+msgid "🔧 Optimize fragmented tables"
+msgstr ""
+
+#. Translation key: action_optimize_tag
+msgid "ℹ️ Maintenance"
+msgstr ""
+
+#. Translation key: action_optimize_confirm
+msgid "Run OPTIMIZE TABLE on core and fragmented tables? This can lock tables briefly."
+msgstr ""
+
+#. Translation key: schedule_optimize_hint_kb
+#, php-format
+msgid "%s KB fragmented (InnoDB hint)"
+msgstr ""
+
+#. Translation key: schedule_optimize_hint_none
+msgid "Maintenance — optimizes core and fragmented tables"
+msgstr ""
+
+#. Translation key: filter_search_ph
+msgid "🔍 Search option..."
+msgstr ""
+
+#. Translation key: filter_btn
+msgid "Filter"
+msgstr ""
+
+#. Translation key: filter_clear
+msgid "✕ Clear"
+msgstr ""
+
+#. Translation key: filter_all_groups
+msgid "All groups"
+msgstr ""
+
+#. Translation key: filter_autoload_all
+msgid "Autoload: all"
+msgstr ""
+
+#. Translation key: filter_safety_all
+msgid "Safety: all"
+msgstr ""
+
+#. Translation key: opt_inactive
+msgid "✅ Inactive plugin (cleanable)"
+msgstr ""
+
+#. Translation key: opt_active
+msgid "⚠️ Active plugin"
+msgstr ""
+
+#. Translation key: opt_unknown
+msgid "❓ Unknown"
+msgstr ""
+
+#. Translation key: opt_core
+msgid "🔒 WP Core"
+msgstr ""
+
+#. Translation key: opt_sort_alpha
+msgid "A → Z"
+msgstr ""
+
+#. Translation key: opt_sort_size
+msgid "Size ↓"
+msgstr ""
+
+#. Translation key: col_name
+msgid "Option name"
+msgstr ""
+
+#. Translation key: col_size_label
+msgid "Size"
+msgstr ""
+
+#. Translation key: col_autoload_label
+msgid "Autoload"
+msgstr ""
+
+#. Translation key: col_actions
+msgid "Actions"
+msgstr ""
+
+#. Translation key: btn_search
+msgid "🔍 Search"
+msgstr ""
+
+#. Translation key: btn_assign
+msgid "Assign"
+msgstr ""
+
+#. Translation key: btn_reassign
+msgid "✏️ Reassign"
+msgstr ""
+
+#. Translation key: btn_autoload_off
+msgid "🔇 Autoload off"
+msgstr ""
+
+#. Translation key: btn_autoload_off_tip
+msgid "Disable autoload: this option will not be loaded automatically on every page, freeing memory."
+msgstr ""
+
+#. Translation key: badge_manual
+msgid "manual"
+msgstr ""
+
+#. Translation key: select_all_title
+msgid "Select all"
+msgstr ""
+
+#. Translation key: lbl_autoload_kb
+msgid "Autoload: "
+msgstr ""
+
+#. Translation key: lbl_total_options
+msgid "Total options: "
+msgstr ""
+
+#. Translation key: lbl_entries
+msgid " options · "
+msgstr ""
+
+#. Translation key: lbl_showing
+msgid "Showing "
+msgstr ""
+
+#. Translation key: lbl_showing_mid
+msgid " options. 🔒 WP Core = not deletable · ⚠️ Inactive = safe to delete · ✅ Active = plugin will regenerate it"
+msgstr ""
+
+#. Translation key: lbl_selected_zero
+msgid "0 selected"
+msgstr ""
+
+#. Translation key: tables_title
+msgid "📊 Extra tables summary"
+msgstr ""
+
+#. Translation key: tables_list
+msgid "📋 Extra tables list"
+msgstr ""
+
+#. Translation key: stat_tables_extra
+msgid "Extra tables"
+msgstr ""
+
+#. Translation key: stat_tables_size
+msgid "Total extra size"
+msgstr ""
+
+#. Translation key: col_table
+msgid "Table"
+msgstr ""
+
+#. Translation key: col_detected
+msgid "Detected plugin"
+msgstr ""
+
+#. Translation key: col_status
+msgid "Status"
+msgstr ""
+
+#. Translation key: col_action_table
+msgid "Action"
+msgstr ""
+
+#. Translation key: tables_desc
+msgid "Tables that do not belong to WordPress core. Leftovers from plugins you have fully removed may be deletable when Status and Usage estimate indicate it. If the plugin folder still exists under wp-content/plugins and the plugin is only deactivated, dropping its tables here is not allowed."
+msgstr ""
+
+#. Translation key: tables_empty
+msgid "No extra tables detected"
+msgstr ""
+
+#. Translation key: tables_empty_desc
+msgid "The database has no plugin table residues."
+msgstr ""
+
+#. Translation key: tables_selected
+msgid " selected"
+msgstr ""
+
+#. Translation key: tables_bulk_delete
+msgid "🗑️ Delete selected"
+msgstr ""
+
+#. Translation key: tables_export_drop_sql
+msgid "🧾 Export DROP SQL"
+msgstr ""
+
+#. Translation key: tables_export_invalid
+msgid "No valid tables selected for SQL export."
+msgstr ""
+
+#. Translation key: tables_usage_estimate
+msgid "Usage estimate"
+msgstr ""
+
+#. Translation key: tables_rows
+msgid "Rows"
+msgstr ""
+
+#. Translation key: tables_usage_in_use
+msgid "In use"
+msgstr ""
+
+#. Translation key: tables_usage_in_use_desc
+msgid "Linked to an active plugin or updated recently."
+msgstr ""
+
+#. Translation key: tables_usage_not_in_use
+msgid "Not in use"
+msgstr ""
+
+#. Translation key: tables_usage_not_in_use_desc
+msgid "No active signals detected. Check the Status column to see whether the plugin still exists."
+msgstr ""
+
+#. Translation key: assign_title
+msgid "➕ Assign option to a plugin"
+msgstr ""
+
+#. Translation key: assign_existing
+msgid "Add to existing group"
+msgstr ""
+
+#. Translation key: assign_select_ph
+msgid "-- Select a group --"
+msgstr ""
+
+#. Translation key: assign_save_existing
+msgid "Assign to group"
+msgstr ""
+
+#. Translation key: assign_new
+msgid "Create a new group"
+msgstr ""
+
+#. Translation key: assign_new_ph
+msgid "Plugin or group name..."
+msgstr ""
+
+#. Translation key: assign_save_new
+msgid "Create and assign"
+msgstr ""
+
+#. Translation key: js_confirm_delete
+msgid "DELETE: "
+msgstr ""
+
+#. Translation key: js_confirm_delete_active
+msgid "⚠️ WARNING: the plugin is ACTIVE.\\nDeleting this option may affect the plugin.\\n\\nDelete: "
+msgstr ""
+
+#. Translation key: js_confirm_table
+msgid "⛔ DELETE TABLE "
+msgstr ""
+
+#. Translation key: js_confirm_irreversible
+msgid "\\nTHIS ACTION IS IRREVERSIBLE."
+msgstr ""
+
+#. Translation key: js_confirm_bulk_pre
+msgid "⛔ DELETE "
+msgstr ""
+
+#. Translation key: js_confirm_bulk_post
+msgid " table(s)?\\n\\nTHIS ACTION IS IRREVERSIBLE."
+msgstr ""
+
+#. Translation key: footer_cache
+msgid "Remember to do <strong>LiteSpeed Cache → Purge All</strong> (or clear your cache plugin) after any cleanup. Always make a <strong>backup</strong> first."
+msgstr ""
+
+#. Translation key: status_active
+msgid "✅ Active"
+msgstr ""
+
+#. Translation key: status_inactive
+msgid "⚠️ Inactive"
+msgstr ""
+
+#. Translation key: act_all_transients_title
+msgid "All transients"
+msgstr ""
+
+#. Translation key: act_revisions_title
+msgid "Post revisions"
+msgstr ""
+
+#. Translation key: act_old_revisions_title
+msgid "Old post revisions"
+msgstr ""
+
+#. Translation key: act_auto_drafts_title
+msgid "Auto drafts"
+msgstr ""
+
+#. Translation key: act_trashed_posts_title
+msgid "Trashed posts"
+msgstr ""
+
+#. Translation key: act_old_trashed_posts_title
+msgid "Old trashed posts"
+msgstr ""
+
+#. Translation key: act_spam_comments_title
+msgid "Spam comments"
+msgstr ""
+
+#. Translation key: act_trashed_comments_title
+msgid "Trashed comments"
+msgstr ""
+
+#. Translation key: act_old_trashed_comments_title
+msgid "Old trashed comments"
+msgstr ""
+
+#. Translation key: act_orphan_postmeta_title
+msgid "Orphan postmeta"
+msgstr ""
+
+#. Translation key: act_orphan_commentmeta_title
+msgid "Orphan commentmeta"
+msgstr ""
+
+#. Translation key: act_orphan_usermeta_title
+msgid "Orphan usermeta"
+msgstr ""
+
+#. Translation key: act_orphan_termmeta_title
+msgid "Orphan termmeta"
+msgstr ""
+
+#. Translation key: risk_safe_label
+msgid "🟢 Safe"
+msgstr ""
+
+#. Translation key: risk_caution_label
+msgid "🟡 Caution"
+msgstr ""
+
+#. Translation key: act_expired_transients_desc
+msgid "Transients that have passed their expiry date. They can be deleted with no risk."
+msgstr ""
+
+#. Translation key: act_all_transients_desc
+msgid "All transients, including active ones. WordPress and plugins will regenerate them automatically."
+msgstr ""
+
+#. Translation key: act_revisions_desc
+msgid "History of previous versions of posts. Once deleted, old versions cannot be recovered."
+msgstr ""
+
+#. Translation key: act_old_revisions_desc
+msgid "Only revisions older than the configured number of days will be deleted."
+msgstr ""
+
+#. Translation key: act_auto_drafts_desc
+msgid "Drafts created automatically by WordPress. They can be deleted safely."
+msgstr ""
+
+#. Translation key: act_trashed_posts_desc
+msgid "Posts, pages and CPTs in the WordPress trash."
+msgstr ""
+
+#. Translation key: act_old_trashed_posts_desc
+msgid "Only posts, pages and CPTs that have stayed in the trash longer than the configured number of days will be deleted."
+msgstr ""
+
+#. Translation key: act_spam_comments_desc
+msgid "Comments marked as spam by Akismet or manually."
+msgstr ""
+
+#. Translation key: act_trashed_comments_desc
+msgid "Comments that have been deleted and are in the trash."
+msgstr ""
+
+#. Translation key: act_old_trashed_comments_desc
+msgid "Only comments that have stayed in the trash longer than the configured number of days will be deleted."
+msgstr ""
+
+#. Translation key: act_orphan_postmeta_desc
+msgid "wp_postmeta records pointing to posts that no longer exist."
+msgstr ""
+
+#. Translation key: act_orphan_commentmeta_desc
+msgid "wp_commentmeta records pointing to comments that no longer exist."
+msgstr ""
+
+#. Translation key: act_orphan_usermeta_desc
+msgid "wp_usermeta records pointing to users that no longer exist."
+msgstr ""
+
+#. Translation key: act_orphan_termmeta_desc
+msgid "wp_termmeta records pointing to terms/categories that no longer exist."
+msgstr ""
+
+#. Translation key: act_expired_transients_confirm
+msgid "Delete expired transients?"
+msgstr ""
+
+#. Translation key: act_all_transients_confirm
+msgid "Delete ALL transients? They will be regenerated automatically."
+msgstr ""
+
+#. Translation key: act_revisions_confirm
+msgid "Delete revisions? You will not be able to recover previous versions."
+msgstr ""
+
+#. Translation key: act_old_revisions_confirm
+msgid "Delete old revisions?"
+msgstr ""
+
+#. Translation key: act_auto_drafts_confirm
+msgid "Delete auto drafts?"
+msgstr ""
+
+#. Translation key: act_trashed_posts_confirm
+msgid "Empty the posts trash?"
+msgstr ""
+
+#. Translation key: act_old_trashed_posts_confirm
+msgid "Delete old trashed posts?"
+msgstr ""
+
+#. Translation key: act_spam_comments_confirm
+msgid "Delete spam comments?"
+msgstr ""
+
+#. Translation key: act_trashed_comments_confirm
+msgid "Empty the comments trash?"
+msgstr ""
+
+#. Translation key: act_old_trashed_comments_confirm
+msgid "Delete old trashed comments?"
+msgstr ""
+
+#. Translation key: act_orphan_postmeta_confirm
+msgid "Delete orphan post metadata?"
+msgstr ""
+
+#. Translation key: act_orphan_commentmeta_confirm
+msgid "Delete orphan comment metadata?"
+msgstr ""
+
+#. Translation key: act_orphan_usermeta_confirm
+msgid "Delete orphan user metadata?"
+msgstr ""
+
+#. Translation key: act_orphan_termmeta_confirm
+msgid "Delete orphan term metadata?"
+msgstr ""
+
+#. Translation key: auto_clean_title
+msgid "⏰ Scheduled automatic cleanup"
+msgstr ""
+
+#. Translation key: auto_clean_enable
+msgid "Enable automatic cleanup"
+msgstr ""
+
+#. Translation key: auto_clean_freq
+msgid "Frequency:"
+msgstr ""
+
+#. Translation key: auto_clean_daily
+msgid "Daily"
+msgstr ""
+
+#. Translation key: auto_clean_weekly
+msgid "Weekly"
+msgstr ""
+
+#. Translation key: auto_clean_monthly
+msgid "Monthly"
+msgstr ""
+
+#. Translation key: auto_clean_actions
+msgid "Actions to run:"
+msgstr ""
+
+#. Translation key: cleanup_older_than_days
+msgid "Older than (days):"
+msgstr ""
+
+#. Translation key: cleanup_older_than
+msgid "Older than"
+msgstr ""
+
+#. Translation key: cleanup_days
+msgid "days"
+msgstr ""
+
+#. Translation key: auto_clean_email
+msgid "Send notification email to "
+msgstr ""
+
+#. Translation key: auto_clean_save
+msgid "Save settings"
+msgstr ""
+
+#. Translation key: auto_clean_last
+msgid "Last run"
+msgstr ""
+
+#. Translation key: auto_clean_next
+msgid "Next"
+msgstr ""
+
+#. Translation key: auto_clean_none
+msgid "Not scheduled"
+msgstr ""
+
+#. Translation key: auto_clean_saved_ok
+msgid "Saved. Next: "
+msgstr ""
+
+#. Translation key: auto_clean_saved_off
+msgid "Saved (disabled)"
+msgstr ""
+
+#. Translation key: auto_clean_act_comments
+msgid "Deleted comments"
+msgstr ""
+
+#. Translation key: auto_saved_label
+msgid "🧹 Total freed"
+msgstr ""
+
+#. Translation key: map_uninstalled
+msgid "(uninstalled)"
+msgstr ""
+
+#. Translation key: map_notice_count
+msgid "wp_options key(s) pending confirmation"
+msgstr ""
+
+#. Translation key: map_notice_review
+msgid "Review now →"
+msgstr ""
+
+#. Translation key: map_orphan_keys
+msgid "orphan entries removed from options map"
+msgstr ""
+
+#. Translation key: map_orphan_tables
+msgid "orphan entries removed from tables map"
+msgstr ""
+
+#. Translation key: map_pending_title
+msgid "key(s) pending confirmation"
+msgstr ""
+
+#. Translation key: map_pending_desc
+msgid "Detected during bulk updates. Confirm which plugin they belong to."
+msgstr ""
+
+#. Translation key: map_pending_review
+msgid "✅ Review"
+msgstr ""
+
+#. Translation key: map_pending_dismiss
+msgid "✕ Dismiss all"
+msgstr ""
+
+#. Translation key: map_pending_dismiss_confirm
+msgid "Dismiss all pending keys?"
+msgstr ""
+
+#. Translation key: map_pending_select
+msgid "Choose plugin"
+msgstr ""
+
+#. Translation key: map_pending_confirm
+msgid "✅ Confirm"
+msgstr ""
+
+#. Translation key: map_retro_btn
+msgid "🔍 Scan existing plugins"
+msgstr ""
+
+#. Translation key: map_retro_scanning
+msgid "⏳ Scanning..."
+msgstr ""
+
+#. Translation key: map_retro_done
+msgid "Scan completed"
+msgstr ""
+
+#. Translation key: btn_no_clean
+msgid "✅ Nothing to clean"
+msgstr ""
+
+#. Translation key: lbl_zero_clean
+msgid " — already clean"
+msgstr ""
+
+#. Translation key: lbl_entries2
+msgid " entries"
+msgstr ""
+
+#. Translation key: lbl_transients_group
+msgid "Transients / Temporary"
+msgstr ""
+
+#. Translation key: lbl_transients_count
+msgid " entries · "
+msgstr ""
+
+#. Translation key: lbl_footer_info
+msgid "🟢 Safe: no risk &nbsp;·&nbsp; 🟡 Caution: review first &nbsp;·&nbsp; Make a <strong>backup</strong> before any bulk cleanup. Do <strong>LiteSpeed Purge All</strong> afterwards."
+msgstr ""
+
+#. Translation key: trans_expired
+msgid "⌛ expired"
+msgstr ""
+
+#. Translation key: trans_timeout
+msgid "⏳ timeout"
+msgstr ""
+
+#. Translation key: trans_value
+msgid "♾️ value"
+msgstr ""
+
+#. Translation key: lbl_view
+msgid "View"
+msgstr ""
+
+#. Translation key: lbl_no_plugin
+msgid "No plugin detected"
+msgstr ""
+
+#. Translation key: status_not_installed
+msgid "✕ Not installed"
+msgstr ""
+
+#. Translation key: tab_history
+msgid "📅 History"
+msgstr ""
+
+#. Translation key: tab_cron
+msgid "⏱️ CRON"
+msgstr ""
+
+#. Translation key: hist_page_title
+msgid "📅 Plugin and theme history"
+msgstr ""
+
+#. Translation key: hist_desc
+msgid "Event log of plugins and themes since TSO Options & Tables Cleaner was installed. Previous actions are shown in the \"Current status\" section."
+msgstr ""
+
+#. Translation key: hist_filter_all
+msgid "All"
+msgstr ""
+
+#. Translation key: hist_filter_plugins
+msgid "Plugins"
+msgstr ""
+
+#. Translation key: hist_filter_themes
+msgid "Themes"
+msgstr ""
+
+#. Translation key: hist_filter_action_all
+msgid "All actions"
+msgstr ""
+
+#. Translation key: hist_filter_action_activated
+msgid "✅ Activated"
+msgstr ""
+
+#. Translation key: hist_filter_action_deactivated
+msgid "⚠️ Deactivated"
+msgstr ""
+
+#. Translation key: hist_filter_action_installed
+msgid "📥 Installed"
+msgstr ""
+
+#. Translation key: hist_filter_action_updated
+msgid "🔄 Updated"
+msgstr ""
+
+#. Translation key: hist_filter_action_deleted
+msgid "🗑️ Deleted"
+msgstr ""
+
+#. Translation key: hist_col_date
+msgid "Date and time"
+msgstr ""
+
+#. Translation key: hist_col_type
+msgid "Type"
+msgstr ""
+
+#. Translation key: hist_col_name
+msgid "Name"
+msgstr ""
+
+#. Translation key: hist_col_file
+msgid "File / Slug"
+msgstr ""
+
+#. Translation key: hist_col_details
+msgid "Details"
+msgstr ""
+
+#. Translation key: hist_filter_action_keys_mapped
+msgid "🔑 New wp_options keys"
+msgstr ""
+
+#. Translation key: hist_filter_action_tables_mapped
+msgid "📊 New database tables"
+msgstr ""
+
+#. Translation key: hist_action_keys_mapped
+msgid "New wp_options keys"
+msgstr ""
+
+#. Translation key: hist_action_tables_mapped
+msgid "New database tables"
+msgstr ""
+
+#. Translation key: hist_detail_keys_heading
+#, php-format
+msgid "New wp_options keys (%d)"
+msgstr ""
+
+#. Translation key: hist_detail_tables_heading
+#, php-format
+msgid "New tables (%d)"
+msgstr ""
+
+#. Translation key: hist_detail_more
+#, php-format
+msgid "… +%d more"
+msgstr ""
+
+#. Translation key: hist_empty
+msgid "No events recorded yet."
+msgstr ""
+
+#. Translation key: hist_empty_desc
+msgid "From now on, every activation, deactivation, installation, update or deletion of plugins and themes will be recorded here."
+msgstr ""
+
+#. Translation key: hist_clear_btn
+msgid "🗑️ Clear history"
+msgstr ""
+
+#. Translation key: hist_clear_confirm
+msgid "Clear all history? This action cannot be undone."
+msgstr ""
+
+#. Translation key: hist_cleared
+msgid "History cleared."
+msgstr ""
+
+#. Translation key: hist_section_log
+msgid "📋 Activity log"
+msgstr ""
+
+#. Translation key: hist_section_current
+msgid "🔌 Current plugin and theme status"
+msgstr ""
+
+#. Translation key: hist_current_desc
+msgid "Snapshot of all installed plugins and themes, with file date as installation reference."
+msgstr ""
+
+#. Translation key: hist_col_version
+msgid "Version"
+msgstr ""
+
+#. Translation key: hist_col_file_date
+msgid "File date (approx. install)"
+msgstr ""
+
+#. Translation key: hist_theme_active
+msgid "🎨 Active theme"
+msgstr ""
+
+#. Translation key: hist_theme_inactive
+msgid "🖼️ Installed theme"
+msgstr ""
+
+#. Translation key: hist_total_events
+msgid "Recorded events"
+msgstr ""
+
+#. Translation key: hist_search_ph
+msgid "🔍 Search by name..."
+msgstr ""
+
+#. Translation key: hist_action_activated
+msgid "Activated"
+msgstr ""
+
+#. Translation key: hist_action_deactivated
+msgid "Deactivated"
+msgstr ""
+
+#. Translation key: hist_action_installed
+msgid "Installed"
+msgstr ""
+
+#. Translation key: hist_action_updated
+msgid "Updated"
+msgstr ""
+
+#. Translation key: hist_action_deleted
+msgid "Deleted"
+msgstr ""
+
+#. Translation key: hist_type_plugin
+msgid "Plugin"
+msgstr ""
+
+#. Translation key: hist_type_theme
+msgid "Theme"
+msgstr ""
+
+#. Translation key: hist_recently_deactivated
+msgid "⌚ Recently deactivated (WordPress)"
+msgstr ""
+
+#. Translation key: hist_recently_desc
+msgid "Plugins recently deactivated as recorded by WordPress (recently_activated)."
+msgstr ""
+
+#. Privacy policy plugin name
+msgid "TSO Options & Tables Cleaner"
+msgstr ""
+
+#. Privacy policy paragraph 1
+msgid "This plugin stores one administrator preference: the interface language (Catalan, Spanish, or English). It is saved as user metadata (<code>wp_usermeta</code>, key: <code>tso_ui_lang</code>) only for the user who selected the language. No data is sent to external servers."
+msgstr ""
+
+#. Privacy policy paragraph 2
+msgid "If you use the Backup tab, generated SQL files are stored locally under your uploads directory (typically <code>wp-content/uploads/tso-options-tables-cleaner/backups/</code>) and are not transmitted to third-party services. Uninstalling the plugin removes that uploads folder (download backups first if you need to keep them)."
+msgstr ""
+
+msgid "Invalid table name."
+msgstr ""
+
+msgid "💾 Database backup"
+msgstr ""
+
+#. Autoload diagnosis remainder row (mostly transient autoload bytes).
+msgid "Transients (temporals)"
+msgstr ""
+
+#. Autoload diagnosis remainder row fallback when remainder is not mostly transients.
+msgid "Other autoload options"
+msgstr ""
+
+#. Autoload diagnosis panel title
+msgid "📊 Autoload Diagnosis"
+msgstr ""
+
+#. Autoload diagnosis subtitle
+msgid "Which entries make up the total?"
+msgstr ""
+
+#. Autoload diagnosis analyzed count; %d: number of entries in sample
+#, php-format
+msgid "%d entries analyzed"
+msgstr ""
+
+#. Autoload diagnosis footer tip
+msgid "Tip: options shown in red or orange are priority candidates for disabling autoload or deleting."
+msgstr ""
+
+#. Autoload diagnosis: note inside expandable “remainder” row (transients / options outside top list). %d: top-N sample size.
+#, php-format
+msgid "No per-option breakdown here: this bucket estimates autoload volume not listed above—typically autoloaded transients and options smaller than the top %d ranked entries."
+msgstr ""
+
+#. WP-Cron custom schedule (monthly) display label.
+msgid "Once monthly"
+msgstr ""
+
+#. translators: %s: table name
+#, php-format
+msgid "Invalid table for backup: %s"
+msgstr ""
+
+#. translators: %s: table name
+#, php-format
+msgid "Could not read the table structure for %s."
+msgstr ""
+
+msgid "Only SQL backups generated by this plugin can be restored from here."
+msgstr ""
+
+msgid "Could not read the selected backup file."
+msgstr ""
+
+msgid "Table snapshot"
+msgstr ""
+
+msgid "Legacy full backup"
+msgstr ""
+
+msgid "Full database"
+msgstr ""
+
+msgid "External or unknown SQL file"
+msgstr ""
+
+#. translators: %d: number of errors
+#, php-format
+msgid "Table snapshot restored with %d error(s)."
+msgstr ""
+
+msgid "Table snapshot restored successfully."
+msgstr ""
+
+#. translators: %d: number of errors
+#, php-format
+msgid "Database restored with %d error(s)."
+msgstr ""
+
+msgid "Database restored successfully."
+msgstr ""
+
+#. translators: %d: number of repaired characters
+#, php-format
+msgid "%d damaged percent sign(s) from a backup made by an older plugin version were repaired."
+msgstr ""
+
+msgid "Deleting extra tables now creates an automatic table snapshot first."
+msgstr ""
+
+msgid "Only backups generated by this plugin can be restored from this screen."
+msgstr ""
+
+msgid "Tables included"
+msgstr ""
+
+msgid "Generated by this plugin"
+msgstr ""
+
+msgid "Restore unavailable"
+msgstr ""
+
+msgid "Entire database"
+msgstr ""
+
+#. translators: %s: comma-separated table names
+#, php-format
+msgid "This snapshot will restore only these tables: <strong>%s</strong>. Existing versions of these tables will be overwritten."
+msgstr ""
+
+msgid "Plugin sections"
+msgstr ""
+
+msgid "Runs OPTIMIZE TABLE only on tables with estimated free space (DATA_FREE). On InnoDB this is a hint, not guaranteed disk reclaim. Can lock tables briefly."
+msgstr ""
+
+msgid "Maintenance — optimizes fragmented tables (DATA_FREE)"
+msgstr ""
+
+msgid "Enable autoload: load this option on every page again."
+msgstr ""
+
+msgid "Only backups generated by this plugin can be restored from here."
+msgstr ""
+
+msgid "Recent activity"
+msgstr ""
+
+msgid "MySQL reports recent writes, but the linked plugin is not installed or is inactive."
+msgstr ""
+
+msgid "This plugin stores one administrator preference: the interface language (Catalan, Spanish, or English). It is saved as user metadata (<code>wp_usermeta</code>, key: <code>tso_options_tables_cleaner_ui_lang</code>) only for the user who selected the language. No data is sent to external servers."
+msgstr ""
+
+msgid "You do not have permission to download backups."
+msgstr ""
+
+msgid "Invalid download link. Refresh the page and try again."
+msgstr ""
+
+msgid "Backup file not found."
+msgstr ""
+
+#, php-format
+msgid "Table snapshot restored with %d error(s). Re-check Extra tables detection if needed."
+msgstr ""
+
+msgid "Table snapshot restored successfully. Re-check Extra tables detection if assignments look incomplete."
+msgstr ""
+
+msgid "Only comments that have stayed in the trash longer than the configured number of days will be deleted (uses trash time when known, otherwise the comment date)."
+msgstr ""
+
+msgid "Runs OPTIMIZE TABLE only on tables that report free space (DATA_FREE). On InnoDB this is an estimate, not a guarantee of recovered disk. Can lock tables briefly."
+msgstr ""
+
+msgid "Run OPTIMIZE TABLE on fragmented tables only? This can lock tables briefly."
+msgstr ""
+
+msgid "Once daily (TSO Options & Tables Cleaner)"
+msgstr ""
+
+msgid "Once weekly (TSO Options & Tables Cleaner)"
+msgstr ""
+
+msgid "Once monthly (TSO Options & Tables Cleaner)"
+msgstr ""
+
+msgid "More plugins"
+msgstr ""
+
+msgid "More free plugins and themes"
+msgstr ""
+
+msgid "Free tools from Tu Soporte Online. Install from WordPress.org when available, or open a product that is already active."
+msgstr ""
+
+msgid "Visit tusoporteonline.es/blog"
+msgstr ""
+
+msgid "WordPress.org profile"
+msgstr ""
+
+msgid "On WordPress.org"
+msgstr ""
+
+msgid "Swiss Knife"
+msgstr ""
+
+msgid "Options & Tables Cleaner"
+msgstr ""
+
+msgid "Link Inspector"
+msgstr ""
+
+msgid "Stack Inspector"
+msgstr ""
+
+msgid "Login Organizer"
+msgstr ""
+
+msgid "Image Master"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "View on WordPress.org"
+msgstr ""
+
+msgid "Other TSO products (not on WordPress.org)"
+msgstr ""
+
+msgid "These are distributed outside the WordPress.org plugin directory."
+msgstr ""
+
+msgid "Admin Notices"
+msgstr ""
+
+msgid "RSS Noticias"
+msgstr ""
+
+msgid "Tabs Widget"
+msgstr ""
+
+msgid "Tabla Liga"
+msgstr ""
+
+msgid "TSO Blog (theme)"
+msgstr ""
+
+msgid "Widget / block — no admin settings page."
+msgstr ""
+
+msgid "Widget / shortcode — no admin settings page."
+msgstr ""
+
+msgid "Theme — customize in Appearance."
+msgstr ""
+
+msgid "Visit site"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Not installed"
+msgstr ""
+
+msgid "☕ Support Tu Soporte Online"
+msgstr ""
+
+msgid "Install from your site"
+msgstr ""
+
+msgid "Inactive"
+msgstr ""
+
+msgid "Activate"
+msgstr ""
+
+msgid "☕ Support this plugin"
+msgstr ""
+
+msgid "All-in-one maintenance toolkit: clean options and tables, inspect the stack, manage cron, mail and developer tools from one dashboard."
+msgstr ""
+
+msgid "Keep your WordPress database lean and fast. Clean wp_options, orphan metadata, revisions and leftover tables — with SQL backups before you delete anything."
+msgstr ""
+
+msgid "Find and fix broken links across your whole site without opening each post. Checks posts, pages, menus and more for SEO hygiene and peace of mind."
+msgstr ""
+
+msgid "Know where a plugin is still used before you remove it. Scans shortcodes, blocks and meta and gives a safe, review or risk verdict."
+msgstr ""
+
+msgid "Give your site its own login, registration and password-reset pages so visitors never see wp-login.php. Optional redirects, restrictions and two-factor auth."
+msgstr ""
+
+msgid "Convert uploads to WebP or AVIF, compress PDFs and repair your media library. Finds orphan images, leftover sizes and broken image URLs."
+msgstr ""
+
+msgid "Hides annoying plugin notices (promos, backups, “please rate us”) in wp-admin while keeping WordPress core notices intact. Reveal them anytime from the admin bar."
+msgstr ""
+
+msgid "Shows news from an RSS feed in a widget or block — handy for Tu Soporte Online headlines on your own site."
+msgstr ""
+
+msgid "Tabbed content widget and block to group posts or custom panels without cluttering the sidebar."
+msgstr ""
+
+msgid "League standings table via widget or shortcode — scores and ranking for sports sites."
+msgstr ""
+
+msgid "The Tu Soporte Online blog theme. Customize layout and branding under Appearance."
+msgstr ""
+
+msgid "Download ZIP"
+msgstr ""
+
+msgid "Widgets"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Confirm automatic assignment for table:"
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+#, php-format
+msgctxt "Backup bulk bar: one table selected"
+msgid "%d selected"
+msgstr ""
+
+#, php-format
+msgctxt "Backup bulk bar: several tables selected"
+msgid "%d selected"
+msgstr ""
+
+#, php-format
+msgid "Delete %d selected backup(s)?"
+msgstr ""
+
+msgid "⏳ Creating backup…"
+msgstr ""
+
+msgid "⏳ Deleting…"
+msgstr ""
+
+msgid "⚠️ WARNING: the plugin is ACTIVE.\nDeleting this option may affect the plugin.\n\nDelete: "
+msgstr ""
+
+msgctxt "Tables screen: delete confirmation prefix"
+msgid "⛔ DELETE TABLE "
+msgstr ""
+
+msgid "\nTHIS ACTION IS IRREVERSIBLE."
+msgstr ""
+
+msgid " table(s)?\n\nTHIS ACTION IS IRREVERSIBLE."
+msgstr ""
+
+msgctxt "Tables bulk bar: suffix, one selected (feminine)"
+msgid " selected"
+msgstr ""
+
+msgctxt "Tables bulk bar: suffix, several selected (feminine)"
+msgid " selected"
+msgstr ""
+
+msgid "Optimize all fragmented database tables?\nThis may take several seconds on large databases."
+msgstr ""
+
+msgid "⏳ Optimizing..."
+msgstr ""
+
+msgid "🔧 Optimization result — "
+msgstr ""
+
+msgid "tables processed"
+msgstr ""
+
+msgid "table processed"
+msgstr ""
+
+msgid "✅ Completed without errors"
+msgstr ""
+
+msgid "Error: "
+msgstr ""
+
+msgctxt "Optimize: word after size, plural"
+msgid "fragmented"
+msgstr ""
+
+msgid "No fragmentation"
+msgstr ""
+
+msgid "All tables are optimized"
+msgstr ""
+
+msgid "Fragmented free space (DATA_FREE): {before} KB → {after} KB · ~{freed} KB reclaimed."
+msgstr ""
+
+msgid "No relevant DATA_FREE was reported before; {n} tables were processed (maintenance)."
+msgstr ""
+
+msgid "Note: information_schema can take a few seconds to refresh; if KB do not change, reload the page."
+msgstr ""
+
+msgid "Network error: "
+msgstr ""
+
+msgid "unknown"
+msgstr ""
+
+msgid "Unknown error"
+msgstr ""
+
+msgid "Error deleting table: "
+msgstr ""
+
+msgid "Error exporting SQL: "
+msgstr ""
+
+msgid "Could not delete: "
+msgstr ""
+
+msgid "Deletion blocked: "
+msgstr ""
+
+msgid "Some selected tables cannot be deleted safely:\\n"
+msgstr ""
+
+msgid "Before deleting, a restorable backup will be created automatically. You can open it from the Database backup tab (same contents as the «💾» button—a downloadable .sql file from that tab)."
+msgstr ""
+
+msgid "DELETE TABLE"
+msgstr ""
+
+msgid "DELETE TABLES"
+msgstr ""
+
+msgid "Type the exact table name to confirm deletion:"
+msgstr ""
+
+msgid "Type DELETE to confirm bulk deletion:"
+msgstr ""
+
+msgid "The confirmation did not match. Deletion cancelled."
+msgstr ""
+
+msgid "Restore point created: "
+msgstr ""
+
+msgid "Table deleted."
+msgstr ""
+
+msgid "Tables deleted."
+msgstr ""
+
+msgid "Deleting..."
+msgstr ""
+
+msgid "Exporting SQL..."
+msgstr ""
+
+msgid "Some tables were skipped from the export: "
+msgstr ""
+
+msgid "❗ DELETE "
+msgstr ""
+
+msgid "Option deleted."
+msgstr ""
+
+#, php-format
+msgid "%d options deleted."
+msgstr ""
+
+msgid "Original name (internal):"
+msgstr ""
+
+msgctxt "Cron screen: saved message prefix"
+msgid "Saved. Next: "
+msgstr ""
+
+msgctxt "Cron screen: next run label"
+msgid "Next"
+msgstr ""
+
+msgctxt "Cron screen: no schedule label"
+msgid "Not scheduled"
+msgstr ""
+
+msgid "⏳ Cleaning..."
+msgstr ""
+
+msgctxt "Cleanup screen: nothing to clean (script)"
+msgid "✅ Nothing to clean"
+msgstr ""
+
+msgid "Content copied to clipboard."
+msgstr ""
+
+msgid "Nothing to copy."
+msgstr ""
+
+msgid "Could not copy. Select the text manually."
+msgstr ""
+
+msgid "Loading table data..."
+msgstr ""
+
+msgid "Technical summary"
+msgstr ""
+
+msgid "Columns"
+msgstr ""
+
+msgid "Indexes"
+msgstr ""
+
+msgid "Sample rows"
+msgstr ""
+
+msgid "CREATE TABLE"
+msgstr ""
+
+msgid "The table has no sample rows."
+msgstr ""
+
+#, php-format
+msgid "%1$s (LIMIT %2$d)"
+msgstr ""
+
+msgid "(empty)"
+msgstr ""
+
+msgid "🔢 PHP serialized"
+msgstr ""
+
+msgid "👁️ Preview"
+msgstr ""
+
+msgid "✏️ Edit"
+msgstr ""
+
+msgid "💾 Save change"
+msgstr ""
+
+msgid "⏳ Saving..."
+msgstr ""
+
+msgid "Saved!"
+msgstr ""
+
+msgid "Error saving."
+msgstr ""
+
+msgctxt "Table detail: storage engine label (keep English term)"
+msgid "Engine"
+msgstr ""
+
+msgid "Row format"
+msgstr ""
+
+msgid "Collation"
+msgstr ""
+
+msgid "Approx. rows"
+msgstr ""
+
+msgid "Data"
+msgstr ""
+
+msgid "Fragmentation"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "Auto increment"
+msgstr ""
+
+msgid "Created"
+msgstr ""
+
+msgctxt "Table last updated (feminine)"
+msgid "Updated"
+msgstr ""
+
+msgid "Null"
+msgstr ""
+
+msgid "Key"
+msgstr ""
+
+msgid "Default"
+msgstr ""
+
+msgid "Extra"
+msgstr ""
+
+msgid "Index"
+msgstr ""
+
+msgid "Unique"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "entries"
+msgstr ""
+
+msgid "Reload the page to sync."
+msgstr ""
+
+msgid "Select at least one option."
+msgstr ""
+
+msgid "Disable autoload for: "
+msgstr ""
+
+msgid "Enable autoload for: "
+msgstr ""
+
+msgid "Saving..."
+msgstr ""
+
+#, php-format
+msgid "%d options selected"
+msgstr ""
+
+msgid "Confirm automatic assignment for:"
+msgstr ""
+
+msgid "Could not confirm."
+msgstr ""
+
+msgctxt "History screen: confirm clearing the log (script)"
+msgid "Clear all history? This action cannot be undone."
+msgstr ""
+
+msgid "Remove this event from cron?"
+msgstr ""
+
+msgid "⚠️ This hook is WordPress core maintenance. Are you sure you want to remove it?"
+msgstr ""
+
+msgid "Remove ALL instances of this hook?"
+msgstr ""
+
+msgid "Run this hook right now? It may change the database."
+msgstr ""
+
+msgid "Pause (unschedule) this event?"
+msgstr ""
+
+msgid "Restore to cron (next run ~1 min)?"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "📊 Current status"
+msgstr ""
+
+msgid "The code of recently installed, activated, or updated plugins is being scanned in the background. Reload this page in a minute to see the new keys and tables."
+msgstr ""
+
+msgid "Total space freed since this plugin was installed"
+msgstr ""
+
+msgid "No tables with estimated free space (DATA_FREE)"
+msgstr ""
+
+msgid "Last results"
+msgstr ""
+
+msgid "Freemius (Shared library)"
+msgstr ""
+
+msgid "WP Toolkit (Web hosting - Do not delete)"
+msgstr ""
+
+msgid "Softaculous (Web hosting - Do not delete)"
+msgstr ""
+
+msgid "⚠️ Widget with no plugin detected"
+msgstr ""
+
+msgid "🔒 WP Core widgets"
+msgstr ""
+
+msgid "List loaded from cache (fast load)."
+msgstr ""
+
+msgid "Detection completed and cached."
+msgstr ""
+
+#, php-format
+msgid "File: wp-content/uploads/%s/"
+msgstr ""
+
+msgid "Cache stored in wp_options (compressed blob)."
+msgstr ""
+
+msgid "Cache stored in the database (transient) — no uploads folder created."
+msgstr ""
+
+msgid "Saved to wp_options (compressed blob) because uploads was not writable."
+msgstr ""
+
+#, php-format
+msgid "After scanning, data is saved under wp-content/uploads/%s/"
+msgstr ""
+
+#, php-format
+msgid "%1$d options · %2$d unidentified groups"
+msgstr ""
+
+#, php-format
+msgid "%1$d options · %2$d removed plugins"
+msgstr ""
+
+msgid "Already removed"
+msgstr ""
+
+msgid "Inactive plugin"
+msgstr ""
+
+msgid "Safe to clean if you do not use them"
+msgstr ""
+
+msgid "total options"
+msgstr ""
+
+msgid "expired"
+msgstr ""
+
+msgid "❓ No plugin detected"
+msgstr ""
+
+msgid "Clear search"
+msgstr ""
+
+msgid "Uncertain only"
+msgstr ""
+
+msgid "↻ Refresh detection"
+msgstr ""
+
+msgid "🔍 Detection audit"
+msgstr ""
+
+msgid "Could not load the audit panel."
+msgstr ""
+
+msgid "Undetected"
+msgstr ""
+
+msgid "Rename group"
+msgstr ""
+
+msgid "Mixed group: different owners"
+msgstr ""
+
+msgid "Mixed"
+msgstr ""
+
+msgid "Some keys do not match the dominant owner"
+msgstr ""
+
+msgid "Outliers"
+msgstr ""
+
+msgid "Assign selected"
+msgstr ""
+
+msgid "Delete selected"
+msgstr ""
+
+msgid "WordPress widgets (classic)"
+msgstr ""
+
+msgid "Core widget_* keys (categories, text, RSS, etc.) are WP Core — do not delete. Others are unidentified plugin widgets: assign manually or delete if they are leftovers."
+msgstr ""
+
+msgid "fs_* keys shared by plugins or hosting services. They can be deleted like normal options, but review them first because they may contain licenses, updates, or accounts."
+msgstr ""
+
+msgid "Autoload ON: loaded on every page"
+msgstr ""
+
+msgid "Autoload off: does not hurt performance"
+msgstr ""
+
+msgid "Different owner than group"
+msgstr ""
+
+msgid "WP Core"
+msgstr ""
+
+msgid "Confirm auto assignment"
+msgstr ""
+
+msgid "Confirm"
+msgstr ""
+
+msgid "🔒 Do not delete"
+msgstr ""
+
+msgid "temporary"
+msgstr ""
+
+msgid "🧩 Groups by plugin"
+msgstr ""
+
+msgid "Groups ordered by total size so you can quickly spot inactive or probably orphaned residues."
+msgstr ""
+
+msgid "Probably orphaned tables"
+msgstr ""
+
+msgid "Fragmented extra space"
+msgstr ""
+
+msgid "🧹 Probably orphaned"
+msgstr ""
+
+msgid "tables"
+msgstr ""
+
+msgctxt "Table detail card: fragmented (singular)"
+msgid "fragmented"
+msgstr ""
+
+msgctxt "Table detail card: storage engine label"
+msgid "Engine"
+msgstr ""
+
+msgid "No data"
+msgstr ""
+
+msgid "🔹 Active component"
+msgstr ""
+
+msgid "Review only"
+msgstr ""
+
+msgid "Tables that do not belong to WordPress core. Deletion is locked by default. Enable “Allow table deletion” to unlock delete for any extra table (WordPress core tables stay protected). A confirmation and automatic SQL backup are still required before each drop."
+msgstr ""
+
+msgid "Allow table deletion"
+msgstr ""
+
+msgid "Everything is locked by default. When enabled, you can delete any extra table in this list (with confirmation and automatic backup). Turn it off when you finish."
+msgstr ""
+
+#, php-format
+msgid "Deep scan completed: %d table signatures indexed."
+msgstr ""
+
+msgid "Deep-scan installed plugin migrations and schemas to identify more unknown tables."
+msgstr ""
+
+msgid "Scanning…"
+msgstr ""
+
+msgid "Scan in progress: it can take a few seconds. Do not click again; the page reloads when it finishes."
+msgstr ""
+
+msgid "↻ Deep table scan"
+msgstr ""
+
+msgid "How to read these columns: «Status» shows whether we recognize the plugin and if it is active, inactive, an active component (shared dependency), or a possible orphan leftover. «Usage estimate»: orange = recent activity (Update_time); blue = active plugin; gray = no recent signals. Source badges (e.g. Auto, Table map, Manual) show how the table was assigned; the number is confidence when confirmation is needed. Use «✓ Confirm» or «Assign» when mapping is uncertain. Before deleting, use «💾» (CREATE, INSERT and DROP)."
+msgstr ""
+
+msgid "Status from plugin↔table mapping (active / inactive / active component / unknown / possible leftover)."
+msgstr ""
+
+msgid "Usage estimate: server signals (e.g. recent MySQL update time) or an active plugin."
+msgstr ""
+
+msgid "Download a .sql with DROP, CREATE and INSERT (restorable snapshot). Available for every table in this list."
+msgstr ""
+
+msgid "Delete the table (a .sql backup is saved on the server first)"
+msgstr ""
+
+msgid "Search table, plugin or status…"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "No tables match this search."
+msgstr ""
+
+msgid "Sort by "
+msgstr ""
+
+msgid "Deletion is locked. Enable “Allow table deletion” to unlock the delete buttons."
+msgstr ""
+
+msgid "⚠️ WARNING: this table was modified less than 30 days ago. A plugin may still be using it. Delete it only if you are sure."
+msgstr ""
+
+msgid "Evidence: "
+msgstr ""
+
+msgid "Candidates: "
+msgstr ""
+
+#, php-format
+msgid "⚠️ The history uses <strong>%s KB</strong> in the database. Clearing it is recommended to free space."
+msgstr ""
+
+#, php-format
+msgid "ℹ️ The history already uses <strong>%s KB</strong>. You can clear it if you do not need the full log."
+msgstr ""
+
+msgid "Database size"
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Growing"
+msgstr ""
+
+msgid "Too large"
+msgstr ""
+
+msgid "History is stored in <code>wp_options</code> → <code>tso_options_tables_cleaner_plugin_history</code> · autoload: <strong>no</strong>"
+msgstr ""
+
+msgid "From"
+msgstr ""
+
+msgid "To"
+msgstr ""
+
+msgid "No results for the applied filters."
+msgstr ""
+
+msgid "Create backup"
+msgstr ""
+
+msgid "Exports the full database to a SQL file. It is saved under <code>uploads/tso-options-tables-cleaner/backups/</code>."
+msgstr ""
+
+msgid "Create backup now"
+msgstr ""
+
+msgid "May take several seconds on large databases."
+msgstr ""
+
+msgid "Important"
+msgstr ""
+
+msgid "<strong>Copies are only stored on the server</strong> — download them to keep them safe."
+msgstr ""
+
+msgid "When deleting extra tables, an <strong>automatic table snapshot is created first</strong>."
+msgstr ""
+
+#, php-format
+msgid "Restore is <strong>IRREVERSIBLE</strong> — type <strong>%s</strong> to confirm."
+msgstr ""
+
+msgid "From this screen, <strong>only backups generated by this plugin can be restored</strong>."
+msgstr ""
+
+msgid "Available backups"
+msgstr ""
+
+msgid "files"
+msgstr ""
+
+msgid "No backups yet."
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgctxt "Backup screen: download button"
+msgid "Download"
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid "Delete this backup?"
+msgstr ""
+
+msgid "IRREVERSIBLE RESTORE"
+msgstr ""
+
+#, php-format
+msgid "This will overwrite the ENTIRE database with file <strong>%s</strong>. This action cannot be undone."
+msgstr ""
+
+msgid "RESTORE"
+msgstr ""
+
+msgid "Confirm restore"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Marked as removed but the component still exists on disk (theme or plugin)."
+msgstr ""
+
+msgid "Marked active/inactive but no theme folder under wp-content/themes."
+msgstr ""
+
+msgid "Marked active/inactive but no plugin folder under wp-content/plugins."
+msgstr ""
+
+msgid "Displayed status does not match wp-content."
+msgstr ""
+
+msgid "Group options point to different owners (mixed sample)."
+msgstr ""
+
+msgid "Detection audit"
+msgstr ""
+
+msgid "Compares the options-list status (including cache) with what exists under wp-content/plugins and wp-content/themes."
+msgstr ""
+
+msgid "Group"
+msgstr ""
+
+msgid "History"
+msgstr ""
+
+msgid "UI status"
+msgstr ""
+
+msgid "On disk"
+msgstr ""
+
+msgid "Method"
+msgstr ""
+
+msgid "Evidence"
+msgstr ""
+
+msgid "Expected path"
+msgstr ""
+
+msgid "Sample option"
+msgstr ""
+
+msgid "Mismatch"
+msgstr ""
+
+msgid "N/A"
+msgstr ""
+
+msgid "Close audit"
+msgstr ""
+
+msgid "Mismatches only"
+msgstr ""
+
+msgid "No conflicts match the current filter."
+msgstr ""
+
+#, php-format
+msgid "%d group(s) where UI status does not match disk."
+msgstr ""
+
+msgid "Shared library"
+msgstr ""
+
+msgid "Not authorized"
+msgstr ""
+
+msgid "Incomplete data"
+msgstr ""
+
+msgid "Error: no options selected"
+msgstr ""
+
+#, php-format
+msgid "%d options assigned"
+msgstr ""
+
+msgid "Empty name"
+msgstr ""
+
+msgid "Not enough evidence to confirm this key"
+msgstr ""
+
+msgid "Assignment confirmed"
+msgstr ""
+
+msgid "Invalid name"
+msgstr ""
+
+msgid "Not enough evidence to confirm this table"
+msgstr ""
+
+msgid "Freemius (do not delete)"
+msgstr ""
+
+msgid "🗑️ Plugin removed from server"
+msgstr ""
+
+msgid "🗑️ REMOVED — leftovers probably safe to delete"
+msgstr ""
+
+msgid "this plugin"
+msgstr ""
+
+msgid "Server folder:"
+msgstr ""
+
+msgid "DOES exist right now."
+msgstr ""
+
+msgid "does not exist (looks removed)."
+msgstr ""
+
+msgid "⚠️ Careful: this looks like it is still installed"
+msgstr ""
+
+#, php-format
+msgid "Automatic detection grouped these entries under \"%1$s\" as uninstalled, but its folder still exists on the server. This may be a false positive (an ambiguous key, or the real owner is a different plugin) — review it before deleting anything."
+msgstr ""
+
+msgid "✅ You can probably delete this safely"
+msgstr ""
+
+#, php-format
+msgid "Based on automatic detection, %1$s is NO LONGER installed on WordPress (its folder does not exist on the server). These rows look like database leftovers in wp_options only — the plugin does not use them and they will not come back if you reinstall from scratch."
+msgstr ""
+
+msgid "Deleting them should not break your website, but if in doubt, make a backup first."
+msgstr ""
+
+msgid "Unconfirmed"
+msgstr ""
+
+msgid "Cannot access the WordPress uploads directory."
+msgstr ""
+
+msgid "Could not create the cache folder under uploads."
+msgstr ""
+
+msgid "The cache folder is not writable."
+msgstr ""
+
+msgid "Could not write the cache file."
+msgstr ""
+
+msgid "❓ Unconfirmed"
+msgstr ""
+
+#, php-format
+msgid "[binary value: %d bytes]"
+msgstr ""
+
+#, php-format
+msgid "From row data (%s)"
+msgstr ""
+
+#, php-format
+msgid "From oldest row (%s)"
+msgstr ""
+
+#, php-format
+msgid "From newest row (%s)"
+msgstr ""
+
+#, php-format
+msgid "TSO history (%s)"
+msgstr ""
+
+msgid "TSO plugin history"
+msgstr ""
+
+msgid "MySQL metadata (maintenance — may not reflect real table age)"
+msgstr ""
+
+msgid "Unknown — no reliable dates in rows, TSO history, or MySQL"
+msgstr ""
+
+#, php-format
+msgid "MySQL metadata (%s)"
+msgstr ""
+
+msgid "MySQL metadata (last write)"
+msgstr ""
+
+msgid "Table not found."
+msgstr ""
+
+#, php-format
+msgid "Table: %s"
+msgstr ""
+
+#, php-format
+msgid "Rows (approx.): %s"
+msgstr ""
+
+#, php-format
+msgid "Size: %s KB"
+msgstr ""
+
+msgid "This is a protected WordPress core option and cannot be deleted."
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "SQL error: "
+msgstr ""
+
+#, php-format
+msgid "Option deleted: %s"
+msgstr ""
+
+msgid "Some selected options belong to WordPress core and cannot be deleted."
+msgstr ""
+
+#, php-format
+msgid "%d options deleted"
+msgstr ""
+
+msgid "This option cannot be modified here for security reasons."
+msgstr ""
+
+msgid "Table deletion is protected. Enable “Allow table deletion” above to unlock it."
+msgstr ""
+
+msgid "This table is part of WordPress core (including multisite / other sites) and must not be deleted from this screen."
+msgstr ""
+
+msgid "This table cannot be deleted from this screen."
+msgstr ""
+
+msgid "DROP SQL export generated by TSO Options & Tables Cleaner"
+msgstr ""
+
+msgid "Site"
+msgstr ""
+
+msgid "Incomplete confirmation. Make a backup and type the exact table name."
+msgstr ""
+
+msgid "Invalid table or wrong prefix"
+msgstr ""
+
+msgid "The table still exists after DROP."
+msgstr ""
+
+msgid "Could not delete the table: "
+msgstr ""
+
+msgid "Table deletion unlocked. You can delete any extra table (with confirmation and backup)."
+msgstr ""
+
+msgid "Table deletion protected. Tables cannot be deleted until you enable the option again."
+msgstr ""
+
+msgid "No tables selected"
+msgstr ""
+
+msgid "Incomplete confirmation. Make a backup and type DELETE to continue."
+msgstr ""
+
+msgid "There are no safe tables to delete."
+msgstr ""
+
+msgid "Could not delete any table."
+msgstr ""
+
+msgid "No valid table"
+msgstr ""
+
+msgid "Invalid table name or outside this site prefix."
+msgstr ""
+
+msgid "This backup is too large to download here. Use the Database backup tab or export smaller tables separately."
+msgstr ""
+
+msgid "Invalid data"
+msgstr ""
+
+msgid "Event not found"
+msgstr ""
+
+msgid "Event removed from cron"
+msgstr ""
+
+msgid "Empty hook"
+msgstr ""
+
+msgid "All instances of the hook were cleared"
+msgstr ""
+
+msgid "The active plugin registers this hook outside the admin. It runs on WP-Cron or the front end, not from this screen."
+msgstr ""
+
+msgid "No callback registered for this hook (may be orphaned)"
+msgstr ""
+
+msgid "Hook executed"
+msgstr ""
+
+msgid "Hook executed. Next run rescheduled."
+msgstr ""
+
+msgid "Hook executed. One-time event removed from cron."
+msgstr ""
+
+msgid "Could not unschedule the event"
+msgstr ""
+
+msgid "Could not reschedule; original time restored"
+msgstr ""
+
+msgid "Next run postponed"
+msgstr ""
+
+msgid "Could not pause the event"
+msgstr ""
+
+msgid "Event paused (will not run until restored)"
+msgstr ""
+
+msgid "Empty ID"
+msgstr ""
+
+msgid "Pause entry not found"
+msgstr ""
+
+msgid "Could not restore the event to cron"
+msgstr ""
+
+msgid "Event restored to cron"
+msgstr ""
+
+msgid "Pause record deleted"
+msgstr ""
+
+msgid "One-off"
+msgstr ""
+
+msgid "Every minute"
+msgstr ""
+
+#, php-format
+msgid "Every %d minutes"
+msgstr ""
+
+#, php-format
+msgid "Every %d hours"
+msgstr ""
+
+#, php-format
+msgid "Every %d days"
+msgstr ""
+
+msgid "Hook"
+msgstr ""
+
+msgid "Next run"
+msgstr ""
+
+msgid "Schedule"
+msgstr ""
+
+msgid "Arguments"
+msgstr ""
+
+msgid "Source"
+msgstr ""
+
+msgid "Overdue"
+msgstr ""
+
+msgid "WP core"
+msgstr ""
+
+msgid "No callback"
+msgstr ""
+
+msgid "Possibly orphaned"
+msgstr ""
+
+msgid "Run now"
+msgstr ""
+
+msgid "Postpone 1 hour"
+msgstr ""
+
+msgid "Pause (unschedule and save)"
+msgstr ""
+
+msgid "Remove this instance"
+msgstr ""
+
+msgid "Clear all instances of this hook"
+msgstr ""
+
+msgid "WordPress cron"
+msgstr ""
+
+msgid "Lists all events scheduled in the database «cron» option. You can delete, pause, postpone, or run manually (use with care)."
+msgstr ""
+
+msgid "Active events"
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "DISABLE_WP_CRON"
+msgstr ""
+
+msgid "DISABLE_WP_CRON is set: WordPress does not trigger cron over HTTP; a server cron should run wp-cron.php."
+msgstr ""
+
+#, php-format
+msgid "%s event(s) with no registered callback (possibly orphaned)."
+msgstr ""
+
+msgid "No PHP function is listening for this hook right now (often leftovers from removed plugins). Review each marked row, then delete the instance (🗑️) or all instances of that hook (🧹). Do not delete WP core hooks."
+msgstr ""
+
+msgid "Show only these"
+msgstr ""
+
+msgid "— All —"
+msgstr ""
+
+msgid "Recurring"
+msgstr ""
+
+msgid "Search hook…"
+msgstr ""
+
+msgid "No events match these filters."
+msgstr ""
+
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#, php-format
+msgid "in %s"
+msgstr ""
+
+msgid "Paused events"
+msgstr ""
+
+msgid "Restore to cron"
+msgstr ""
+
+msgid "Delete pause record"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+#, php-format
+msgid "Confidence %d"
+msgstr ""
+
+msgid "Automatic cleanup report"
+msgstr ""
+
+msgid "Open in cleaner"
+msgstr ""
+
+#, php-format
+msgid "This notification was sent by %1$s on %2$s."
+msgstr ""
+
+msgid "Result:"
+msgstr ""
+
+msgid "Date:"
+msgstr ""
+
+msgid "Completed"
+msgstr ""
+
+msgid "Empty key"
+msgstr ""
+
+#, php-format
+msgid "Scan completed: %1$d keys mapped, %2$d pending confirmation."
+msgstr ""
+
+msgid "Version:"
+msgstr ""
+
+msgid "Folder:"
+msgstr ""
+
+msgid "Bootstrap:"
+msgstr ""
+
+msgid "Replaces:"
+msgstr ""
+
+msgid "Mapped when the theme was deleted"
+msgstr ""
+
+msgid "Activation"
+msgstr ""
+
+msgid "Install"
+msgstr ""
+
+msgid "Update"
+msgstr ""
+
+msgid "Remap"
+msgstr ""
+
+msgid "Table family"
+msgstr ""
+
+msgid "Source:"
+msgstr ""
+
+msgid "This option cannot be edited here for security reasons."
+msgstr ""
+
+msgid "Saved successfully."
+msgstr ""
+
+msgid "Custom display name..."
+msgstr ""
+
+msgid "💾 Save"
+msgstr ""
+
+msgid "↩ Reset to original"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Tree"
+msgstr ""
+
+msgid "Raw"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Save change"
+msgstr ""
+
+msgid "There are no valid tables to create the backup."
+msgstr ""
+
+msgid "Could not create the backups directory (uploads)."
+msgstr ""
+
+msgid "Could not write the backup file."
+msgstr ""
+
+#, php-format
+msgid "Backup created: %1$s (%2$s KB)"
+msgstr ""
+
+msgid "Backup deleted."
+msgstr ""
+
+msgid "Could not delete the backup."
+msgstr ""
+
+msgid "No backups selected."
+msgstr ""
+
+msgid "1 backup deleted."
+msgstr ""
+
+#, php-format
+msgid "%d backups deleted."
+msgstr ""
+
+msgid "Could not delete the selected backups."
+msgstr ""
+
+#, php-format
+msgid "Type %s to confirm the restore."
+msgstr ""
+
+msgctxt "Backup: file not found message"
+msgid "Backup file not found."
+msgstr ""
+
+#, php-format
+msgid "%1$d revisions older than %2$d days deleted"
+msgstr ""
+
+#, php-format
+msgid "%1$d trashed posts older than %2$d days deleted"
+msgstr ""
+
+#, php-format
+msgid "%1$d trashed comments older than %2$d days deleted"
+msgstr ""
+
+#, php-format
+msgid "%1$d tables optimized (estimated fragmentation: %2$d → %3$d KB)."
+msgstr ""
+
+msgid "Table deletion is protected. Enable “Allow table deletion” on the Extra tables tab."
+msgstr ""
+
+msgid "Error: invalid table"
+msgstr ""
+
+#, php-format
+msgid "Table %s dropped"
+msgstr ""
+
+#, php-format
+msgid "Autoload disabled: %s"
+msgstr ""
+
+msgid "This action cannot be run via AJAX"
+msgstr ""
+
+#, php-format
+msgid "%d orphan entries removed from the option map"
+msgstr ""
+
+#, php-format
+msgid "%d orphan entries removed from the table map"
+msgstr ""
+
+msgid "TSO Options & Tables Cleaner — Automatic cleanup"
+msgstr ""
+
+#, php-format
+msgid "An automatic cleanup has run on %s."
+msgstr ""
+
+msgid "An automatic cleanup has run:\n\n"
+msgstr ""
+
+msgid "Date: "
+msgstr ""
+
+msgid "Site: "
+msgstr ""
+
+msgid "No actions were selected. Automatic cleanup has been disabled."
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
+msgid "Unknown cleanup action."
+msgstr ""
+
+msgid "Cleanup finished but no details were returned."
+msgstr ""
+
+msgid "Invalid cleanup action."
+msgstr ""
+
+msgid "✅ Optimized"
+msgstr ""
+
+msgid "✅ Already up to date"
+msgstr ""
+
+msgid "🔧 Rebuilt"
+msgstr ""
+
+msgid "ℹ️ Note: "
+msgstr ""
+
+msgid "replaces"
+msgstr ""
+
+msgctxt "History event: plugin updated"
+msgid "Updated"
+msgstr ""
+
+msgid "Options mapped"
+msgstr ""
+
+msgid "Tables mapped"
+msgstr ""
+
+msgid "daily"
+msgstr ""
+
+msgid "weekly"
+msgstr ""
+
+msgid "monthly"
+msgstr ""
+
+#, php-format
+msgid "Autoload is very high (%s KB) — it may slow every page load."
+msgstr ""
+
+msgid "Review wp_options"
+msgstr ""
+
+#, php-format
+msgid "Autoload is elevated (%s KB) — review large or unnecessary autoloaded options."
+msgstr ""
+
+msgid "Clean transients"
+msgstr ""
+
+msgid "General cleanup"
+msgstr ""
+
+msgid "Review options"
+msgstr ""
+
+msgid "Options inventory cache is not ready yet — open wp_options once to complete the diagnosis."
+msgstr ""
+
+msgid "Refresh now"
+msgstr ""
+
+msgid "Review tables"
+msgstr ""
+
+msgid "View tables"
+msgstr ""
+
+#, php-format
+msgid "Approx. %s KB of estimated fragmentation on prefixed tables."
+msgstr ""
+
+msgid "Optimize tables"
+msgstr ""
+
+msgid "Review CRON"
+msgstr ""
+
+msgid "Show without callback"
+msgstr ""
+
+msgid "DISABLE_WP_CRON is enabled — a server cron should run scheduled tasks."
+msgstr ""
+
+msgid "View CRON"
+msgstr ""
+
+msgid "No persistent object cache detected (Redis, Memcached…) — every request re-reads wp_options from the database."
+msgstr ""
+
+#, php-format
+msgid "You recently uninstalled «%1$s»: check for leftovers. Site-wide totals%2$s"
+msgstr ""
+
+msgid "Recommended: create a full database backup (includes wp_options and all extra tables) before cleaning. Single-table backups do not replace it."
+msgstr ""
+
+msgid "Create full backup now"
+msgstr ""
+
+msgid "Manage backups"
+msgstr ""
+
+msgid "No relevant issues were detected with the current thresholds."
+msgstr ""
+
+msgid "Urgent action"
+msgstr ""
+
+msgid "Attention recommended"
+msgstr ""
+
+msgid "Good standing"
+msgstr ""
+
+msgid "There are critical items to review before cleaning or deleting."
+msgstr ""
+
+msgid "Some indicators need review; most actions are safe with a backup."
+msgstr ""
+
+msgid "Nothing notable outside usual thresholds. Keep backups and review periodically."
+msgstr ""
+
+msgid "No full backup"
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Yesterday"
+msgstr ""
+
+#, php-format
+msgid "%d days ago"
+msgstr ""
+
+msgid "📊 Current database status"
+msgstr ""
+
+msgid "Read-only summary of what is happening in your WordPress right now. Each action links to the right tab."
+msgstr ""
+
+msgctxt "Status screen: expired transients label"
+msgid "Expired transients"
+msgstr ""
+
+msgid "Plugin tables"
+msgstr ""
+
+msgid "Latest backup"
+msgstr ""
+
+msgid "Overdue CRON"
+msgstr ""
+
+msgid "DB size"
+msgstr ""
+
+msgid "«Plugin tables»: tables plugins created in the database that are not part of WordPress core."
+msgstr ""
+
+msgid "Computed:"
+msgstr ""
+
+msgid "figures are kept for up to 5 minutes"
+msgstr ""
+
+msgid "Refresh data"
+msgstr ""
+
+msgid "wp_options inventory: cache OK"
+msgstr ""
+
+msgid "wp_options inventory: open the wp_options tab once"
+msgstr ""
+
+#, php-format
+msgid "CRON: %1$s active · %2$s overdue · %3$s without callback · %4$s paused"
+msgstr ""
+
+msgid "View CRON →"
+msgstr ""
+
+msgid "Recommended priorities"
+msgstr ""
+
+msgid "Hide this notice for 7 days"
+msgstr ""
+
+msgid "Hide 7 days"
+msgstr ""
+
+msgid "Space freed by this plugin"
+msgstr ""
+
+msgid "wp_options summary"
+msgstr ""
+
+msgid "Total options, excluding transients"
+msgstr ""
+
+msgid "Options from plugins that are gone"
+msgstr ""
+
+msgid "Options from inactive plugins"
+msgstr ""
+
+msgid "Options with no plugin detected"
+msgstr ""
+
+msgid "Open wp_options →"
+msgstr ""
+
+msgid "Auto-drafts"
+msgstr ""
+
+msgid "Posts in trash"
+msgstr ""
+
+msgid "Comments in trash"
+msgstr ""
+
+msgid "Autoloaded options"
+msgstr ""
+
+msgid "Accumulated content"
+msgstr ""
+
+msgid "Go to General cleanup →"
+msgstr ""
+
+msgid "Biggest tables"
+msgstr ""
+
+msgid "View tables →"
+msgstr ""
+
+msgid "Top autoload (heaviest options)"
+msgstr ""
+
+msgid "Full diagnosis →"
+msgstr ""
+
+#, php-format
+msgid "These options add up to %1$s KB of the %2$s KB total autoload."
+msgstr ""
+
+msgid "Recent plugin and theme changes"
+msgstr ""
+
+msgid "Full history →"
+msgstr ""
+
+msgid "No events recorded yet. Installs, uninstalls, activations, and updates will be logged from now on."
+msgstr ""
+
+msgid "⏰ Automatic cleanup"
+msgstr ""
+
+#, php-format
+msgid "Automatic cleanup is enabled (%s schedule)."
+msgstr ""
+
+msgid "Next run:"
+msgstr ""
+
+msgid "We recommend enabling scheduled cleanup to prevent database clutter from building up."
+msgstr ""
+
+msgid "Suggestion:"
+msgstr ""
+
+msgid "Actions:"
+msgstr ""
+
+#, php-format
+msgid "Current fragmentation: %s KB. It will be optimized on the next scheduled cleanup."
+msgstr ""
+
+#, php-format
+msgid "Current fragmentation: %s KB. It is not part of the scheduled cleanup."
+msgstr ""
+
+msgid "Last automatic run:"
+msgstr ""
+
+msgid "Manage schedule"
+msgstr ""
+
+msgid "Set up automatic cleanup"
+msgstr ""
+
+msgid "Tip: create a backup before any bulk deletion. After cleanup, purge cache (e.g. LiteSpeed Purge All)."
+msgstr ""
+
+msgid "Day mode"
+msgstr ""
+
+msgid "Night mode"
+msgstr ""
+
+msgid "Auto mode"
+msgstr ""
+
+msgid "Follows sunrise and sunset (changes with the seasons)"
+msgstr ""
+
+#, php-format
+msgid "%d expired transient group removed"
+msgid_plural "%d expired transient groups removed"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d transient deleted"
+msgid_plural "%d transients deleted"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d revision deleted"
+msgid_plural "%d revisions deleted"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d auto-draft deleted"
+msgid_plural "%d auto-drafts deleted"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d trashed post deleted"
+msgid_plural "%d trashed posts deleted"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d spam comment deleted"
+msgid_plural "%d spam comments deleted"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d trashed comment deleted"
+msgid_plural "%d trashed comments deleted"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d orphan postmeta row deleted"
+msgid_plural "%d orphan postmeta rows deleted"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d orphan commentmeta row deleted"
+msgid_plural "%d orphan commentmeta rows deleted"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d orphan usermeta row deleted"
+msgid_plural "%d orphan usermeta rows deleted"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d orphan termmeta row deleted"
+msgid_plural "%d orphan termmeta rows deleted"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d option deleted"
+msgid_plural "%d options deleted"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%s new option"
+msgid_plural "%s new options"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%s new table"
+msgid_plural "%s new tables"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%s expired transient is using space in wp_options."
+msgid_plural "%s expired transients are using space in wp_options."
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%s orphan metadata row detected."
+msgid_plural "%s orphan metadata rows detected."
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%s option from an uninstalled plugin remains in wp_options."
+msgid_plural "%s options from uninstalled plugins remain in wp_options."
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%s option has no plugin detected — manual review recommended."
+msgid_plural "%s options have no plugin detected — manual review recommended."
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%s plugin-created table looks like a leftover from a removed plugin."
+msgid_plural "%s plugin-created tables look like leftovers from removed plugins."
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%s plugin-created table (not WordPress core) — review before deleting anything."
+msgid_plural "%s plugin-created tables (not WordPress core) — review before deleting anything."
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%s overdue CRON event."
+msgid_plural "%s overdue CRON events."
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%s CRON event has no registered callback (possibly orphaned)."
+msgid_plural "%s CRON events have no registered callback (possibly orphaned)."
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%s suspect table"
+msgid_plural "%s suspect tables"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%s orphan option"
+msgid_plural "%s orphan options"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "Latest full backup is %s day old — download it or create a new one."
+msgid_plural "Latest full backup is %s days old — download it or create a new one."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Custom map"
+msgstr ""
+
+msgid "Activation key map"
+msgstr ""
+
+msgid "Bootstrap file"
+msgstr ""
+
+msgid "Code scan"
+msgstr ""
+
+msgid "Plugin folder slug"
+msgstr ""
+
+msgid "Plugin file"
+msgstr ""
+
+msgid "Prefix map"
+msgstr ""
+
+msgid "Name heuristic"
+msgstr ""
+
+msgid "Auto prefix group"
+msgstr ""
+
+msgid "Map"
+msgstr ""
+
+msgid "Widget"
+msgstr ""
+
+msgid "Auto"
+msgstr ""
+
+msgid "Manual"
+msgstr ""
+
+msgid "Installed plugin"
+msgstr ""
+
+msgid "Uncertain"
+msgstr ""
+
+msgid "Hint"
+msgstr ""
+
+msgid "Table map"
+msgstr ""
+
+msgid "Table prefix"
+msgstr ""
+
+msgctxt "Detection source: table family"
+msgid "Table family"
+msgstr ""
+
+msgid "Codescan family"
+msgstr ""
+
+msgid "Table signature"
+msgstr ""
+
+msgid "Table slug"
+msgstr ""
+
+msgid "Once every hour"
+msgstr ""
+
+msgid "Twice daily"
+msgstr ""
+
+msgid "Once daily"
+msgstr ""
+
+msgid "Once weekly"
+msgstr ""
+
+msgid "Once daily (TSO)"
+msgstr ""
+
+msgid "Once weekly (TSO)"
+msgstr ""
+
+msgid "Once monthly (TSO)"
+msgstr ""
+
+#, php-format
+msgid "%s frequency."
+msgstr ""
+
+#, php-format
+msgid "%d second"
+msgid_plural "%d seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d week"
+msgid_plural "%d weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d month"
+msgid_plural "%d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#, php-format
+msgid "%d year"
+msgid_plural "%d years"
+msgstr[0] ""
+msgstr[1] ""
