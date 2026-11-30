@@ -57,7 +57,7 @@ function tsootc_option_key_map_save( $map, $invalidate_options_tab_cache = false
  * @return array<string,int> option_name => 1
  */
 function tsootc_snapshot_option_keys( $force_reload = false ) {
-    static $cache = null;
+    $cache = &tsootc_option_keys_scan_cache();
     if ( $force_reload || null === $cache ) {
         global $wpdb;
         $keys = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -67,6 +67,40 @@ function tsootc_snapshot_option_keys( $force_reload = false ) {
     }
     return $cache;
 }
+
+/**
+ * Option names for maintenance scans, reusing this request's last scan while no option row was added or deleted.
+ *
+ * Unlike tsootc_snapshot_option_keys( true ), which always queries (before/after snapshots around a mutation),
+ * this skips the query when WordPress reported no add_option/delete_option since the last scan.
+ *
+ * @return array<string,int> option_name => 1
+ */
+function tsootc_snapshot_option_keys_reusable() {
+    return tsootc_snapshot_option_keys( null === tsootc_option_keys_scan_cache() );
+}
+
+/**
+ * Per-request store behind tsootc_snapshot_option_keys().
+ *
+ * @return array<string,int>|null
+ */
+function &tsootc_option_keys_scan_cache() {
+    static $cache = null;
+    return $cache;
+}
+
+/**
+ * Drop the stored option-name scan when an option row is added or deleted.
+ *
+ * @return void
+ */
+function tsootc_invalidate_option_keys_scan_cache() {
+    $cache = &tsootc_option_keys_scan_cache();
+    $cache = null;
+}
+add_action( 'added_option', 'tsootc_invalidate_option_keys_scan_cache', 10, 0 );
+add_action( 'deleted_option', 'tsootc_invalidate_option_keys_scan_cache', 10, 0 );
 
 /**
  * Map owner token stored in tso_option_key_map for a theme stylesheet.
@@ -258,7 +292,7 @@ function tsootc_remap_existing_options_to_plugin_file( $plugin_file, $rebuild_co
 
     // This pass runs in a later request. An earlier snapshot in that request can
     // miss keys the plugin wrote on admin_init, so reload from the database.
-    foreach ( array_keys( tsootc_snapshot_option_keys( true ) ) as $key ) {
+    foreach ( array_keys( tsootc_snapshot_option_keys_reusable() ) as $key ) {
         $key = (string) $key;
         if ( tsootc_is_wp_core_option( $key ) || tsootc_starts_with_legacy_wp_options_prefix( $key ) ) {
             continue;
@@ -1582,7 +1616,7 @@ function tsootc_learn_option_keys_before_plugin_delete( $plugin_file ) {
     $map       = tsootc_get_option_key_map();
     $found     = tsootc_collect_owned_option_keys_for_plugin(
         $plugin_file,
-        array_keys( tsootc_snapshot_option_keys( true ) ),
+        array_keys( tsootc_snapshot_option_keys_reusable() ),
         $installed,
         $map,
         200
@@ -1625,7 +1659,7 @@ function tsootc_learn_owned_option_keys_on_refresh( array $installed_plugins = a
         return 0;
     }
 
-    $keys     = array_keys( tsootc_snapshot_option_keys( true ) );
+    $keys     = array_keys( tsootc_snapshot_option_keys_reusable() );
     $assigned = 0;
 
     foreach ( $installed_plugins as $plugin ) {
@@ -3511,7 +3545,7 @@ function tsootc_refresh_option_key_map_from_codescan( array $installed_plugins =
     $max_assign = (int) $max_assign;
 
     // Standalone maintenance run (not part of the activation hook chain) — force fresh.
-    foreach ( array_keys( tsootc_snapshot_option_keys( true ) ) as $key ) {
+    foreach ( array_keys( tsootc_snapshot_option_keys_reusable() ) as $key ) {
         $key = (string) $key;
         if ( isset( $map[ $key ] ) ) {
             continue;

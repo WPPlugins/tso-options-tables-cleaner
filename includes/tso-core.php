@@ -2228,14 +2228,12 @@ function tsootc_sync_theme_option_mappings_from_keys( array $installed_plugins =
         tsootc_build_history_theme_prefix_map( true );
     }
 
-    global $wpdb;
-    $keys = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-        "SELECT option_name FROM {$wpdb->options}
-        WHERE option_name NOT LIKE '_transient_%'
-        AND option_name NOT LIKE '_site_transient_%'"
-    );
+    // Same option-name scan as tsootc_snapshot_option_keys(); reused while no option row was added or deleted.
+    $keys = function_exists( 'tsootc_snapshot_option_keys_reusable' )
+        ? array_keys( tsootc_snapshot_option_keys_reusable() )
+        : array();
 
-    if ( ! is_array( $keys ) || empty( $keys ) ) {
+    if ( empty( $keys ) ) {
         return 0;
     }
 
@@ -5126,6 +5124,19 @@ require_once TSOOTC_PATH . 'includes/tso-detection-cascade-legacy.php';
  * @return array|null
  */
 function tsootc_detect_plugin( $option_name, $installed_plugins = array(), $args = array() ) {
+    // A widget registered right now identifies its plugin or theme by its class file. A manual assignment still wins.
+    if ( 0 === strpos( strtolower( (string) $option_name ), 'widget_' )
+        && function_exists( 'tsootc_autodetect_live_widget_row' )
+        && ( ! function_exists( 'tsootc_custom_map_get_plugin' ) || null === tsootc_custom_map_get_plugin( $option_name ) ) ) {
+        $live_inventory = ( empty( $installed_plugins ) && function_exists( 'tsootc_get_installed_plugins' ) )
+            ? tsootc_get_installed_plugins()
+            : $installed_plugins;
+        $live_row       = tsootc_autodetect_live_widget_row( $option_name, is_array( $live_inventory ) ? $live_inventory : array() );
+        if ( is_array( $live_row ) ) {
+            return $live_row;
+        }
+    }
+
     if ( ! empty( $args['force_cascade'] ) ) {
         return tsootc_detect_plugin_cascade_legacy( $option_name, $installed_plugins, $args );
     }
@@ -5607,6 +5618,7 @@ function tsootc_widget_detection_qualifies_for_plugin_group( $option_name, $dete
         return false;
     }
     if ( function_exists( 'tsootc_option_key_map_entry_is_valid' )
+        && empty( $detected['widget_evidence'] )
         && ! tsootc_option_key_map_entry_is_valid( $option_name, $file, $installed ) ) {
         return false;
     }

@@ -137,14 +137,35 @@ function tsootc_autodetect_row_from_folder( $folder, array $installed_plugins ) 
  * @return array{by_option:array<string,string>,by_id_base:array<string,string>}
  */
 function tsootc_autodetect_get_widget_map() {
-	static $runtime = null;
-	if ( null !== $runtime ) {
+	static $runtime     = null;
+	static $runtime_sig = '';
+
+	global $wp_widget_factory;
+	$registered = ( isset( $wp_widget_factory->widgets ) && is_array( $wp_widget_factory->widgets ) )
+		? count( $wp_widget_factory->widgets )
+		: 0;
+
+	// The stored map is only reused for the same registered widgets, active plugins and theme.
+	$sig = md5(
+		wp_json_encode(
+			array(
+				$registered,
+				function_exists( 'get_stylesheet' ) ? (string) get_stylesheet() : '',
+				function_exists( 'get_template' ) ? (string) get_template() : '',
+				(array) get_option( 'active_plugins', array() ),
+				'static-widgets-1', // Bump when the way the map is built changes, so an older stored map is not reused.
+			)
+		)
+	);
+
+	if ( null !== $runtime && $runtime_sig === $sig ) {
 		return $runtime;
 	}
 
 	$cached = tsootc_get_stored_transient_by_id( TSOOTC_STORED_TRANSIENT_AUTODETECT_WIDGET_MAP );
-	if ( is_array( $cached ) && isset( $cached['by_option'], $cached['by_id_base'] ) ) {
-		$runtime = $cached;
+	if ( is_array( $cached ) && isset( $cached['by_option'], $cached['by_id_base'], $cached['sig'] ) && $cached['sig'] === $sig ) {
+		$runtime     = $cached;
+		$runtime_sig = $sig;
 		return $runtime;
 	}
 
@@ -156,9 +177,14 @@ function tsootc_autodetect_get_widget_map() {
 	tsootc_autodetect_fill_widget_map_from_factory( $map );
 	tsootc_autodetect_fill_widget_map_from_plugin_scan( $map );
 
-	tsootc_set_stored_transient_by_id( TSOOTC_STORED_TRANSIENT_AUTODETECT_WIDGET_MAP, $map, DAY_IN_SECONDS );
-	$runtime = $map;
-	return $runtime;
+	$map['sig'] = $sig;
+	// A map built before any widget is registered would hide every owner for a day: do not keep it.
+	if ( $registered > 0 ) {
+		tsootc_set_stored_transient_by_id( TSOOTC_STORED_TRANSIENT_AUTODETECT_WIDGET_MAP, $map, DAY_IN_SECONDS );
+		$runtime     = $map;
+		$runtime_sig = $sig;
+	}
+	return $map;
 }
 
 /**
@@ -202,6 +228,91 @@ function tsootc_autodetect_fill_widget_map_from_factory( array &$map ) {
 }
 
 /**
+ * id_base => owner folder for widgets registered in this request (plugin folder or `theme:slug`).
+ *
+ * Read from the live widget registry, never stored: it always reflects the code that is running now.
+ * Empty when no third-party widget is registered yet.
+ *
+ * @return array<string,string>
+ */
+function tsootc_autodetect_get_live_widget_index() {
+	static $index = null;
+	static $built = -1;
+
+	global $wp_widget_factory;
+	if ( ! isset( $wp_widget_factory->widgets ) || ! is_array( $wp_widget_factory->widgets ) || empty( $wp_widget_factory->widgets ) ) {
+		return array();
+	}
+
+	$count = count( $wp_widget_factory->widgets );
+	if ( null !== $index && $count === $built ) {
+		return $index;
+	}
+
+	$map = array(
+		'by_option'  => array(),
+		'by_id_base' => array(),
+	);
+	tsootc_autodetect_fill_widget_map_from_factory( $map );
+
+	$index = $map['by_id_base'];
+	$built = $count;
+	return $index;
+}
+
+/**
+ * Detection row for a widget_* option whose widget is registered right now by a plugin or theme.
+ *
+ * The widget class file tells which plugin or theme owns it, which is stronger evidence than any
+ * name guess or a cached map. Only an exact id_base match counts.
+ *
+ * @param string $option_name       Full option key (widget_*).
+ * @param array  $installed_plugins Inventory.
+ * @return array|null Row with source widget_map, or null when no live widget matches.
+ */
+function tsootc_autodetect_live_widget_row( $option_name, array $installed_plugins = array() ) {
+	$lower = strtolower( (string) $option_name );
+	if ( 0 !== strpos( $lower, 'widget_' ) ) {
+		return null;
+	}
+	if ( function_exists( 'tsootc_is_wp_core_widget_option' ) && tsootc_is_wp_core_widget_option( $option_name ) ) {
+		return null;
+	}
+
+	$id_base = substr( $lower, 7 );
+	if ( '' === $id_base ) {
+		return null;
+	}
+
+	$folder = '';
+	foreach ( tsootc_autodetect_get_live_widget_index() as $live_id => $live_folder ) {
+		if ( strtolower( (string) $live_id ) === $id_base ) {
+			$folder = (string) $live_folder;
+			break;
+		}
+	}
+	if ( '' === $folder ) {
+		return null;
+	}
+
+	$row = null;
+	if ( 0 === strpos( $folder, 'theme:' ) && function_exists( 'tsootc_build_theme_detection_row' ) ) {
+		$row = tsootc_build_theme_detection_row( substr( $folder, 6 ), $installed_plugins, '' );
+	}
+	if ( ! is_array( $row ) ) {
+		$row = tsootc_autodetect_row_from_folder( $folder, $installed_plugins );
+	}
+	if ( ! is_array( $row ) ) {
+		return null;
+	}
+
+	$row['auto']            = true;
+	$row['source']          = 'widget_map';
+	$row['widget_evidence'] = true;
+	return $row;
+}
+
+/**
  * Scan plugin PHP files for register_widget() and map id_base → folder.
  *
  * @param array{by_option:array<string,string>,by_id_base:array<string,string>} $map Map (by reference).
@@ -212,8 +323,14 @@ function tsootc_autodetect_fill_widget_map_from_plugin_scan( array &$map ) {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 	}
 
-	$sig = md5( wp_json_encode( array_keys( get_plugins() ) ) );
+	$sig = md5( wp_json_encode( array_keys( get_plugins() ) ) . '|static-widgets-1' );
 	$scan_cache = tsootc_get_stored_transient_by_id( TSOOTC_STORED_TRANSIENT_AUTODETECT_SCAN_SIG );
+	$resume     = null;
+	if ( is_array( $scan_cache ) && isset( $scan_cache['sig'], $scan_cache['map'] ) && $scan_cache['sig'] === $sig
+		&& isset( $scan_cache['complete'] ) && ! $scan_cache['complete'] ) {
+		$resume     = $scan_cache; // Unfinished source scan: continue where it stopped.
+		$scan_cache = null;
+	}
 	if ( is_array( $scan_cache ) && isset( $scan_cache['sig'], $scan_cache['map'] ) && $scan_cache['sig'] === $sig ) {
 		foreach ( $scan_cache['map']['by_id_base'] as $id_base => $folder ) {
 			if ( ! isset( $map['by_id_base'][ $id_base ] ) ) {
@@ -228,6 +345,11 @@ function tsootc_autodetect_fill_widget_map_from_plugin_scan( array &$map ) {
 		'by_option'  => array(),
 		'by_id_base' => array(),
 	);
+	$done_dirs = array();
+	if ( is_array( $resume ) && isset( $resume['map']['by_id_base'], $resume['map']['by_option'] ) ) {
+		$scan_map  = $resume['map'];
+		$done_dirs = isset( $resume['done'] ) && is_array( $resume['done'] ) ? $resume['done'] : array();
+	}
 
 	$plugins_dir = function_exists( 'tsootc_get_plugins_directory' ) ? tsootc_get_plugins_directory() : '';
 	if ( '' === $plugins_dir ) {
@@ -301,13 +423,18 @@ function tsootc_autodetect_fill_widget_map_from_plugin_scan( array &$map ) {
 		}
 	}
 
+	// Widgets whose class is not loaded now (inactive module, lazy loading) still reveal their owner in source.
+	$complete = tsootc_autodetect_scan_widget_sources( $plugin_dirs, $scan_map, $done_dirs );
+
 	tsootc_set_stored_transient_by_id(
 		TSOOTC_STORED_TRANSIENT_AUTODETECT_SCAN_SIG,
 		array(
-			'sig' => $sig,
-			'map' => $scan_map,
+			'sig'      => $sig,
+			'map'      => $scan_map,
+			'complete' => $complete,
+			'done'     => $complete ? array() : $done_dirs,
 		),
-		DAY_IN_SECONDS
+		$complete ? DAY_IN_SECONDS : HOUR_IN_SECONDS
 	);
 
 	foreach ( $scan_map['by_id_base'] as $id_base => $folder ) {
@@ -316,6 +443,121 @@ function tsootc_autodetect_fill_widget_map_from_plugin_scan( array &$map ) {
 			$map['by_option'][ 'widget_' . $id_base ] = $folder;
 		}
 	}
+}
+
+/**
+ * Find widget id_base values declared in PHP source (classes extending WP_Widget), per plugin folder.
+ *
+ * Works without loading any code, so widgets of a module that is switched off, or of a class loaded lazily,
+ * are still attributed to the plugin that ships them. Existing entries in $scan_map are never replaced.
+ *
+ * @param string[] $plugin_dirs Plugin root folders.
+ * @param array{by_option:array<string,string>,by_id_base:array<string,string>} $scan_map Map (by reference).
+ * @param string[] $done_dirs Plugin roots already scanned in an earlier request (by reference, updated).
+ * @return bool True when every plugin folder has been scanned; false when the time budget ran out first.
+ */
+function tsootc_autodetect_scan_widget_sources( array $plugin_dirs, array &$scan_map, array &$done_dirs = array() ) {
+	$skip_dirs   = array( 'vendor', 'node_modules', 'tests', 'test', 'languages', 'assets', 'build', 'images', 'img', 'css', 'js', 'docs', '.git', '.svn' );
+	$max_plugin = 4000;
+	$deadline   = microtime( true ) + 6;
+
+	foreach ( $plugin_dirs as $plugin_root ) {
+		if ( in_array( $plugin_root, $done_dirs, true ) ) {
+			continue;
+		}
+		if ( microtime( true ) > $deadline ) {
+			return false;
+		}
+		$folder_slug = strtolower( basename( $plugin_root ) );
+		$owner       = function_exists( 'tsootc_normalize_plugin_folder_slug' )
+			? tsootc_normalize_plugin_folder_slug( $folder_slug )
+			: $folder_slug;
+
+		$stack         = array( $plugin_root );
+		$plugin_files  = 0;
+		while ( ! empty( $stack ) && $plugin_files < $max_plugin ) {
+			$dir     = array_pop( $stack );
+			$entries = scandir( $dir );
+			if ( ! is_array( $entries ) ) {
+				continue;
+			}
+			foreach ( $entries as $entry ) {
+				if ( '.' === $entry || '..' === $entry ) {
+					continue;
+				}
+				$path = $dir . '/' . $entry;
+				if ( is_dir( $path ) ) {
+					if ( ! in_array( strtolower( $entry ), $skip_dirs, true ) ) {
+						$stack[] = $path;
+					}
+					continue;
+				}
+				if ( '.php' !== strtolower( substr( $entry, -4 ) ) || $plugin_files >= $max_plugin ) {
+					continue;
+				}
+				++$plugin_files;
+				$size = filesize( $path );
+				if ( false === $size || $size > 600000 || ! is_readable( $path ) ) {
+					continue;
+				}
+				$contents = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- bounded local scan
+				if ( false === $contents || false === strpos( $contents, 'WP_Widget' ) ) {
+					continue;
+				}
+				foreach ( tsootc_autodetect_widget_ids_from_source( $contents ) as $id_base ) {
+					if ( ! isset( $scan_map['by_id_base'][ $id_base ] ) ) {
+						$scan_map['by_id_base'][ $id_base ]            = $owner;
+						$scan_map['by_option'][ 'widget_' . $id_base ] = $owner;
+					}
+				}
+			}
+		}
+		$done_dirs[] = $plugin_root;
+	}
+
+	return true;
+}
+
+/**
+ * id_base values of every class extending WP_Widget declared in a PHP source string.
+ *
+ * Only literal ids passed to the parent constructor (or set as $this->id_base) count; dynamic ids are skipped.
+ *
+ * @param string $contents PHP source.
+ * @return string[]
+ */
+function tsootc_autodetect_widget_ids_from_source( $contents ) {
+	$ids = array();
+	if ( ! preg_match_all( '/class\s+[A-Za-z0-9_]+\s+extends\s+\\\\?WP_Widget\b/', $contents, $classes, PREG_OFFSET_CAPTURE ) ) {
+		return $ids;
+	}
+	$offsets = array_column( $classes[0], 1 );
+	foreach ( $offsets as $i => $start ) {
+		$end     = isset( $offsets[ $i + 1 ] ) ? $offsets[ $i + 1 ] : strlen( $contents );
+		$segment = substr( $contents, $start, $end - $start );
+		if ( preg_match( '/(?:parent|WP_Widget)::__construct\s*\(\s*[\'"]([A-Za-z0-9_\-]+)[\'"]/', $segment, $m )
+			|| preg_match( '/\$this->id_base\s*=\s*[\'"]([A-Za-z0-9_\-]+)[\'"]/', $segment, $m ) ) {
+			$ids[] = strtolower( (string) $m[1] ); // WP_Widget lowercases id_base.
+		} elseif ( preg_match( '/(?:parent|WP_Widget)::__construct\s*\(\s*(?:self|static|[A-Za-z0-9_\\\\]+)::([A-Za-z0-9_]+)/', $segment, $m )
+			&& preg_match( '/\bconst\s+' . preg_quote( $m[1], '/' ) . '\s*=\s*[\'"]([A-Za-z0-9_\-]+)[\'"]/', $contents, $c ) ) {
+			// The id is a class constant declared in the same file.
+			$ids[] = strtolower( (string) $c[1] );
+		}
+	}
+	return $ids;
+}
+
+/**
+ * Flag a widget detection row as backed by the widget class (registry or source), not by a name guess.
+ *
+ * @param array|null $row Detection row.
+ * @return array|null
+ */
+function tsootc_autodetect_mark_widget_evidence( $row ) {
+	if ( is_array( $row ) ) {
+		$row['widget_evidence'] = true;
+	}
+	return $row;
 }
 
 /**
@@ -463,9 +705,16 @@ function tsootc_autodetect_widget_option( $option_name, array $installed_plugins
 		return null;
 	}
 
+	// A widget registered right now tells its owner; this does not depend on the cached map.
+	$live_row = tsootc_autodetect_live_widget_row( $option_name, $installed_plugins );
+	if ( is_array( $live_row ) ) {
+		return $live_row;
+	}
+
+	// Registry or source evidence: the widget class itself belongs to that plugin or theme.
 	$map = tsootc_autodetect_get_widget_map();
 	if ( isset( $map['by_option'][ $lower ] ) ) {
-		return tsootc_autodetect_row_from_folder( $map['by_option'][ $lower ], $installed_plugins );
+		return tsootc_autodetect_mark_widget_evidence( tsootc_autodetect_row_from_folder( $map['by_option'][ $lower ], $installed_plugins ) );
 	}
 
 	$id_bases = function_exists( 'tsootc_get_widget_id_base_variants' )
@@ -473,7 +722,7 @@ function tsootc_autodetect_widget_option( $option_name, array $installed_plugins
 		: array( substr( $option_name, 7 ) );
 	foreach ( $id_bases as $id_base ) {
 		if ( isset( $map['by_id_base'][ $id_base ] ) ) {
-			return tsootc_autodetect_row_from_folder( $map['by_id_base'][ $id_base ], $installed_plugins );
+			return tsootc_autodetect_mark_widget_evidence( tsootc_autodetect_row_from_folder( $map['by_id_base'][ $id_base ], $installed_plugins ) );
 		}
 	}
 

@@ -325,6 +325,10 @@ function tsootc_detection_apply_structural_filters( array $candidates, $option_n
 				&& tsootc_detection_row_matches_inventory( $row, $installed_plugins ) ) {
 				$trusted_evidence[] = 'branded_rule';
 			}
+			// A widget found through its own class (registry or source) is trusted even when the key does not echo the plugin name.
+			if ( ! empty( $row['widget_evidence'] ) ) {
+				$trusted_evidence[] = 'widget_map';
+			}
 			if ( empty( array_intersect( $evidence_types, $trusted_evidence ) ) ) {
 				continue;
 			}

@@ -127,8 +127,10 @@ function tsootc_detection_compute_row_score( $detected, $option_name, array $ins
 		$score = min( $score, 20 );
 	}
 
+	// A widget whose class lives in the plugin (registry or source) needs no name-token match with the option key.
 	if ( function_exists( 'tsootc_option_key_map_entry_is_valid' )
 		&& ! empty( $detected['file'] )
+		&& empty( $detected['widget_evidence'] )
 		&& ! tsootc_option_key_map_entry_is_valid( $option_name, (string) $detected['file'], $installed_plugins ) ) {
 		$score = 0;
 	}

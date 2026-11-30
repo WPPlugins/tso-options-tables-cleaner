@@ -6,7 +6,7 @@ Tags: database, cleanup, optimization, maintenance, wp-options
 Requires at least: 6.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,6 +96,12 @@ No external connections: This plugin does not make any HTTP requests to external
 
 == Changelog ==
 
+= 1.5.1 =
+* Improvement: widgets are grouped under the plugin or theme that ships them (including Jetpack widgets and widgets of switched-off modules) instead of the shared Widgets group.
+* Improvement: the Cron tab no longer flags events whose plugin attaches the callback only when needed, and each orphaned event says why.
+* Improvement: fewer duplicate database queries on the Options tab.
+* Fix: notices on the TSO Plugins screen appear in the standard WordPress position.
+
 = 1.5.0 =
 * Fix: Action Scheduler options left after the plugin that bundled it is removed are grouped as a shared component instead of unconfirmed.
 * Fix: options of a removed plugin (e.g. Theme My Login tml_* and widget keys) stay grouped under that plugin instead of falling back to unconfirmed; ownership is also remembered before a plugin is deleted, and on "Refresh detection" for installed plugins (strong evidence only, never overwrites existing entries).
@@ -109,13 +115,5 @@ No external connections: This plugin does not make any HTTP requests to external
 * Fix: the first History load no longer stops at the 120-second PHP limit.
 * Fix: History keeps the "Activated" row and records new keys once per plugin.
 * Fix: theme installs are recorded in History.
-
-= 1.4.8 =
-* Fix: old Tools links open the plugin screen instead of a permission error.
-
-= 1.4.7 =
-* Improvement: overdue automatic cleanup runs in its own request, not on admin pages.
-* Improvement: deletions and table backups run in batches.
-* Improvement: status counts are cached briefly; public pages skip admin code.
 
 See changelog.txt in the plugin folder for older versions.

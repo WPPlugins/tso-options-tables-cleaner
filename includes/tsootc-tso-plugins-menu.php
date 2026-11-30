@@ -374,6 +374,7 @@ function tsootc_render_tso_plugins_hub() {
 	$site_donate    = tsootc_tso_plugins_site_donate_url();
 	?>
 	<div class="wrap tsootc-hub-wrap">
+		<hr class="wp-header-end">
 		<header class="tsootc-hub-hero">
 			<span class="tsootc-hub-hero-icon" aria-hidden="true"></span>
 			<div class="tsootc-hub-hero-text">

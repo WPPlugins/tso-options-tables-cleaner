@@ -236,6 +236,67 @@ function tsootc_cron_listener_roots_for_hook( $hook ) {
 }
 
 /**
+ * PHP files under a plugin, theme, or MU root that can register hooks.
+ *
+ * Skips asset/test/build folders and stops after 800 files, as the hook scans always did.
+ *
+ * @param string $root Plugin, theme, or MU file path.
+ * @return string[] Normalized absolute paths.
+ */
+function tsootc_cron_collect_tree_php_files( $root ) {
+	$root = wp_normalize_path( (string) $root );
+	if ( '' === $root || ( ! is_dir( $root ) && ! is_file( $root ) ) ) {
+		return array();
+	}
+
+	$files = array();
+	if ( is_file( $root ) ) {
+		$files[] = $root;
+		return $files;
+	}
+
+	$skip  = array( 'node_modules', '.git', 'tests', 'test', 'images', 'img', 'languages', 'language', 'js', 'css', 'dist', 'build' );
+	$flags = FilesystemIterator::SKIP_DOTS;
+	try {
+		$iter = new RecursiveIteratorIterator(
+			new RecursiveDirectoryIterator( $root, $flags ),
+			RecursiveIteratorIterator::LEAVES_ONLY
+		);
+	} catch ( Exception $e ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch
+		return array();
+	}
+	$seen = 0;
+	foreach ( $iter as $fileinfo ) {
+		if ( $seen >= 800 ) {
+			break;
+		}
+		if ( ! $fileinfo instanceof SplFileInfo || ! $fileinfo->isFile() ) {
+			continue;
+		}
+		$path = wp_normalize_path( $fileinfo->getPathname() );
+		if ( ! tsootc_cron_path_is_inside( $path, $root ) || 'php' !== strtolower( (string) $fileinfo->getExtension() ) ) {
+			continue;
+		}
+		// Only folders inside the root count: a site installed under /test/ or /build/ must not skip every file.
+		$relative  = ltrim( substr( $path, strlen( rtrim( $root, '/' ) ) ), '/' );
+		$skip_file = false;
+		foreach ( explode( '/', $relative ) as $part ) {
+			if ( in_array( strtolower( $part ), $skip, true ) ) {
+				$skip_file = true;
+				break;
+			}
+		}
+		if ( $skip_file ) {
+			continue;
+		}
+		$files[] = $path;
+		++$seen;
+	}
+
+	return $files;
+}
+
+/**
  * Whether PHP under $root registers $hook with add_action/add_filter.
  *
  * Follows class constants (`const DELETE_HOOK = 'hook'` used as `Flusher::DELETE_HOOK`)
@@ -252,46 +313,7 @@ function tsootc_cron_tree_registers_hook( $root, $hook ) {
 		return false;
 	}
 
-	$files = array();
-	if ( is_file( $root ) ) {
-		$files[] = $root;
-	} else {
-		$skip  = array( 'node_modules', '.git', 'tests', 'test', 'images', 'img', 'languages', 'language', 'js', 'css', 'dist', 'build' );
-		$flags = FilesystemIterator::SKIP_DOTS;
-		try {
-			$iter = new RecursiveIteratorIterator(
-				new RecursiveDirectoryIterator( $root, $flags ),
-				RecursiveIteratorIterator::LEAVES_ONLY
-			);
-		} catch ( Exception $e ) { // phpcs:ignore Generic.CodeAnalysis.EmptyStatement.DetectedCatch
-			return false;
-		}
-		$seen = 0;
-		foreach ( $iter as $fileinfo ) {
-			if ( $seen >= 800 ) {
-				break;
-			}
-			if ( ! $fileinfo instanceof SplFileInfo || ! $fileinfo->isFile() ) {
-				continue;
-			}
-			$path = wp_normalize_path( $fileinfo->getPathname() );
-			if ( ! tsootc_cron_path_is_inside( $path, $root ) || 'php' !== strtolower( (string) $fileinfo->getExtension() ) ) {
-				continue;
-			}
-			$skip_file = false;
-			foreach ( explode( '/', $path ) as $part ) {
-				if ( in_array( strtolower( $part ), $skip, true ) ) {
-					$skip_file = true;
-					break;
-				}
-			}
-			if ( $skip_file ) {
-				continue;
-			}
-			$files[] = $path;
-			++$seen;
-		}
-	}
+	$files = tsootc_cron_collect_tree_php_files( $root );
 
 	$quoted = array( "'" . $hook . "'", '"' . $hook . '"' );
 	$consts = array();
@@ -440,6 +462,129 @@ function tsootc_cron_label_is_running_code( $label ) {
 }
 
 /**
+ * How the code under a root uses a cron hook name, judged from the source alone.
+ *
+ * - `dynamic`: the name appears as data (array entry, constant, argument) in a file that also
+ *   calls add_action()/add_filter() with a non-literal hook, so the callback is attached at
+ *   runtime and only under some conditions (settings, pending work, front end).
+ * - `clears`: the only mentions are wp_clear_scheduled_hook()/wp_unschedule_*() calls, so the
+ *   code is removing the event itself and nothing listens to it any more.
+ * - `referenced`: mentioned in other ways, but no runtime registration was found.
+ * - `none`: not mentioned at all.
+ *
+ * @param string $root Plugin, theme, or MU file path.
+ * @param string $hook Hook name.
+ * @return string One of dynamic, clears, referenced, none.
+ */
+function tsootc_cron_tree_hook_usage( $root, $hook ) {
+	$hook = (string) $hook;
+	if ( '' === $hook ) {
+		return 'none';
+	}
+
+	$quoted     = array( "'" . $hook . "'", '"' . $hook . '"' );
+	$cleanup_re = '/\b(?:wp_clear_scheduled_hook|wp_unschedule_hook|wp_unschedule_event)\s*\((?:[^()]|\([^()]*\)){0,400}\)/s';
+	$dynamic_re = '/\badd_(?:action|filter)\s*\(\s*(?![\'"])/';
+	$usage      = 'none';
+
+	foreach ( tsootc_cron_collect_tree_php_files( $root ) as $path ) {
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin PHP, not a remote request.
+		$contents = file_get_contents( $path, false, null, 0, 262144 );
+		if ( ! is_string( $contents ) || '' === $contents ) {
+			continue;
+		}
+		$mentioned = false;
+		foreach ( $quoted as $needle ) {
+			if ( false !== strpos( $contents, $needle ) ) {
+				$mentioned = true;
+				break;
+			}
+		}
+		if ( ! $mentioned ) {
+			continue;
+		}
+
+		$without_cleanup = preg_replace( $cleanup_re, '', $contents );
+		$without_cleanup = is_string( $without_cleanup ) ? $without_cleanup : $contents;
+		$kept            = false;
+		foreach ( $quoted as $needle ) {
+			if ( false !== strpos( $without_cleanup, $needle ) ) {
+				$kept = true;
+				break;
+			}
+		}
+
+		if ( ! $kept ) {
+			if ( 'none' === $usage ) {
+				$usage = 'clears';
+			}
+			continue;
+		}
+		if ( 1 === preg_match( $dynamic_re, $contents ) ) {
+			return 'dynamic';
+		}
+		$usage = 'referenced';
+	}
+
+	return $usage;
+}
+
+/**
+ * Why a cron hook has no listener right now, detected from the installed code (no per-plugin rules).
+ *
+ * `reason` values:
+ * - `conditional`: running code of the owner attaches the callback at runtime, only when needed. Not an orphan.
+ * - `plugin_clears`: the owner removes this event in its own code; it is a leftover and safe to delete.
+ * - `plugin_unused`: the owner is active but no longer listens to or mentions the hook.
+ * - `owner_inactive`: the plugin or theme that owns the hook is installed but not running.
+ * - `core_retired`: a WordPress-namespace (`wp_`) hook that core no longer listens to.
+ * - `owner_missing`: no installed code claims this hook (usually a removed plugin).
+ *
+ * @param string $hook Hook name.
+ * @return array{reason:string,owner:string}
+ */
+function tsootc_cron_hook_orphan_info( $hook ) {
+	static $cache = array();
+
+	$hook = (string) $hook;
+	if ( isset( $cache[ $hook ] ) ) {
+		return $cache[ $hook ];
+	}
+
+	$owner  = (string) tsootc_cron_detect_hook_source( $hook );
+	$reason = 'owner_missing';
+
+	if ( '' === $owner || 'WordPress' === $owner ) {
+		if ( 0 === strpos( strtolower( $hook ), 'wp_' ) ) {
+			$reason = 'core_retired';
+		}
+	} elseif ( tsootc_cron_label_is_running_code( $owner ) ) {
+		$reason = 'plugin_unused';
+		foreach ( tsootc_cron_build_plugin_path_map() as $dir => $name ) {
+			if ( (string) $name !== $owner ) {
+				continue;
+			}
+			$usage = tsootc_cron_tree_hook_usage( (string) $dir, $hook );
+			if ( 'dynamic' === $usage ) {
+				$reason = 'conditional';
+			} elseif ( 'clears' === $usage ) {
+				$reason = 'plugin_clears';
+			}
+			break;
+		}
+	} else {
+		$installed = in_array( $owner, array_values( tsootc_cron_build_plugin_path_map() ), true );
+		$reason    = $installed ? 'owner_inactive' : 'owner_missing';
+	}
+
+	$cache[ $hook ] = array(
+		'reason' => $reason,
+		'owner'  => $owner,
+	);
+	return $cache[ $hook ];
+}
+
+/**
  * Listener exists now, or running code still registers the hook for cron/front.
  *
  * @param string $hook Hook name.
@@ -459,10 +604,14 @@ function tsootc_cron_hook_has_listener( $hook ) {
 		tsootc_cron_detect_hook_from_sources( $hook );
 		$state = &tsootc_cron_source_scan_state();
 		$owner = isset( $state['listens'][ $hook ] ) ? (string) $state['listens'][ $hook ] : '';
-		return '' !== $owner && tsootc_cron_label_is_running_code( $owner );
+		if ( '' !== $owner && tsootc_cron_label_is_running_code( $owner ) ) {
+			return true;
+		}
 	}
 
-	return false;
+	// Running code that attaches the callback at runtime (settings, pending work) is not an orphan.
+	$info = tsootc_cron_hook_orphan_info( $hook );
+	return 'conditional' === $info['reason'];
 }
 
 /**
@@ -499,6 +648,9 @@ function tsootc_cron_collect_events() {
 				$interval = isset( $data['interval'] ) ? (int) $data['interval'] : 0;
 				$ts       = (int) $timestamp;
 
+				$has_cb      = tsootc_cron_hook_has_listener( $hook_name );
+				$orphan_info = $has_cb ? array( 'reason' => '' ) : tsootc_cron_hook_orphan_info( $hook_name );
+
 				$events[] = array(
 					'event_id'    => tsootc_cron_make_event_id( $hook_name, $ts, $args ),
 					'hook'        => $hook_name,
@@ -510,7 +662,8 @@ function tsootc_cron_collect_events() {
 					'is_overdue'  => $ts < $now,
 					'is_core'     => in_array( $hook_name, $core, true ),
 					'is_recurring' => '' !== $schedule,
-					'has_callback' => tsootc_cron_hook_has_listener( $hook_name ),
+					'has_callback' => $has_cb,
+					'orphan_reason' => $has_cb ? '' : $orphan_info['reason'],
 				);
 			}
 		}
@@ -2132,6 +2285,28 @@ function tsootc_cron_schedule_label( $schedule_key, $interval, $lang ) {
 }
 
 /**
+ * Short explanation of why a cron event has no listener, for the Cron tab.
+ *
+ * @param string $reason Reason key from tsootc_cron_hook_orphan_info().
+ * @return string Translated text, or empty for an unknown reason.
+ */
+function tsootc_cron_orphan_reason_label( $reason ) {
+	switch ( (string) $reason ) {
+		case 'plugin_clears':
+			return __( 'The plugin that owns it removes this event itself, so it is a leftover. Safe to delete.', 'tso-options-tables-cleaner' );
+		case 'plugin_unused':
+			return __( 'The plugin that owns it is active but no longer uses this hook. Likely safe to delete.', 'tso-options-tables-cleaner' );
+		case 'owner_inactive':
+			return __( 'The plugin or theme that owns it is installed but not active. Keep it if you plan to reactivate it.', 'tso-options-tables-cleaner' );
+		case 'core_retired':
+			return __( 'WordPress no longer listens to this hook (retired by core). Likely safe to delete.', 'tso-options-tables-cleaner' );
+		case 'owner_missing':
+			return __( 'No installed code uses this hook: leftover from a removed plugin. Likely safe to delete.', 'tso-options-tables-cleaner' );
+	}
+	return '';
+}
+
+/**
  * Render CRON admin tab content.
  *
  * @param string $lang UI language (ca|es|en).
@@ -2321,13 +2496,19 @@ function tsootc_cron_render_admin_tab( $lang ) {
 		echo ' data-core="' . ( $ev['is_core'] ? '1' : '0' ) . '"';
 		echo ' data-recurring="' . ( ! empty( $ev['is_recurring'] ) ? '1' : '0' ) . '"';
 		echo ' data-overdue="' . ( ! empty( $ev['is_overdue'] ) ? '1' : '0' ) . '"';
-		echo ' data-callback="' . ( $has_cb ? '1' : '0' ) . '">';
+		echo ' data-callback="' . ( $has_cb ? '1' : '0' ) . '"';
+		echo ' data-orphan-reason="' . esc_attr( isset( $ev['orphan_reason'] ) ? (string) $ev['orphan_reason'] : '' ) . '">';
 		echo '<td class="tso-cron-hook-td" data-label="' . esc_attr( $lbl_hook ) . '"><code class="tso-cron-code">' . esc_html( tsootc_cron_hook_soft_breaks( $hook ) ) . '</code>';
 		if ( $ev['is_core'] ) {
 			echo ' <span class="tso-badge tso-badge-core" title="' . esc_attr( $lbl_core ) . '">' . esc_html( $lbl_core ) . '</span>';
 		}
 		if ( ! $has_cb ) {
-			echo ' <span class="tso-badge tso-cron-badge-orphan" title="' . esc_attr( $lbl_no_cb ) . '">' . esc_html( $lbl_orphan ) . '</span>';
+			$reason_txt = tsootc_cron_orphan_reason_label( isset( $ev['orphan_reason'] ) ? (string) $ev['orphan_reason'] : '' );
+			$badge_tip  = '' !== $reason_txt ? $reason_txt : $lbl_no_cb;
+			echo ' <span class="tso-badge tso-cron-badge-orphan" title="' . esc_attr( $badge_tip ) . '">' . esc_html( $lbl_orphan ) . '</span>';
+			if ( '' !== $reason_txt ) {
+				echo '<br><span class="tso-cron-meta">' . esc_html( $reason_txt ) . '</span>';
+			}
 		}
 		echo '</td>';
 		echo '<td data-label="' . esc_attr( $lbl_next ) . '">';

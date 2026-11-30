@@ -629,16 +629,50 @@ function tsootc_update_stored_option( $legacy_key, $value, $autoload = null ) {
 function tsootc_delete_stored_option( $legacy_key ) {
 	$legacy_key = (string) $legacy_key;
 	$new_key    = tsootc_resolve_stored_option_key( $legacy_key );
-	$deleted    = delete_option( $legacy_key );
+	$deleted    = false;
+	$gone       = &tsootc_deleted_option_memo();
+
+	// delete_option() runs a SELECT even when the row is missing. Skip keys this request already removed
+	// and that nobody has written again since (tsootc_forget_deleted_option_memo() clears the entry).
+	if ( empty( $gone[ $legacy_key ] ) ) {
+		$deleted             = delete_option( $legacy_key );
+		$gone[ $legacy_key ] = true;
+	}
 
 	if ( false !== $new_key ) {
-		$deleted = delete_option( $new_key ) || $deleted;
+		$new_key = (string) $new_key;
+		if ( empty( $gone[ $new_key ] ) ) {
+			$deleted          = delete_option( $new_key ) || $deleted;
+			$gone[ $new_key ] = true;
+		}
 	}
 
 	tsootc_bust_stored_option_read_cache( $legacy_key );
 
 	return (bool) $deleted;
 }
+
+/**
+ * Per-request memo of option names already deleted (and not written again since).
+ *
+ * @return array<string,bool>
+ */
+function &tsootc_deleted_option_memo() {
+	static $memo = array();
+	return $memo;
+}
+
+/**
+ * Forget a deleted-option memo entry when WordPress adds that option again.
+ *
+ * @param string $option_name Option name just added.
+ * @return void
+ */
+function tsootc_forget_deleted_option_memo( $option_name ) {
+	$memo = &tsootc_deleted_option_memo();
+	unset( $memo[ (string) $option_name ] );
+}
+add_action( 'added_option', 'tsootc_forget_deleted_option_memo', 10, 1 );
 
 /**
  * Read a stored transient: canonical first, legacy fallback.

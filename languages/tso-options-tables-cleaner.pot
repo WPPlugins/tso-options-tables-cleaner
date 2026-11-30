@@ -2303,6 +2303,26 @@ msgstr ""
 msgid "Possibly orphaned"
 msgstr ""
 
+#: includes/tso-cron.php
+msgid "The plugin that owns it removes this event itself, so it is a leftover. Safe to delete."
+msgstr ""
+
+#: includes/tso-cron.php
+msgid "The plugin that owns it is active but no longer uses this hook. Likely safe to delete."
+msgstr ""
+
+#: includes/tso-cron.php
+msgid "The plugin or theme that owns it is installed but not active. Keep it if you plan to reactivate it."
+msgstr ""
+
+#: includes/tso-cron.php
+msgid "WordPress no longer listens to this hook (retired by core). Likely safe to delete."
+msgstr ""
+
+#: includes/tso-cron.php
+msgid "No installed code uses this hook: leftover from a removed plugin. Likely safe to delete."
+msgstr ""
+
 msgid "Run now"
 msgstr ""
 

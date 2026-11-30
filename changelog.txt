@@ -1,6 +1,14 @@
 === TSO Options & Tables Cleaner — older changelog ===
 Current releases are listed in readme.txt.
 
+= 1.4.8 =
+* Fix: old Tools links open the plugin screen instead of a permission error.
+
+= 1.4.7 =
+* Improvement: overdue automatic cleanup runs in its own request, not on admin pages.
+* Improvement: deletions and table backups run in batches.
+* Improvement: status counts are cached briefly; public pages skip admin code.
+
 = 1.4.6 =
 * Improvement: admin screen lives under TSO Plugins (no Tools menu entry); old Tools URLs redirect.
 * Improvement: shared TSO Plugins hub with install / activate / open states, non-.org Download ZIP (gracias page), CA / ES / EN, and Ko-fi support links.

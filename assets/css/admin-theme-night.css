@@ -1125,6 +1125,35 @@ html[data-tsootc-theme="night"] #tso-rename-box p {
 	border-color: #2e3245 !important;
 	color: #e8eaf0 !important;
 }
+/* Table inspector modal (rendered outside the wrap): day palette left light cards and unreadable text */
+html[data-tsootc-theme="night"] .tso-modal-section h3 {
+	color: #e8eaf0 !important;
+}
+html[data-tsootc-theme="night"] .tso-modal-meta-card,
+html[data-tsootc-theme="night"] .tso-modal-table-wrap,
+html[data-tsootc-theme="night"] .tso-modal-code,
+html[data-tsootc-theme="night"] .tso-modal-empty {
+	background: #232635 !important;
+	border-color: #2e3245 !important;
+	color: #e8eaf0 !important;
+}
+html[data-tsootc-theme="night"] .tso-modal-meta-label,
+html[data-tsootc-theme="night"] .tso-modal-meta-hint,
+html[data-tsootc-theme="night"] .tso-modal-meta-value.is-unknown {
+	color: #b8becc !important;
+}
+html[data-tsootc-theme="night"] .tso-modal-meta-value,
+html[data-tsootc-theme="night"] .tso-modal-table-grid td {
+	color: #e8eaf0 !important;
+}
+html[data-tsootc-theme="night"] .tso-modal-table-grid th {
+	background: #2a2e3d !important;
+	color: #e8eaf0 !important;
+}
+html[data-tsootc-theme="night"] .tso-modal-table-grid th,
+html[data-tsootc-theme="night"] .tso-modal-table-grid td {
+	border-bottom-color: #2e3245 !important;
+}
 html[data-tsootc-theme="night"] #tso-modal-view-tabs button {
 	background: #232635 !important;
 	border-color: #2e3245 !important;
