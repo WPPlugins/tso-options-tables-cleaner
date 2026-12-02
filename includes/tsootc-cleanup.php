@@ -1816,8 +1816,9 @@ function tsootc_get_cleanup_remaining_count( $action, $retention_days = array() 
  * @param array<string,mixed> $args  {
  *     @type int  $chunk_size      Max names per SQL statement (default 500).
  *     @type bool $flush_tab_cache Whether to delete the options-tab transient (default false).
+ *     @type bool $snapshot        Whether to save a restore point with the rows first (default false; manual deletions only).
  * }
- * @return array{deleted:int,failed:int,names:string[],bytes_freed:int}
+ * @return array{deleted:int,failed:int,names:string[],bytes_freed:int,snapshot_file:string}
  */
 function tsootc_delete_options_by_names( array $names, array $args = array() ) {
     global $wpdb;
@@ -1842,6 +1843,15 @@ function tsootc_delete_options_by_names( array $names, array $args = array() ) {
             'names'       => array(),
             'bytes_freed' => 0,
         );
+    }
+
+    $snapshot_file = '';
+    if ( ! empty( $args['snapshot'] ) && function_exists( 'tsootc_create_options_snapshot' ) ) {
+        // Best effort: a restore point that cannot be written never blocks the deletion.
+        $snapshot = tsootc_create_options_snapshot( $clean );
+        if ( is_array( $snapshot ) && ! empty( $snapshot['filename'] ) ) {
+            $snapshot_file = (string) $snapshot['filename'];
+        }
     }
 
     $deleted_names = array();
@@ -1900,6 +1910,7 @@ function tsootc_delete_options_by_names( array $names, array $args = array() ) {
         'failed'      => $failed,
         'names'       => $deleted_names,
         'bytes_freed' => max( 0, (int) $bytes_freed ),
+        'snapshot_file' => $snapshot_file,
     );
 }
 
@@ -2147,7 +2158,7 @@ function tsootc_do_clean( $action, $args = array() ) {
         case 'delete_option':
             $name = tsootc_get_ajax_post_text( 'option_name' );
             if ( '' !== $name ) {
-                $result = tsootc_delete_options_by_names( array( $name ) );
+                $result = tsootc_delete_options_by_names( array( $name ), array( 'snapshot' => true ) );
                 if ( $result['deleted'] < 1 ) {
                     return __( 'Error', 'tso-options-tables-cleaner' );
                 }
@@ -2158,7 +2169,7 @@ function tsootc_do_clean( $action, $args = array() ) {
         case 'delete_options_bulk':
             $raw_names = tsootc_get_ajax_post_mapped_array( 'option_names', 'sanitize_text_field' );
             if ( ! empty( $raw_names ) ) {
-                $result = tsootc_delete_options_by_names( $raw_names );
+                $result = tsootc_delete_options_by_names( $raw_names, array( 'snapshot' => true ) );
                 return sprintf( /* translators: %d: number of items */ _n( '%d option deleted', '%d options deleted', (int) ( (int) $result['deleted'] ), 'tso-options-tables-cleaner' ), (int) ( (int) $result['deleted'] ) );
             }
             return __( 'Error: no options selected', 'tso-options-tables-cleaner' );
@@ -2359,12 +2370,16 @@ function tsootc_auto_clean_run() {
         if ( class_exists( 'TSOOTC_Email' ) ) {
             TSOOTC_Email::send_auto_cleanup_report( $to, $subject, $intro, $results, $datetime );
         } else {
-            $body = __( 'An automatic cleanup has run:
+            /* translators: %s: date and time */
+            $body_date = sprintf( __( 'Date: %s', 'tso-options-tables-cleaner' ), $datetime );
+            /* translators: %s: site URL */
+            $body_site = sprintf( __( 'Site: %s', 'tso-options-tables-cleaner' ), home_url() );
+            $body      = __( 'An automatic cleanup has run:
 
 ', 'tso-options-tables-cleaner' )
                      . implode( "\n", $results ) . "\n\n"
-                     . __( 'Date: ', 'tso-options-tables-cleaner' ) . $datetime . "\n"
-                     . __( 'Site: ', 'tso-options-tables-cleaner' ) . home_url();
+                     . $body_date . "\n"
+                     . $body_site;
             wp_mail( $to, $subject, $body );
         }
     }
@@ -2505,7 +2520,7 @@ function tsootc_auto_clean_register_cron_schedules( $schedules ) {
 
     return $schedules;
 }
-add_filter( 'cron_schedules', 'tsootc_auto_clean_register_cron_schedules' );
+add_filter( 'cron_schedules', 'tsootc_auto_clean_register_cron_schedules' ); // phpcs:ignore WordPress.WP.CronInterval.ChangeDetected -- registers the plugin's own schedules only; intervals are defined in the callback
 
 /**
  * Read the next scheduled auto-clean event object when available.

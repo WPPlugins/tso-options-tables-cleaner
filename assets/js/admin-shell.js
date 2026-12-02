@@ -1,5 +1,18 @@
 (function () {
     'use strict';
+
+    /**
+     * Replace the first %s / %d / %1$s placeholder of a translated template.
+     *
+     * @param {string} tpl Template coming from PHP (gettext).
+     * @param {*}      val Value to insert.
+     * @return {string}
+     */
+    function tsootcFmt(tpl, val) {
+        return String(tpl).replace(/%(?:\d+\$)?[sd]/, function () {
+            return String(val);
+        });
+    }
     var cfg = window.tsootcAdminConfig || {};
     var tsootcAjaxUrl = cfg.ajaxUrl || '';
     var tsootcNonce = cfg.nonce || '';
@@ -103,11 +116,11 @@ function tsootcParseAjaxJson(text) {
                 cb(parsed);
                 return;
             }
-            var prefix = (typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.parseErrorPrefix : 'Error: ');
+            var errTpl = (typeof tsootcCommonJs !== 'undefined' && tsootcCommonJs.errorFmt) ? tsootcCommonJs.errorFmt : 'Error: %s';
             var snippet = typeof body === 'string' ? body.substring(0, 200) : String(body);
-            cb({success:false, data:{msg: prefix + snippet}});
+            cb({success:false, data:{msg: tsootcFmt(errTpl, snippet)}});
         })
-        .catch(function(e){ cb({success:false, data:{msg:(typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.networkError : 'Network error: ')+e}}); });
+        .catch(function(e){ cb({success:false, data:{msg:tsootcFmt((typeof tsootcCommonJs !== 'undefined' && tsootcCommonJs.networkErrorFmt) ? tsootcCommonJs.networkErrorFmt : 'Network error: %s', e)}}); });
     }
     window.tsootcPost = tsootcPost;
 
@@ -165,7 +178,7 @@ function tsootcParseAjaxJson(text) {
         tsootcPost("tsootc_optimize_tables", {}, function(data) {
             if (btn) { btn.disabled = false; btn.textContent = oj.btnLabel || ''; }
             if (!tsootcAjaxSucceeded(data)) {
-                alert((oj.errorPrefix || '') + (data && data.data ? data.data.msg : (typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.unknownShort : '')));
+                alert(tsootcFmt(oj.errorFmt || 'Error: %s', data && data.data ? data.data.msg : (typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.unknownShort : '')));
                 return;
             }
             var rows = data.data.results || [];
@@ -211,7 +224,7 @@ function tsootcParseAjaxJson(text) {
             var hdr  = document.getElementById("tso-optimize-header");
             if (hdr) {
                 hdr.style.display = "flex";
-                hdr.textContent = (oj.headerSep || '') + rows.length + ' ' + (rows.length === 1 ? (oj.tableProcessed || oj.tablesProcessed || '') : (oj.tablesProcessed || ''));
+                hdr.textContent = tsootcFmt(rows.length === 1 ? (oj.headerOne || '%d') : (oj.headerMany || '%d'), rows.length);
             }
             var cont = document.getElementById("tso-optimize-rows");
             if (!cont) return;
@@ -581,7 +594,7 @@ function tsootcParseAjaxJson(text) {
                     }
                 }, 600);
             } else {
-                if (msg) { msg.style.color = '#c00'; msg.textContent = '❌ Error'; }
+                if (msg) { msg.style.color = '#c00'; msg.textContent = '❌ ' + ((typeof tsootcCommonJs !== 'undefined' && tsootcCommonJs.unknownShort) || ''); }
             }
         });
     };
@@ -1383,6 +1396,7 @@ function tsootcParseAjaxJson(text) {
             seen[n] = true;
             return true;
         });
+        var cfgSel = window.tsootcOtcOptionsConfig || window.tsootcOptionsConfig || window.tsootcAdminConfig || {};
         var pluginName = "";
         if (useNew) {
             var inp = document.getElementById("tso-assign-new-input");
@@ -1391,11 +1405,11 @@ function tsootcParseAjaxJson(text) {
         } else {
             var sel = document.getElementById("tso-assign-existing-select");
             pluginName = sel ? sel.value : "";
-            if (!pluginName) { alert("Selecciona un grup existent o crea'n un de nou."); return; }
+            if (!pluginName) { alert(cfgSel.assignSelectGroup || ''); return; }
         }
         var btn = document.getElementById(useNew ? "tso-assign-save-new" : "tso-assign-save-existing");
         var cfg = window.tsootcOtcOptionsConfig || window.tsootcAdminConfig || {};
-        var savingLabel = cfg.assignBtnSaving || "Desant...";
+        var savingLabel = cfg.assignBtnSaving || "Saving...";
         if (btn) { btn.disabled = true; btn.textContent = savingLabel; }
         var action = bulkNames.length ? "tsootc_assign_options_bulk" : (tableName ? "tsootc_assign_table" : "tsootc_assign_option");
         var payload = bulkNames.length
@@ -1427,7 +1441,7 @@ function tsootcParseAjaxJson(text) {
                 return;
             }
             tsootcResetAssignModalButtons();
-            alert("Error desant l\'assignació.");
+            alert(cfg.assignSaveError || 'Error');
         });
     };
 
@@ -1492,7 +1506,7 @@ function tsootcParseAjaxJson(text) {
 
         // 2. Actualitzar botó assignar -> editar
         var assignBtn = row.querySelector(".btn-act.assign");
-        if (assignBtn) { assignBtn.textContent = "✏️"; assignBtn.title = "Editar assignació"; }
+        if (assignBtn) { assignBtn.textContent = "✏️"; assignBtn.title = (window.tsootcOtcOptionsConfig || window.tsootcAdminConfig || {}).assignEditTitle || ''; }
 
         // 3. Actualitzar comptador del grup origen i amagar-lo si queda buit
         var oldTbody = row.closest("tbody");
@@ -1500,8 +1514,12 @@ function tsootcParseAjaxJson(text) {
             var oldGrp = oldTbody.closest(".tso-plugin-group");
             if (oldGrp) {
                 var oldCount = oldGrp.querySelectorAll("tbody tr.tso-opts-row").length - 1;
-                var oldMeta = oldGrp.querySelector(".grp-meta");
-                if (oldMeta) oldMeta.textContent = oldMeta.textContent.replace(/^\d+/, oldCount);
+                if (typeof window.tsootcSetGroupCount === "function") {
+                    window.tsootcSetGroupCount(oldGrp, oldCount);
+                } else {
+                    var oldMeta = oldGrp.querySelector(".grp-meta");
+                    if (oldMeta) oldMeta.textContent = oldMeta.textContent.replace(/^\d+/, oldCount);
+                }
                 if (oldCount <= 0) oldGrp.style.display = "none";
             }
         }
@@ -1527,9 +1545,13 @@ function tsootcParseAjaxJson(text) {
             if (targetTbody) {
                 targetTbody.appendChild(row);
                 var newCount = targetGrp.querySelectorAll("tbody tr.tso-opts-row").length;
-                var newMeta = targetGrp.querySelector(".grp-meta");
-                if (newMeta) {
-                    newMeta.textContent = newMeta.textContent.replace(/^\d+/, String(newCount));
+                if (typeof window.tsootcSetGroupCount === "function") {
+                    window.tsootcSetGroupCount(targetGrp, newCount);
+                } else {
+                    var newMeta = targetGrp.querySelector(".grp-meta");
+                    if (newMeta) {
+                        newMeta.textContent = newMeta.textContent.replace(/^\d+/, String(newCount));
+                    }
                 }
                 targetGrp.style.display = "";
             }

@@ -6,7 +6,7 @@ Tags: database, cleanup, optimization, maintenance, wp-options
 Requires at least: 6.1
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,7 @@ TSO Options & Tables Cleaner is a database maintenance plugin for WordPress. It 
 * **Extra tables** — Detect and remove tables left by uninstalled plugins (see detection limitations below)
 * **Plugin & theme history** — Track installation, activation, deactivation and deletion events for plugins and themes
 * **Database backup** — Export the full database to SQL, download, restore or delete backups stored in wp-content/uploads/tso-options-tables-cleaner/backups/
+* **Restore points** — Deleting options from the wp_options tab first saves them in an SQL snapshot you can restore from the Backups tab
 * **Table optimizer** — Run OPTIMIZE TABLE on all fragmented WordPress tables
 * **Interface languages** — Catalan, Spanish and English UI with per-user language preference
 * **Cache-plugin compatible** — Compatible with LiteSpeed Cache and other caching plugins
@@ -67,7 +68,7 @@ Delete is allowed only when status and usage signals both look safe. If MySQL re
 
 = Where are the backups stored? =
 
-In wp-content/uploads/tso-options-tables-cleaner/backups/. This directory is protected by .htaccess and an index.php to prevent direct access. Files are stored locally and never transmitted to any external service.
+In wp-content/uploads/tso-options-tables-cleaner/backups/. This directory is protected by .htaccess and an index.php to prevent direct access. Files are stored locally and never transmitted to any external service. Options snapshots (made before deleting options) go to the same folder and appear in the Backups tab.
 
 = What happens to backups when I uninstall the plugin? =
 
@@ -89,31 +90,30 @@ Data stored locally:
 
 * Language preference: The administrator's chosen UI language (Catalan, Spanish or English) is stored in wp_usermeta under the key tso_ui_lang. This data stays on your server and is never transmitted anywhere.
 * Plugin/theme history: A log of plugin and theme events is stored in wp_options under the key tso_plugin_history. This log is optional and can be cleared at any time from the History tab.
-* Database backups: SQL backup files are stored locally in wp-content/uploads/tso-options-tables-cleaner/backups/ and are never uploaded to any external service. They are removed when you uninstall the plugin (download first if you need to keep them).
+* Database backups: SQL backup files are stored locally in wp-content/uploads/tso-options-tables-cleaner/backups/ and are never uploaded to any external service. They are removed when you uninstall the plugin (download first if you need to keep them). Before options are deleted from the wp_options tab, the deleted rows (including their values) are saved in the same folder as an SQL "options snapshot" (the latest 30 are kept).
 * Scan state: two short-lived transients (tso_options_tables_cleaner_activation_scan_queue and tso_options_tables_cleaner_scan_spawn) hold the plugins waiting for a code scan and a single-use token for the background scan. They are removed when the scan ends, expire on their own, and are deleted on uninstall.
 
 No external connections: This plugin does not make any HTTP requests to external servers, does not use analytics, and does not track usage of any kind. The only request it makes is a non-blocking request to your own site's admin-ajax.php (action tsootc_run_scan_queue, protected by a single-use token) that runs the plugin code scan in the background. It never leaves your server.
 
 == Changelog ==
 
+= 1.5.2 =
+* Fix: options tab search and "Uncertain only" open groups and list only matching keys; bulk actions act on visible options.
+* Fix: backup messages, theme toggle and notices follow the language chosen in the plugin.
+* Improvement: Current status counts unidentified tables and shows the latest full backup date.
+* Improvement: deleting options saves a restore point that lists them; backups sorted newest first; faster options tab rebuild; deleting one option no longer asks to confirm.
+* i18n: all texts translatable as complete sentences; confirmations and counters support plurals.
+
 = 1.5.1 =
-* Improvement: widgets are grouped under the plugin or theme that ships them (including Jetpack widgets and widgets of switched-off modules) instead of the shared Widgets group.
-* Improvement: the Cron tab no longer flags events whose plugin attaches the callback only when needed, and each orphaned event says why.
+* Improvement: widgets are grouped under the plugin or theme that ships them.
+* Improvement: Cron tab flags fewer false orphaned events and explains each one.
 * Improvement: fewer duplicate database queries on the Options tab.
-* Fix: notices on the TSO Plugins screen appear in the standard WordPress position.
+* Fix: notices on the TSO Plugins screen use the standard WordPress position.
 
 = 1.5.0 =
-* Fix: Action Scheduler options left after the plugin that bundled it is removed are grouped as a shared component instead of unconfirmed.
-* Fix: options of a removed plugin (e.g. Theme My Login tml_* and widget keys) stay grouped under that plugin instead of falling back to unconfirmed; ownership is also remembered before a plugin is deleted, and on "Refresh detection" for installed plugins (strong evidence only, never overwrites existing entries).
-* Fix: options starting with gsg_ (XML Sitemap Generator for Google, IndexNow keys) are detected as that plugin, not left without plugin.
-* Improvement: the badge of a removed plugin's options group now says the leftovers are "probably" safe to delete, matching the notice below it.
-* Improvement: all interface texts now use standard WordPress translations (gettext), so the plugin can be translated into any language; Catalan, Spanish and English keep working as before.
-
-= 1.4.9 =
-* Improvement: the History screen opens at once; the pending code scan runs in the background.
-* Improvement: installs, updates, and sites with DISABLE_WP_CRON no longer wait for the code scan.
-* Fix: the first History load no longer stops at the 120-second PHP limit.
-* Fix: History keeps the "Activated" row and records new keys once per plugin.
-* Fix: theme installs are recorded in History.
+* Fix: options of removed plugins stay grouped under that plugin instead of unconfirmed.
+* Fix: Action Scheduler and gsg_ (XML Sitemap) options are detected correctly.
+* Improvement: removed plugin groups say leftovers are "probably" safe to delete.
+* Improvement: interface texts use standard WordPress translations (gettext).
 
 See changelog.txt in the plugin folder for older versions.

@@ -1,6 +1,13 @@
 === TSO Options & Tables Cleaner — older changelog ===
 Current releases are listed in readme.txt.
 
+= 1.4.9 =
+* Improvement: the History screen opens at once; the pending code scan runs in the background.
+* Improvement: installs, updates, and sites with DISABLE_WP_CRON no longer wait for the code scan.
+* Fix: the first History load no longer stops at the 120-second PHP limit.
+* Fix: History keeps the "Activated" row and records new keys once per plugin.
+* Fix: theme installs are recorded in History.
+
 = 1.4.8 =
 * Fix: old Tools links open the plugin screen instead of a permission error.
 

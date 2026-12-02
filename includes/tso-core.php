@@ -2013,6 +2013,25 @@ function tsootc_try_build_theme_row_from_prefix_map( $detected_name, $prefix, $o
  * @return string Stylesheet slug or empty.
  */
 function tsootc_resolve_theme_slug_from_option_token( $token, array $installed_plugins = array() ) {
+    // During one options-tab detection batch the inventory and theme evidence do not change: reuse the answer per token.
+    if ( empty( $GLOBALS['tsootc_opts_batch_active'] ) ) {
+        return tsootc_resolve_theme_slug_from_option_token_uncached( $token, $installed_plugins );
+    }
+    $cache_key = strtolower( (string) $token ) . '|' . count( $installed_plugins );
+    if ( ! isset( $GLOBALS['tsootc_opts_theme_token_cache'][ $cache_key ] ) ) {
+        $GLOBALS['tsootc_opts_theme_token_cache'][ $cache_key ] = tsootc_resolve_theme_slug_from_option_token_uncached( $token, $installed_plugins );
+    }
+    return $GLOBALS['tsootc_opts_theme_token_cache'][ $cache_key ];
+}
+
+/**
+ * Uncached theme slug resolver (see tsootc_resolve_theme_slug_from_option_token()).
+ *
+ * @param string $token             Single-token key or prefix.
+ * @param array  $installed_plugins Inventory.
+ * @return string Stylesheet slug or empty.
+ */
+function tsootc_resolve_theme_slug_from_option_token_uncached( $token, array $installed_plugins = array() ) {
     $token = strtolower( sanitize_title( (string) $token ) );
     if ( '' === $token || strlen( $token ) < 3 ) {
         return '';
@@ -4067,7 +4086,7 @@ function tsootc_detect_ambiguous_wordpress_legacy_option( $option_name, array $i
             }
         }
         return array(
-            'name'        => 'WordPress core (legacy, es regenera)',
+            'name'        => __( 'WordPress core (legacy, regenerated automatically)', 'tso-options-tables-cleaner' ),
             'file'        => '',
             'folder'      => '__wordpress_core__',
             'active'      => null,
@@ -4088,7 +4107,7 @@ function tsootc_detect_ambiguous_wordpress_legacy_option( $option_name, array $i
             return $stc_row;
         }
         return array(
-            'name'        => 'Origen desconegut (stc_enabled, es regenera)',
+            'name'        => __( 'Unknown origin (stc_enabled, regenerated automatically)', 'tso-options-tables-cleaner' ),
             'file'        => '',
             'folder'      => '__unknown_legacy__',
             'active'      => null,
@@ -12445,6 +12464,7 @@ function tsootc_options_tab_begin_detection_batch( array $plugins ) {
     $GLOBALS['tsootc_opts_detect_cache']     = array();
     $GLOBALS['tsootc_opts_evidence_cache']   = array();
     $GLOBALS['tsootc_opts_fn_cache']         = array();
+    $GLOBALS['tsootc_opts_theme_token_cache'] = array();
     $GLOBALS['tsootc_opts_safety_cache']     = array();
     $GLOBALS['tsootc_opts_status_cache']     = array();
     $GLOBALS['tsootc_opts_slug_match_index'] = tsootc_get_plugin_slug_match_index( $plugins );
@@ -12459,6 +12479,7 @@ function tsootc_options_tab_end_detection_batch() {
     unset(
         $GLOBALS['tsootc_opts_batch_active'],
         $GLOBALS['tsootc_opts_detect_cache'],
+        $GLOBALS['tsootc_opts_theme_token_cache'],
         $GLOBALS['tsootc_opts_safety_cache'],
         $GLOBALS['tsootc_opts_status_cache'],
         $GLOBALS['tsootc_opts_slug_match_index']
@@ -12891,6 +12912,15 @@ function tsootc_build_options_tab_payload( array $plugins, $lang = 'ca', $force_
 
     $grouped = tsootc_order_option_groups( $grouped );
 
+    // Stats + autoload panel run while the detection batch cache is still active, so the panel reuses the rows already detected above.
+    $age_days       = tsootc_get_age_cleanup_days( tsootc_auto_clean_get_settings() );
+    $summary_stats  = tsootc_get_stats( $age_days );
+    $autoload_panel = tsootc_build_options_tab_autoload_panel(
+        $plugins,
+        $lang,
+        isset( $summary_stats['autoload_kb'] ) ? (float) $summary_stats['autoload_kb'] : 0.0
+    );
+
     tsootc_options_tab_base_detect_save( $lang );
     tsootc_options_tab_end_detection_batch();
     tsootc_detection_codescan_grep_allowed( true );
@@ -12899,13 +12929,6 @@ function tsootc_build_options_tab_payload( array $plugins, $lang = 'ca', $force_
 
     // Reuse the request-memoized signature from admin_init sync (avoid a second inventory SQL).
     $invalidation_sig = tsootc_get_options_tab_invalidation_sig();
-    $age_days         = tsootc_get_age_cleanup_days( tsootc_auto_clean_get_settings() );
-    $summary_stats    = tsootc_get_stats( $age_days );
-    $autoload_panel   = tsootc_build_options_tab_autoload_panel(
-        $plugins,
-        $lang,
-        isset( $summary_stats['autoload_kb'] ) ? (float) $summary_stats['autoload_kb'] : 0.0
-    );
 
     $payload = array(
         'cache_version'    => (int) TSOOTC_OPTIONS_TAB_CACHE_VERSION,
@@ -14611,11 +14634,13 @@ function tsootc_ajax_delete_option() {
         );
         return;
     }
-    $result = tsootc_delete_options_by_names( array( $name ) );
+    $result = tsootc_delete_options_by_names( array( $name ), array( 'snapshot' => true ) );
     if ( $result['deleted'] < 1 ) {
         global $wpdb;
         $err = $wpdb->last_error ? (string) $wpdb->last_error : __( 'Error', 'tso-options-tables-cleaner' );
-        wp_send_json_error( array( 'msg' => __( 'SQL error: ', 'tso-options-tables-cleaner' ) . $err ) );
+        /* translators: %s: database error message */
+        $tsootc_sql_msg = sprintf( __( 'SQL error: %s', 'tso-options-tables-cleaner' ), $err );
+        wp_send_json_error( array( 'msg' => $tsootc_sql_msg ) );
         return;
     }
     wp_send_json_success(
@@ -14623,6 +14648,7 @@ function tsootc_ajax_delete_option() {
             'deleted' => $name,
             'rows'    => (int) $result['deleted'],
             'names'   => $result['names'],
+            'snapshot_file' => $result['snapshot_file'],
             'msg'     => sprintf( /* translators: %s: text */ __( 'Option deleted: %s', 'tso-options-tables-cleaner' ), $name ),
         )
     );
@@ -14659,12 +14685,14 @@ function tsootc_ajax_delete_options_bulk() {
         );
         return;
     }
-    $result = tsootc_delete_options_by_names( $names );
+    $result = tsootc_delete_options_by_names( $names, array( 'snapshot' => true ) );
 
     if ( $result['deleted'] < 1 && $result['failed'] > 0 ) {
         global $wpdb;
         $err = $wpdb->last_error ? (string) $wpdb->last_error : __( 'Error', 'tso-options-tables-cleaner' );
-        wp_send_json_error( array( 'msg' => __( 'SQL error: ', 'tso-options-tables-cleaner' ) . $err ) );
+        /* translators: %s: database error message */
+        $tsootc_sql_msg = sprintf( __( 'SQL error: %s', 'tso-options-tables-cleaner' ), $err );
+        wp_send_json_error( array( 'msg' => $tsootc_sql_msg ) );
         return;
     }
 
@@ -14673,6 +14701,7 @@ function tsootc_ajax_delete_options_bulk() {
             'deleted' => (int) $result['deleted'],
             'failed'  => (int) $result['failed'],
             'names'   => $result['names'],
+            'snapshot_file' => $result['snapshot_file'],
             'msg'     => sprintf(
                 /* translators: %s: number */ __( '%d options deleted', 'tso-options-tables-cleaner' ),
                 (int) $result['deleted']
@@ -14707,7 +14736,9 @@ function tsootc_ajax_disable_autoload() {
     $rows = $wpdb->update( $wpdb->options, array( 'autoload' => 'no' ), array( 'option_name' => $name ), array( '%s' ), array( '%s' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
     wp_cache_delete( 'alloptions', 'options' );
     if ( $rows === false ) {
-        wp_send_json_error( array( 'msg' => __( 'SQL error: ', 'tso-options-tables-cleaner' ) . $wpdb->last_error ) );
+        /* translators: %s: database error message */
+        $tsootc_sql_msg = sprintf( __( 'SQL error: %s', 'tso-options-tables-cleaner' ), $wpdb->last_error );
+        wp_send_json_error( array( 'msg' => $tsootc_sql_msg ) );
         return;
     }
     if ( function_exists( 'tsootc_options_tab_flush_cache' ) ) {
@@ -14745,7 +14776,9 @@ function tsootc_ajax_enable_autoload() {
     $rows = $wpdb->update( $wpdb->options, array( 'autoload' => 'yes' ), array( 'option_name' => $name ), array( '%s' ), array( '%s' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
     wp_cache_delete( 'alloptions', 'options' );
     if ( false === $rows ) {
-        wp_send_json_error( array( 'msg' => __( 'SQL error: ', 'tso-options-tables-cleaner' ) . $wpdb->last_error ) );
+        /* translators: %s: database error message */
+        $tsootc_sql_msg = sprintf( __( 'SQL error: %s', 'tso-options-tables-cleaner' ), $wpdb->last_error );
+        wp_send_json_error( array( 'msg' => $tsootc_sql_msg ) );
         return;
     }
     if ( function_exists( 'tsootc_options_tab_flush_cache' ) ) {
@@ -15178,9 +15211,11 @@ function tsootc_ajax_drop_table() {
         $err = $wpdb->last_error
             ? (string) $wpdb->last_error
             : __( 'The table still exists after DROP.', 'tso-options-tables-cleaner' );
+        /* translators: %s: error message */
+        $tsootc_del_msg = sprintf( __( 'Could not delete the table: %s', 'tso-options-tables-cleaner' ), $err );
         wp_send_json_error(
             array(
-                'msg' => __( 'Could not delete the table: ', 'tso-options-tables-cleaner' ) . $err,
+                'msg' => $tsootc_del_msg,
             )
         );
         return;

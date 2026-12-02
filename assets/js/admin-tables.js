@@ -1,5 +1,18 @@
 (function () {
     'use strict';
+
+    /**
+     * Replace the first %s / %d / %1$s placeholder of a translated template.
+     *
+     * @param {string} tpl Template coming from PHP (gettext).
+     * @param {*}      val Value to insert.
+     * @return {string}
+     */
+    function tsootcFmt(tpl, val) {
+        return String(tpl).replace(/%(?:\d+\$)?[sd]/, function () {
+            return String(val);
+        });
+    }
     var cfg = window.tsootcAdminConfig || {};
     var tsootcLang = cfg.lang || {};
     var tsootcCommonJs = cfg.common || {};
@@ -131,13 +144,13 @@
             var row = el.closest("tr");
             return row && row.getAttribute("data-deletable") !== "1";
         });
-        countSpan.textContent = n + (n !== 1 ? tsootcLang.tablesSelectedPl : tsootcLang.tablesSelected);
+        countSpan.textContent = tsootcFmt(n === 1 ? (tsootcLang.tablesSelectedOne || '%d selected') : (tsootcLang.tablesSelectedMany || '%d selected'), n);
         if (unsafe && typeof tsootcCommonJs !== 'undefined') {
-            countSpan.textContent += " · " + tsoSafeReplace(tsootcCommonJs.deleteBlocked, /:\s*$/, "");
+            countSpan.textContent += " · " + (tsootcCommonJs.deleteBlockedShort || "");
         }
         bulkBtn.disabled = (!deleteUnlocked || n === 0 || unsafe);
         bulkBtn.title = !deleteUnlocked
-            ? tsoSafeReplace((tsootcCommonJs && tsootcCommonJs.deleteBlocked) || '', /\n$/, '')
+            ? ((tsootcCommonJs && tsootcCommonJs.deleteBlockedShort) || '')
             : (unsafe ? tsoSafeReplace((tsootcCommonJs && tsootcCommonJs.deleteSelectionBlocked) || '', /\n$/, '') : '');
         exportBtn.disabled = (n === 0);
 
@@ -330,7 +343,7 @@
                     }
                     var successMsg = (typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.deleteCompleted : "Table deleted.");
                     if (data.data && data.data.snapshot_file) {
-                        successMsg += "\n\n" + (typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.deleteSnapshotCreated : "Restore point created: ") + data.data.snapshot_file;
+                        successMsg += "\n\n" + tsootcFmt(typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.deleteSnapshotCreatedFmt : "Restore point created: %s", data.data.snapshot_file);
                     }
                     alert(successMsg);
                     setTimeout(function(){ location.reload(); }, 250);
@@ -338,7 +351,7 @@
                     btn.disabled = false;
                     btn.textContent = "🗑️";
                     var msg = (data && data.data && data.data.msg) ? data.data.msg : (typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.unknownLong : '');
-                    alert((typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.errorDeletingTable : '') + msg);
+                    alert(tsootcFmt(typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.errorDeletingTableFmt : '%s', msg));
                 }
             });
         });
@@ -356,11 +369,11 @@
                 if (data && data.success && data.data && data.data.sql) {
                     downloadSqlFile(data.data.filename, data.data.sql);
                     if (data.data.errors && data.data.errors.length > 0) {
-                        alert((typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.exportPartial : '') + data.data.errors.join(", "));
+                        alert(tsootcFmt(typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.exportPartialFmt : '%s', data.data.errors.join(", ")));
                     }
                 } else {
                     var msg = (data && data.data && data.data.msg) ? data.data.msg : (typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.unknownLong : '');
-                    alert((typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.errorExportingSql : '') + msg);
+                    alert(tsootcFmt(typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.errorExportingSqlFmt : '%s', msg));
                 }
             });
         });
@@ -379,11 +392,11 @@
                 if (data && data.success && data.data && data.data.sql) {
                     downloadSqlFile(data.data.filename, data.data.sql);
                     if (data.data.errors && data.data.errors.length > 0) {
-                        alert((typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.exportPartial : '') + data.data.errors.join(", "));
+                        alert(tsootcFmt(typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.exportPartialFmt : '%s', data.data.errors.join(", ")));
                     }
                 } else {
                     var msg = (data && data.data && data.data.msg) ? data.data.msg : (typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.unknownLong : '');
-                    alert((typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.errorExportingSql : '') + msg);
+                    alert(tsootcFmt(typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.errorExportingSqlFmt : '%s', msg));
                 }
             });
         });
@@ -399,7 +412,7 @@
             return (row.getAttribute("data-table") || "") + " — " + (row.getAttribute("data-delete-reason") || "");
         }).filter(Boolean);
         if (unsafeRows.length > 0) {
-            alert((typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.deleteSelectionBlocked : '') + unsafeRows.join("\n"));
+            alert((typeof tsootcCommonJs !== 'undefined' ? tsoSafeReplace(tsootcCommonJs.deleteSelectionBlocked, /(?:\\n|\n)+$/, '') : '') + "\n" + unsafeRows.join("\n"));
             return;
         }
         var names = checked.map(function(c){ return c.value; });
@@ -424,16 +437,16 @@
                 });
                 var successMsg = (typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.bulkDeleteCompleted : "Tables deleted.");
                 if (data.data && data.data.snapshot_file) {
-                    successMsg += "\n\n" + (typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.deleteSnapshotCreated : "Restore point created: ") + data.data.snapshot_file;
+                    successMsg += "\n\n" + tsootcFmt(typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.deleteSnapshotCreatedFmt : "Restore point created: %s", data.data.snapshot_file);
                 }
                 if (data.data.errors && data.data.errors.length > 0) {
-                    successMsg += "\n\n" + (typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.couldNotDelete : '') + data.data.errors.join(", ");
+                    successMsg += "\n\n" + tsootcFmt(typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.couldNotDeleteFmt : '%s', data.data.errors.join(", "));
                 }
                 alert(successMsg);
                 setTimeout(function(){ location.reload(); }, 250);
             } else {
                 var msg = (data && data.data && data.data.msg) ? data.data.msg : (typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.unknownLong : '');
-                alert((typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.parseErrorPrefix : 'Error: ') + msg);
+                alert(tsootcFmt(typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.errorFmt : 'Error: %s', msg));
             }
         });
     });
@@ -450,11 +463,11 @@
             if (data && data.success && data.data && data.data.sql) {
                 downloadSqlFile(data.data.filename, data.data.sql);
                 if (data.data.errors && data.data.errors.length > 0) {
-                    alert((typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.exportPartial : '') + data.data.errors.join(", "));
+                    alert(tsootcFmt(typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.exportPartialFmt : '%s', data.data.errors.join(", ")));
                 }
             } else {
                 var msg = (data && data.data && data.data.msg) ? data.data.msg : (typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.unknownLong : '');
-                alert((typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.errorExportingSql : '') + msg);
+                alert(tsootcFmt(typeof tsootcCommonJs !== 'undefined' ? tsootcCommonJs.errorExportingSqlFmt : '%s', msg));
             }
         });
     });

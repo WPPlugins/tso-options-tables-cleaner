@@ -227,6 +227,11 @@ function tsootc_admin_register_assets( $hook_suffix ) {
 		$admin_cfg['assignBtnExisting']       = isset( $options_cfg['assignBtnExisting'] ) ? $options_cfg['assignBtnExisting'] : '';
 		$admin_cfg['assignBtnNew']            = isset( $options_cfg['assignBtnNew'] ) ? $options_cfg['assignBtnNew'] : '';
 		$admin_cfg['assignBtnSaving']         = isset( $options_cfg['assignBtnSaving'] ) ? $options_cfg['assignBtnSaving'] : '';
+		$admin_cfg['assignSelectGroup'] = isset( $options_cfg['assignSelectGroup'] ) ? $options_cfg['assignSelectGroup'] : '';
+		$admin_cfg['assignSaveError'] = isset( $options_cfg['assignSaveError'] ) ? $options_cfg['assignSaveError'] : '';
+		$admin_cfg['assignEditTitle'] = isset( $options_cfg['assignEditTitle'] ) ? $options_cfg['assignEditTitle'] : '';
+		$admin_cfg['autoloadLabelOff'] = isset( $options_cfg['autoloadLabelOff'] ) ? $options_cfg['autoloadLabelOff'] : '';
+		$admin_cfg['autoloadLabelOn'] = isset( $options_cfg['autoloadLabelOn'] ) ? $options_cfg['autoloadLabelOn'] : '';
 		$admin_cfg['assignBulkSummaryTpl']    = isset( $options_cfg['assignBulkSummaryTpl'] ) ? $options_cfg['assignBulkSummaryTpl'] : '';
 		$admin_cfg['confirmDetectionPrompt']    = isset( $options_cfg['confirmDetectionPrompt'] ) ? $options_cfg['confirmDetectionPrompt'] : '';
 		$admin_cfg['confirmError']              = isset( $options_cfg['confirmError'] ) ? $options_cfg['confirmError'] : '';
@@ -402,31 +407,27 @@ function tsootc_admin_get_script_config( $lang ) {
 		'nonce'     => wp_create_nonce( TSOOTC_NONCE_AJAX ),
 		'formNonce' => wp_create_nonce( TSOOTC_NONCE_FORM ),
 		'lang'      => array(
-			'confirmDelete'       => __( 'DELETE: ', 'tso-options-tables-cleaner' ),
-			'confirmDeleteActive' => __( '⚠️ WARNING: the plugin is ACTIVE.
-Deleting this option may affect the plugin.
-
-Delete: ', 'tso-options-tables-cleaner' ),
-			'confirmTable'        => _x( '⛔ DELETE TABLE ', 'Tables screen: delete confirmation prefix', 'tso-options-tables-cleaner' ),
-			'confirmIrreversible' => __( '
-THIS ACTION IS IRREVERSIBLE.', 'tso-options-tables-cleaner' ),
-			'confirmBulkPre'      => __( '⛔ DELETE ', 'tso-options-tables-cleaner' ),
-			'confirmBulkPost'     => __( ' table(s)?
-
-THIS ACTION IS IRREVERSIBLE.', 'tso-options-tables-cleaner' ),
-			'tablesSelected'      => _x( ' selected', 'Tables bulk bar: suffix, one selected (feminine)', 'tso-options-tables-cleaner' ),
-			'tablesSelectedPl'    => _x( ' selected', 'Tables bulk bar: suffix, several selected (feminine)', 'tso-options-tables-cleaner' ),
+			/* translators: %d: number of options */
+			'confirmDeleteOptionsOne'  => __( 'DELETE %d selected option?', 'tso-options-tables-cleaner' ),
+			/* translators: %d: number of options */
+			'confirmDeleteOptionsMany' => __( 'DELETE %d selected options?', 'tso-options-tables-cleaner' ),
+			/* translators: %d: number of tables */
+			'tablesSelectedOne'        => _x( '%d selected', 'Tables bulk bar: one selected (feminine)', 'tso-options-tables-cleaner' ),
+			/* translators: %d: number of tables */
+			'tablesSelectedMany'       => _x( '%d selected', 'Tables bulk bar: several selected (feminine)', 'tso-options-tables-cleaner' ),
 		),
 		'optimize'  => array(
 			'confirm'           => __( 'Optimize all fragmented database tables?
 This may take several seconds on large databases.', 'tso-options-tables-cleaner' ),
 			'btnBusy'           => __( '⏳ Optimizing...', 'tso-options-tables-cleaner' ),
 			'btnLabel'          => __( '🔧 Optimize fragmented tables', 'tso-options-tables-cleaner' ),
-			'headerSep'         => __( '🔧 Optimization result — ', 'tso-options-tables-cleaner' ),
-			'tablesProcessed'   => __( 'tables processed', 'tso-options-tables-cleaner' ),
-			'tableProcessed'    => __( 'table processed', 'tso-options-tables-cleaner' ),
+			/* translators: %d: number of tables */
+			'headerOne'         => __( '🔧 Optimization result — %d table processed', 'tso-options-tables-cleaner' ),
+			/* translators: %d: number of tables */
+			'headerMany'        => __( '🔧 Optimization result — %d tables processed', 'tso-options-tables-cleaner' ),
 			'completedNoErrors' => __( '✅ Completed without errors', 'tso-options-tables-cleaner' ),
-			'errorPrefix'       => __( 'Error: ', 'tso-options-tables-cleaner' ),
+			/* translators: %s: error message */
+			'errorFmt'          => __( 'Error: %s', 'tso-options-tables-cleaner' ),
 			'fragWord'          => _x( 'fragmented', 'Optimize: word after size, plural', 'tso-options-tables-cleaner' ),
 			'fragNoTitle'       => __( 'No fragmentation', 'tso-options-tables-cleaner' ),
 			'allOptimizedSub'   => __( 'All tables are optimized', 'tso-options-tables-cleaner' ),
@@ -435,30 +436,38 @@ This may take several seconds on large databases.', 'tso-options-tables-cleaner'
 			'schemaStaleNote'   => __( 'Note: information_schema can take a few seconds to refresh; if KB do not change, reload the page.', 'tso-options-tables-cleaner' ),
 		),
 		'common'    => array(
-			'networkError'            => __( 'Network error: ', 'tso-options-tables-cleaner' ),
+			/* translators: %s: error detail */
+			'networkErrorFmt'         => __( 'Network error: %s', 'tso-options-tables-cleaner' ),
 			'unknownShort'            => __( 'unknown', 'tso-options-tables-cleaner' ),
 			'unknownLong'             => __( 'Unknown error', 'tso-options-tables-cleaner' ),
-			'errorDeletingTable'      => __( 'Error deleting table: ', 'tso-options-tables-cleaner' ),
-			'errorExportingSql'       => __( 'Error exporting SQL: ', 'tso-options-tables-cleaner' ),
-			'couldNotDelete'          => __( 'Could not delete: ', 'tso-options-tables-cleaner' ),
-			'deleteBlocked'           => __( 'Deletion blocked: ', 'tso-options-tables-cleaner' ),
-			'deleteSelectionBlocked'  => __( 'Some selected tables cannot be deleted safely:\n', 'tso-options-tables-cleaner' ),
+			/* translators: %s: error message */
+			'errorDeletingTableFmt'   => __( 'Error deleting table: %s', 'tso-options-tables-cleaner' ),
+			/* translators: %s: error message */
+			'errorExportingSqlFmt'    => __( 'Error exporting SQL: %s', 'tso-options-tables-cleaner' ),
+			/* translators: %s: list of table names */
+			'couldNotDeleteFmt'       => __( 'Could not delete: %s', 'tso-options-tables-cleaner' ),
+			'deleteBlockedShort'      => __( 'Deletion blocked', 'tso-options-tables-cleaner' ),
+			'deleteSelectionBlocked'  => __( 'Some selected tables cannot be deleted safely:', 'tso-options-tables-cleaner' ),
 			'deleteCreatesSnapshot'   => __( 'Before deleting, a restorable backup will be created automatically. You can open it from the Database backup tab (same contents as the «💾» button—a downloadable .sql file from that tab).', 'tso-options-tables-cleaner' ),
 			'deleteTableConfirmLabel' => __( 'DELETE TABLE', 'tso-options-tables-cleaner' ),
 			'deleteTablesBulkLabel'   => __( 'DELETE TABLES', 'tso-options-tables-cleaner' ),
 			'deleteTypeTablePrompt'   => __( 'Type the exact table name to confirm deletion:', 'tso-options-tables-cleaner' ),
 			'deleteTypeBulkPrompt'    => __( 'Type DELETE to confirm bulk deletion:', 'tso-options-tables-cleaner' ),
 			'deleteConfirmMismatch' => __( 'The confirmation did not match. Deletion cancelled.', 'tso-options-tables-cleaner' ),
-			'deleteSnapshotCreated' => __( 'Restore point created: ', 'tso-options-tables-cleaner' ),
+			/* translators: %s: backup file name */
+			'deleteSnapshotCreatedFmt' => __( 'Restore point created: %s', 'tso-options-tables-cleaner' ),
 			'deleteCompleted'         => __( 'Table deleted.', 'tso-options-tables-cleaner' ),
 			'bulkDeleteCompleted'     => __( 'Tables deleted.', 'tso-options-tables-cleaner' ),
 			'deleteBusy'              => __( 'Deleting...', 'tso-options-tables-cleaner' ),
 			'bulkDeleteBtn'           => __( '🗑️ Delete selected', 'tso-options-tables-cleaner' ),
 			'bulkExportBtn'           => __( '🧾 Export DROP SQL', 'tso-options-tables-cleaner' ),
 			'exportBusy'              => __( 'Exporting SQL...', 'tso-options-tables-cleaner' ),
-			'exportPartial'           => __( 'Some tables were skipped from the export: ', 'tso-options-tables-cleaner' ),
-			'parseErrorPrefix'        => __( 'Error: ', 'tso-options-tables-cleaner' ),
-			'deleteOptionPrefix'      => __( '❗ DELETE ', 'tso-options-tables-cleaner' ),
+			/* translators: %s: list of table names */
+			'exportPartialFmt'        => __( 'Some tables were skipped from the export: %s', 'tso-options-tables-cleaner' ),
+			/* translators: %s: error message */
+			'errorFmt'                => __( 'Error: %s', 'tso-options-tables-cleaner' ),
+			/* translators: %s: option name */
+			'deleteOptionConfirm'     => __( 'DELETE %s?', 'tso-options-tables-cleaner' ),
 			'optionsDeletedOne'       => __( 'Option deleted.', 'tso-options-tables-cleaner' ),
 			'optionsDeletedMany'      => /* translators: %s: number */ __( '%d options deleted.', 'tso-options-tables-cleaner' ),
 			'optionsDeleting'         => __( 'Deleting...', 'tso-options-tables-cleaner' ),
@@ -567,15 +576,25 @@ function tsootc_admin_get_options_script_config( $lang ) {
 	}
 
 	return array(
-		'entriesWord'               => __( 'entries', 'tso-options-tables-cleaner' ),
+		/* translators: 1: number of options in the group, 2: total size (e.g. 12 KB) */
+		'groupMetaOne'              => _x( '%1$s entry · %2$s', 'Group header counter (JavaScript): one entry', 'tso-options-tables-cleaner' ),
+		/* translators: 1: number of options in the group, 2: total size (e.g. 12 KB) */
+		'groupMetaMany'             => _x( '%1$s entries · %2$s', 'Group header counter (JavaScript): several entries', 'tso-options-tables-cleaner' ),
 		'reloadSync'                => __( 'Reload the page to sync.', 'tso-options-tables-cleaner' ),
 		'selectAtLeast'             => __( 'Select at least one option.', 'tso-options-tables-cleaner' ),
-		'disableAutoloadPrefix'     => __( 'Disable autoload for: ', 'tso-options-tables-cleaner' ),
-		'enableAutoloadPrefix'      => __( 'Enable autoload for: ', 'tso-options-tables-cleaner' ),
+		/* translators: %s: option name */
+		'disableAutoloadConfirm'    => __( 'Disable autoload for %s?', 'tso-options-tables-cleaner' ),
+		/* translators: %s: option name */
+		'enableAutoloadConfirm'     => __( 'Enable autoload for %s?', 'tso-options-tables-cleaner' ),
 		'assignSelectPlaceholder'   => __( '-- Select a group --', 'tso-options-tables-cleaner' ),
 		'assignBtnExisting'         => __( 'Assign to group', 'tso-options-tables-cleaner' ),
 		'assignBtnNew'              => __( 'Create and assign', 'tso-options-tables-cleaner' ),
 		'assignBtnSaving'           => __( 'Saving...', 'tso-options-tables-cleaner' ),
+		'assignSelectGroup'         => __( 'Select an existing group or create a new one.', 'tso-options-tables-cleaner' ),
+		'assignSaveError'           => __( 'Error saving the assignment.', 'tso-options-tables-cleaner' ),
+		'assignEditTitle'           => __( 'Edit assignment', 'tso-options-tables-cleaner' ),
+		'autoloadLabelOff'          => '🔇 ' . _x( 'auto', 'autoload toggle button label', 'tso-options-tables-cleaner' ),
+		'autoloadLabelOn'           => '🔊 ' . _x( 'auto', 'autoload toggle button label', 'tso-options-tables-cleaner' ),
 		'assignBulkSummaryTpl'      => /* translators: %s: number */ __( '%d options selected', 'tso-options-tables-cleaner' ),
 		'confirmDetectionPrompt'    => __( 'Confirm automatic assignment for:', 'tso-options-tables-cleaner' ),
 		'confirmError'              => __( 'Could not confirm.', 'tso-options-tables-cleaner' ),
@@ -612,7 +631,8 @@ function tsootc_admin_get_cron_script_config( $lang ) {
 		'confirmPause'      => __( 'Pause (unschedule) this event?', 'tso-options-tables-cleaner' ),
 		'confirmResume'     => __( 'Restore to cron (next run ~1 min)?', 'tso-options-tables-cleaner' ),
 		'ok'                => __( 'Done', 'tso-options-tables-cleaner' ),
-		'error'             => __( 'Error: ', 'tso-options-tables-cleaner' ),
+		/* translators: %s: error message */
+		'errorFmt'          => __( 'Error: %s', 'tso-options-tables-cleaner' ),
 	);
 }
 

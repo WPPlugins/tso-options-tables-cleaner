@@ -14,10 +14,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Only complete database backups (type full_db: wp_options plus all tables) count as
  * "the" backup; single-table snapshots are ignored.
  *
- * @return array{count:int,latest_ts:int,age_days:int|null}
+ * @return array{count:int,latest_ts:int,age_days:int|null,old_snapshots:int,old_options_snapshots:int}
  */
 function tsootc_status_get_backup_summary() {
 	$backups  = array();
+	$old_snapshots = 0;
+	$old_options_snapshots = 0;
 	$seen     = array();
 	$scan_dirs = function_exists( 'tsootc_get_backup_search_dir_paths' )
 		? tsootc_get_backup_search_dir_paths()
@@ -38,6 +40,20 @@ function tsootc_status_get_backup_summary() {
 			}
 			$seen[ $base ] = true;
 			$meta          = function_exists( 'tsootc_get_backup_file_metadata' ) ? tsootc_get_backup_file_metadata( $file ) : array();
+			if ( isset( $meta['type'] ) && 'table_snapshot' === $meta['type'] ) {
+				// Safety copies taken before deleting tables: count the ones older than 30 days.
+				if ( (int) filemtime( $file ) < ( time() - ( 30 * DAY_IN_SECONDS ) ) ) {
+					++$old_snapshots;
+				}
+				continue;
+			}
+			if ( isset( $meta['type'] ) && 'options_snapshot' === $meta['type'] ) {
+				// Safety copies taken before deleting options: count the ones older than 30 days.
+				if ( (int) filemtime( $file ) < ( time() - ( 30 * DAY_IN_SECONDS ) ) ) {
+					++$old_options_snapshots;
+				}
+				continue;
+			}
 			if ( isset( $meta['type'] ) && 'full_db' !== $meta['type'] ) {
 				continue;
 			}
@@ -50,6 +66,8 @@ function tsootc_status_get_backup_summary() {
 			'count'     => 0,
 			'latest_ts' => 0,
 			'age_days'  => null,
+			'old_snapshots' => $old_snapshots,
+			'old_options_snapshots' => $old_options_snapshots,
 		);
 	}
 
@@ -60,6 +78,8 @@ function tsootc_status_get_backup_summary() {
 		'count'     => count( $backups ),
 		'latest_ts' => $latest,
 		'age_days'  => (int) floor( max( 0, time() - $latest ) / DAY_IN_SECONDS ),
+		'old_snapshots' => $old_snapshots,
+			'old_options_snapshots' => $old_options_snapshots,
 	);
 }
 
@@ -239,7 +259,7 @@ function tsootc_status_has_persistent_object_cache() {
 }
 
 /**
- * Finding keys that can be hidden for a while (urgent items and «all clear» cannot).
+ * Finding keys that can be hidden (urgent items, «all clear» and the missing full backup recommendation cannot).
  *
  * @return string[]
  */
@@ -251,26 +271,29 @@ function tsootc_status_dismissible_finding_keys() {
 		'options_uninstalled',
 		'options_unknown',
 		'options_cache_missing',
-		'tables_present',
+		'tables_unidentified',
+		'tables_not_in_use',
 		'fragmentation',
 		'cron_overdue',
 		'cron_orphans',
 		'cron_disabled',
 		'no_object_cache',
 		'recent_delete_residue',
-		'backup_missing',
 		'backup_stale',
+		'backup_old_snapshots',
+		'backup_old_options_snapshots',
 	);
 }
 
 /**
  * Nonce action used by the «hide this notice» link of one finding.
  *
- * @param string $key Finding key.
+ * @param string $key     Finding key.
+ * @param bool   $forever Whether the link hides the notice permanently.
  * @return string
  */
-function tsootc_status_dismiss_nonce_action( $key ) {
-	return TSOOTC_ADMIN_QUERY_DISMISS_FINDING . '_' . sanitize_key( (string) $key );
+function tsootc_status_dismiss_nonce_action( $key, $forever = false ) {
+	return TSOOTC_ADMIN_QUERY_DISMISS_FINDING . ( $forever ? '_forever_' : '_' ) . sanitize_key( (string) $key );
 }
 
 /**
@@ -298,16 +321,18 @@ function tsootc_status_get_dismissed_findings() {
  * Temporarily hide one status finding.
  *
  * @param string $key  Finding key (see tsootc_status_build_findings()).
- * @param int    $days How many days to hide it for.
+ * @param int    $days    How many days to hide it for.
+ * @param bool   $forever Hide it until the admin restores hidden notices.
  * @return void
  */
-function tsootc_status_dismiss_finding( $key, $days = 7 ) {
+function tsootc_status_dismiss_finding( $key, $days = 7, $forever = false ) {
 	$key = sanitize_key( (string) $key );
 	if ( '' === $key || ! in_array( $key, tsootc_status_dismissible_finding_keys(), true ) ) {
 		return;
 	}
 	$active         = tsootc_status_get_dismissed_findings();
-	$active[ $key ] = time() + ( max( 1, (int) $days ) * DAY_IN_SECONDS );
+	// 2147483647 = max 32-bit timestamp: «always» without overflowing on 32-bit PHP.
+	$active[ $key ] = $forever ? 2147483647 : time() + ( max( 1, (int) $days ) * DAY_IN_SECONDS );
 	tsootc_update_stored_option_by_id( TSOOTC_STORED_OPTION_DISMISSED_FINDINGS, $active, false );
 }
 
@@ -325,16 +350,28 @@ function tsootc_status_handle_dismiss_finding() {
 	if ( 'tso-options-tables-cleaner' !== tsootc_get_admin_screen_query_arg( 'page', '', 'key' ) ) {
 		return;
 	}
+	$nonce = (string) tsootc_get_admin_screen_query_arg( '_wpnonce', '', 'text' );
+
+	// Bring back every hidden notice.
+	if ( tsootc_get_admin_screen_query_arg( TSOOTC_ADMIN_QUERY_RESTORE_FINDINGS, false, 'bool_flag' ) ) {
+		if ( wp_verify_nonce( $nonce, TSOOTC_ADMIN_QUERY_RESTORE_FINDINGS ) ) {
+			tsootc_update_stored_option_by_id( TSOOTC_STORED_OPTION_DISMISSED_FINDINGS, array(), false );
+			wp_safe_redirect( remove_query_arg( array( TSOOTC_ADMIN_QUERY_RESTORE_FINDINGS, '_wpnonce' ) ) );
+			exit;
+		}
+		return;
+	}
+
 	$key = (string) tsootc_get_admin_screen_query_arg( TSOOTC_ADMIN_QUERY_DISMISS_FINDING, '', 'key' );
 	if ( '' === $key || ! in_array( $key, tsootc_status_dismissible_finding_keys(), true ) ) {
 		return;
 	}
-	$nonce = (string) tsootc_get_admin_screen_query_arg( '_wpnonce', '', 'text' );
-	if ( ! wp_verify_nonce( $nonce, tsootc_status_dismiss_nonce_action( $key ) ) ) {
+	$forever = (bool) tsootc_get_admin_screen_query_arg( TSOOTC_ADMIN_QUERY_DISMISS_FOREVER, false, 'bool_flag' );
+	if ( ! wp_verify_nonce( $nonce, tsootc_status_dismiss_nonce_action( $key, $forever ) ) ) {
 		return;
 	}
-	tsootc_status_dismiss_finding( $key, 7 );
-	wp_safe_redirect( remove_query_arg( array( TSOOTC_ADMIN_QUERY_DISMISS_FINDING, '_wpnonce' ) ) );
+	tsootc_status_dismiss_finding( $key, 7, $forever );
+	wp_safe_redirect( remove_query_arg( array( TSOOTC_ADMIN_QUERY_DISMISS_FINDING, TSOOTC_ADMIN_QUERY_DISMISS_FOREVER, '_wpnonce' ) ) );
 	exit;
 }
 add_action( 'admin_init', 'tsootc_status_handle_dismiss_finding', 15 );
@@ -370,7 +407,7 @@ function tsootc_status_get_cron_summary() {
 /**
  * Extra tables summary (memoized per request).
  *
- * @return array{total:int,orphans:int,free_kb:int}
+ * @return array{total:int,orphans:int,unidentified:int,not_in_use:int,free_kb:int}
  */
 function tsootc_status_get_tables_summary() {
 	static $memo = null;
@@ -382,6 +419,8 @@ function tsootc_status_get_tables_summary() {
 		$memo = array(
 			'total'    => 0,
 			'orphans'  => 0,
+			'unidentified' => 0,
+			'not_in_use'   => 0,
 			'free_kb'  => 0,
 		);
 		return $memo;
@@ -392,6 +431,20 @@ function tsootc_status_get_tables_summary() {
 	}
 
 	$tables = tsootc_get_orphan_tables();
+	// Counted apart from orphan candidates (those already have their own, stronger finding).
+	$unidentified = 0;
+	$not_in_use   = 0;
+	foreach ( $tables as $row ) {
+		if ( ! empty( $row['is_orphan_candidate'] ) ) {
+			continue;
+		}
+		if ( '' === trim( (string) ( $row['plugin_name'] ?? '' ) ) ) {
+			++$unidentified;
+		}
+		if ( isset( $row['usage_estimate']['key'] ) && 'not_in_use' === $row['usage_estimate']['key'] ) {
+			++$not_in_use;
+		}
+	}
 	$memo   = array(
 		'total'    => count( $tables ),
 		'orphans'  => count(
@@ -402,6 +455,8 @@ function tsootc_status_get_tables_summary() {
 				}
 			)
 		),
+		'unidentified' => $unidentified,
+		'not_in_use'   => $not_in_use,
 		'free_kb'  => (int) array_sum( array_map( static function ( $row ) { return (int) ( $row['free_kb'] ?? 0 ); }, $tables ) ),
 	);
 
@@ -991,8 +1046,8 @@ function tsootc_status_build_findings( $lang, array $stats, array $tables, array
 		$findings[] = array(
 			'key'           => 'options_cache_missing',
 			'severity'      => 'info',
-			'message'       => __( 'Options inventory cache is not ready yet — open wp_options once to complete the diagnosis.', 'tso-options-tables-cleaner' ),
-			'action_label'  => __( 'Refresh now', 'tso-options-tables-cleaner' ),
+			'message'       => __( 'The wp_options key detection has not been run yet — refresh it to complete the diagnosis.', 'tso-options-tables-cleaner' ),
+			'action_label'  => __( 'Refresh detection', 'tso-options-tables-cleaner' ),
 			// Forces a rebuild instead of just opening the tab, so this is a real one-click refresh.
 			'action_url'    => $tab_url( 'options' ) . '&' . TSOOTC_ADMIN_QUERY_REFRESH . '=1',
 		);
@@ -1006,13 +1061,25 @@ function tsootc_status_build_findings( $lang, array $stats, array $tables, array
 			'action_label'  => __( 'Review tables', 'tso-options-tables-cleaner' ),
 			'action_url'    => $tab_url( 'tables' ),
 		);
-	} elseif ( $tables['total'] > 0 ) {
+	}
+
+	if ( ! empty( $tables['unidentified'] ) ) {
 		$findings[] = array(
-			'key'           => 'tables_present',
-			'severity'      => 'info',
-			'message' => sprintf( /* translators: %s: number of items */ _n( '%s plugin-created table (not WordPress core) — review before deleting anything.', '%s plugin-created tables (not WordPress core) — review before deleting anything.', (int) $tables['total'], 'tso-options-tables-cleaner' ), number_format_i18n( (int) $tables['total'] ) ),
-			'action_label'  => __( 'View tables', 'tso-options-tables-cleaner' ),
-			'action_url'    => $tab_url( 'tables' ),
+			'key'          => 'tables_unidentified',
+			'severity'     => 'info',
+			'message'      => sprintf( /* translators: %s: number of items */ _n( '%s extra table has no plugin identified — review it before deleting anything.', '%s extra tables have no plugin identified — review them before deleting anything.', (int) $tables['unidentified'], 'tso-options-tables-cleaner' ), number_format_i18n( (int) $tables['unidentified'] ) ),
+			'action_label' => __( 'View tables', 'tso-options-tables-cleaner' ),
+			'action_url'   => $tab_url( 'tables' ),
+		);
+	}
+
+	if ( ! empty( $tables['not_in_use'] ) ) {
+		$findings[] = array(
+			'key'          => 'tables_not_in_use',
+			'severity'     => 'info',
+			'message'      => sprintf( /* translators: %s: number of items */ _n( '%s extra table shows no sign of being in use.', '%s extra tables show no sign of being in use.', (int) $tables['not_in_use'], 'tso-options-tables-cleaner' ), number_format_i18n( (int) $tables['not_in_use'] ) ),
+			'action_label' => __( 'View tables', 'tso-options-tables-cleaner' ),
+			'action_url'   => $tab_url( 'tables' ),
 		);
 	}
 
@@ -1103,13 +1170,44 @@ function tsootc_status_build_findings( $lang, array $stats, array $tables, array
 			'action_label'  => __( 'Create full backup now', 'tso-options-tables-cleaner' ),
 			'action_url'    => $tab_url( 'backup' ),
 		);
-	} elseif ( null !== $backup['age_days'] && $backup['age_days'] > 7 ) {
+	} else {
+		$backup_date = wp_date( get_option( 'date_format' ) . ' H:i', (int) $backup['latest_ts'] );
+		if ( null !== $backup['age_days'] && $backup['age_days'] > 7 ) {
+			$findings[] = array(
+				'key'          => 'backup_stale',
+				'severity'     => 'warning',
+				'message'      => sprintf( /* translators: 1: days since the last full backup, 2: date of the last full backup */ _n( 'Latest full backup was on %2$s (%1$s day ago) — download it or create a new one.', 'Latest full backup was on %2$s (%1$s days ago) — download it or create a new one.', (int) $backup['age_days'], 'tso-options-tables-cleaner' ), number_format_i18n( (int) $backup['age_days'] ), $backup_date ),
+				'action_label' => __( 'Manage backups', 'tso-options-tables-cleaner' ),
+				'action_url'   => $tab_url( 'backup' ),
+			);
+		} else {
+			$findings[] = array(
+				'key'          => 'backup_last',
+				'severity'     => 'info',
+				'message'      => sprintf( /* translators: %s: date of the last full backup */ __( 'Latest full backup was on %s.', 'tso-options-tables-cleaner' ), $backup_date ),
+				'action_label' => __( 'Manage backups', 'tso-options-tables-cleaner' ),
+				'action_url'   => $tab_url( 'backup' ),
+			);
+		}
+	}
+
+	if ( ! empty( $backup['old_snapshots'] ) ) {
 		$findings[] = array(
-			'key'           => 'backup_stale',
-			'severity'      => 'warning',
-			'message' => sprintf( /* translators: %s: number of items */ _n( 'Latest full backup is %s day old — download it or create a new one.', 'Latest full backup is %s days old — download it or create a new one.', (int) $backup['age_days'], 'tso-options-tables-cleaner' ), number_format_i18n( (int) $backup['age_days'] ) ),
-			'action_label'  => __( 'Manage backups', 'tso-options-tables-cleaner' ),
-			'action_url'    => $tab_url( 'backup' ),
+			'key'          => 'backup_old_snapshots',
+			'severity'     => 'info',
+			'message'      => sprintf( /* translators: %s: number of items */ _n( 'You keep %s backup of deleted tables that is more than 30 days old — you may be able to delete it.', 'You keep %s backups of deleted tables that are more than 30 days old — you may be able to delete them.', (int) $backup['old_snapshots'], 'tso-options-tables-cleaner' ), number_format_i18n( (int) $backup['old_snapshots'] ) ),
+			'action_label' => __( 'Manage backups', 'tso-options-tables-cleaner' ),
+			'action_url'   => $tab_url( 'backup' ),
+		);
+	}
+
+	if ( ! empty( $backup['old_options_snapshots'] ) ) {
+		$findings[] = array(
+			'key'          => 'backup_old_options_snapshots',
+			'severity'     => 'info',
+			'message'      => sprintf( /* translators: %s: number of items */ _n( 'You keep %s backup of deleted options that is more than 30 days old — you may be able to delete it.', 'You keep %s backups of deleted options that are more than 30 days old — you may be able to delete them.', (int) $backup['old_options_snapshots'], 'tso-options-tables-cleaner' ), number_format_i18n( (int) $backup['old_options_snapshots'] ) ),
+			'action_label' => __( 'Manage backups', 'tso-options-tables-cleaner' ),
+			'action_url'   => $tab_url( 'backup' ),
 		);
 	}
 
@@ -1337,22 +1435,52 @@ function tsootc_status_render_admin_tab( $lang, array $stats, $base_url, $option
 		echo 'critical' === $severity ? '🔴' : ( 'warning' === $severity ? '🟠' : ( 'ok' === $severity ? '🟢' : 'ℹ️' ) );
 		echo '</span>';
 		echo '<span class="tso-status-finding-text">' . esc_html( (string) ( $finding['message'] ?? '' ) ) . '</span>';
-		if ( ! empty( $finding['action_url'] ) && ! empty( $finding['action_label'] ) ) {
+		$has_button    = ! empty( $finding['action_url'] ) && ! empty( $finding['action_label'] );
+		$finding_key   = isset( $finding['key'] ) ? (string) $finding['key'] : '';
+		$can_dismiss   = '' !== $finding_key && in_array( $finding_key, tsootc_status_dismissible_finding_keys(), true );
+		if ( $has_button || $can_dismiss ) {
+			// Button on top, «hide» links underneath: keeps every row aligned in one column.
+			echo '<div class="tso-status-finding-actions">';
+		}
+		if ( $has_button ) {
 			echo '<a class="button button-primary tso-status-finding-btn" href="' . esc_url( (string) $finding['action_url'] ) . '">' . esc_html( (string) $finding['action_label'] ) . '</a>';
 		}
-		$finding_key = isset( $finding['key'] ) ? (string) $finding['key'] : '';
 		// Urgent items and the "all clear" placeholder are not dismissible — everything
 		// else can be hidden for a week (it comes back on its own if still true then).
-		if ( '' !== $finding_key && in_array( $finding_key, tsootc_status_dismissible_finding_keys(), true ) ) {
+		if ( $can_dismiss ) {
 			$dismiss_url = wp_nonce_url(
 				add_query_arg( array( TSOOTC_ADMIN_QUERY_DISMISS_FINDING => $finding_key ), $base_url . '&tab=status' ),
 				tsootc_status_dismiss_nonce_action( $finding_key )
 			);
+			$forever_url = wp_nonce_url(
+				add_query_arg(
+					array(
+						TSOOTC_ADMIN_QUERY_DISMISS_FINDING => $finding_key,
+						TSOOTC_ADMIN_QUERY_DISMISS_FOREVER => '1',
+					),
+					$base_url . '&tab=status'
+				),
+				tsootc_status_dismiss_nonce_action( $finding_key, true )
+			);
+			echo '<span class="tso-status-finding-dismiss-row">';
 			echo '<a class="tso-status-finding-dismiss" href="' . esc_url( $dismiss_url ) . '" title="' . esc_attr( __( 'Hide this notice for 7 days', 'tso-options-tables-cleaner' ) ) . '">' . esc_html( __( 'Hide 7 days', 'tso-options-tables-cleaner' ) ) . '</a>';
+			echo '<a class="tso-status-finding-dismiss" href="' . esc_url( $forever_url ) . '" title="' . esc_attr( __( 'Hide this notice until you restore hidden notices', 'tso-options-tables-cleaner' ) ) . '">' . esc_html( __( 'Hide always', 'tso-options-tables-cleaner' ) ) . '</a>';
+			echo '</span>';
+		}
+		if ( $has_button || $can_dismiss ) {
+			echo '</div>';
 		}
 		echo '</li>';
 	}
 	echo '</ul>';
+	$hidden_findings = tsootc_status_get_dismissed_findings();
+	if ( ! empty( $hidden_findings ) ) {
+		$restore_url = wp_nonce_url(
+			add_query_arg( array( TSOOTC_ADMIN_QUERY_RESTORE_FINDINGS => '1' ), $base_url . '&tab=status' ),
+			TSOOTC_ADMIN_QUERY_RESTORE_FINDINGS
+		);
+		echo '<p class="tso-desc-sm"><a href="' . esc_url( $restore_url ) . '">' . esc_html( sprintf( /* translators: %s: number of hidden notices */ __( 'Show hidden notices (%s)', 'tso-options-tables-cleaner' ), number_format_i18n( count( $hidden_findings ) ) ) ) . '</a></p>';
+	}
 	echo '</div>';
 
 	if ( $saved_bytes > 0 ) {

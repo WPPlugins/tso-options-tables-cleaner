@@ -195,11 +195,17 @@
 .tso-backup-th-right { text-align:right; }
 .tso-backup-td { padding:10px 16px; font-size:12px; color:#555; }
 .tso-backup-td-file { font-family:monospace; font-size:12px; }
+.tso-backup-opts { margin-top:6px; font-size:12px; }
+.tso-backup-opts summary { cursor:pointer; }
+.tso-backup-opts-list { margin:6px 0 0; padding-left:18px; max-height:180px; overflow:auto; list-style:disc; }
+.tso-backup-opts-list li { margin:0 0 2px; overflow-wrap:anywhere; }
 .tso-backup-td-right { text-align:right; }
 .tso-backup-td-center { text-align:center; }
 .tso-backup-dl-btn { margin-right:4px; }
 .tso-backup-restore-unavail { margin-right:8px; }
-.tso-backup-delete-form { display:inline; }
+.tso-backup-delete-form { display:inline-block; vertical-align:middle; margin:0; }
+.tso-backup-actions-cell .button { margin:0 4px 6px 0; vertical-align:middle; white-space:nowrap; }
+.tso-backup-actions-cell .tso-backup-delete-form .button { margin-right:0; }
 .tso-backup-restore-row { display:none; background:#fff8f0; }
 .tso-backup-restore-row.is-visible { display:table-row; }
 .tso-backup-restore-cell { padding:16px 20px; }
@@ -261,6 +267,10 @@
 .tso-status-finding-dismiss { flex:0 0 auto; font-size:12px; color:#787c82; text-decoration:none; white-space:nowrap; }
 .tso-status-finding-dismiss:hover { color:#d63638; text-decoration:underline; }
 .tso-status-finding-btn + .tso-status-finding-dismiss { margin-left:0; }
+.tso-status-finding-actions { flex:0 0 220px; margin-left:auto; display:flex; flex-direction:column; align-items:stretch; gap:6px; }
+.tso-status-finding-actions .tso-status-finding-btn { margin:0 !important; width:100%; box-sizing:border-box; text-align:center; justify-content:center; }
+.tso-status-finding-dismiss-row { display:flex; justify-content:center; gap:16px; }
+@media (max-width:600px) { .tso-status-finding-actions { flex:1 1 100%; margin-left:0; } }
 .tso-status-footnote { margin-top:4px; }
 .tso-status-metrics-note { margin:-6px 0 14px; text-align:center; max-width:720px; margin-left:auto; margin-right:auto; line-height:1.4; }
 .tso-status-recent { background:#fff; border:1px solid #e2e4e7; border-radius:10px; padding:12px 14px 10px; margin-bottom:12px; }

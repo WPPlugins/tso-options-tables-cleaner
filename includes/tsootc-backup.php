@@ -133,7 +133,7 @@ function tsootc_migrate_uploads_dir_contents( $source_dir, $target_dir ) {
         }
 
         // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-        if ( @rename( $src_path, $dst_path ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
+        if ( @rename( $src_path, $dst_path ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename, WordPress.PHP.NoSilencedErrors.Discouraged -- best-effort move inside the plugin uploads tree; failure falls back to copy
             continue;
         }
 
@@ -171,7 +171,7 @@ function tsootc_migrate_uploads_dir_contents( $source_dir, $target_dir ) {
     }
 
     // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir
-    @rmdir( $source_dir );
+    @rmdir( $source_dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rmdir, WordPress.PHP.NoSilencedErrors.Discouraged -- best-effort removal of an empty plugin-owned folder
 }
 
 /**
@@ -457,7 +457,7 @@ function tsootc_create_backup_file( $tables, $type = 'full_db' ) {
 
     if ( function_exists( 'set_time_limit' ) ) {
         // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- long dumps on shared hosts.
-        @set_time_limit( 300 );
+        @set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, Squiz.PHP.DiscouragedFunctions.Discouraged -- best-effort: the function may be disabled by the host
     }
 
     $sql_out = tsootc_build_sql_backup_for_tables( $tables, $type );
@@ -492,6 +492,175 @@ function tsootc_create_backup_file( $tables, $type = 'full_db' ) {
 }
 
 /**
+ * Create a restore point with the wp_options rows about to be deleted.
+ *
+ * The file is a plugin SQL backup of type "options_snapshot": one INSERT … ON DUPLICATE KEY UPDATE
+ * per option, so restoring it puts the options back without touching any other row or table.
+ * Best effort: callers keep deleting when it cannot be written.
+ *
+ * @param string[] $names Option names about to be deleted.
+ * @return array<string,mixed>|WP_Error {filename, filepath, size_kb, type, tables, table_count, option_count}
+ */
+function tsootc_create_options_snapshot( array $names ) {
+    global $wpdb;
+
+    $names = array_values( array_unique( array_filter( array_map( 'strval', $names ) ) ) );
+    if ( empty( $names ) ) {
+        return new WP_Error( 'tsootc_options_snapshot_empty', __( 'No options selected.', 'tso-options-tables-cleaner' ) );
+    }
+
+    $backup_dir = tsootc_ensure_backup_dir();
+    if ( '' === $backup_dir ) {
+        return new WP_Error(
+            'tsootc_backup_dir_unavailable',
+            __( 'Could not create the backups directory (uploads).', 'tso-options-tables-cleaner' )
+        );
+    }
+
+    $table    = (string) $wpdb->options;
+    $quoted   = tsootc_quote_table_identifier( $table );
+    $filename = sanitize_file_name( 'options-snapshot-' . gmdate( 'Y-m-d-H-i-s' ) . '-' . substr( md5( microtime( true ) . '|' . wp_generate_password( 8, false ) ), 0, 8 ) . '.sql' );
+    $filepath = trailingslashit( $backup_dir ) . $filename;
+
+    // Names that really exist (the header lists them so the Backups tab can show what a snapshot holds).
+    $found_names = array();
+    foreach ( array_chunk( $names, 100 ) as $name_chunk ) {
+        $name_placeholders = implode( ', ', array_fill( 0, count( $name_chunk ), '%s' ) );
+        // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPlaceholder -- count matches $name_chunk
+        $name_sql   = "SELECT option_name FROM {$wpdb->options} WHERE option_name IN ($name_placeholders)";
+        $name_rows  = $wpdb->get_col( $wpdb->prepare( $name_sql, $name_chunk ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+        $found_names = array_merge( $found_names, array_map( 'strval', (array) $name_rows ) );
+    }
+    $found_names = array_values( array_unique( $found_names ) );
+    sort( $found_names, SORT_STRING );
+    if ( empty( $found_names ) ) {
+        return new WP_Error( 'tsootc_options_snapshot_empty', __( 'No options selected.', 'tso-options-tables-cleaner' ) );
+    }
+    // Keep the header line short: the metadata reader only looks at the first 4 KB of the file.
+    $listed_names = array();
+    $listed_len   = 0;
+    foreach ( $found_names as $found_name ) {
+        $listed_len += strlen( (string) wp_json_encode( $found_name ) ) + 1;
+        if ( $listed_len > 2800 ) {
+            break;
+        }
+        $listed_names[] = $found_name;
+    }
+
+    // Own header: the shared builder only knows full_db / table_snapshot, and a wrong type would make a restore replace whole tables.
+    $created_gmt = gmdate( 'Y-m-d H:i:s' );
+    $header      = implode(
+        "\n",
+        array(
+            '-- TSO Options & Tables Cleaner Backup',
+            '-- TSO Options & Tables Cleaner -- Backup created: ' . $created_gmt,
+            '-- TSO Backup Version: 1',
+            '-- TSO Backup Plugin Version: ' . ( defined( 'TSOOTC_VERSION' ) ? TSOOTC_VERSION : '' ),
+            '-- TSO Backup Type: options_snapshot',
+            '-- TSO Backup Scope: selected_options',
+            '-- TSO Backup Tables: ' . $table,
+            '-- TSO Backup Table Count: 1',
+            '-- TSO Backup Created GMT: ' . $created_gmt,
+            '-- TSO Backup User: ' . (int) get_current_user_id(),
+            '-- TSO Backup Option Count: ' . count( $found_names ),
+            '-- TSO Backup Options: ' . wp_json_encode( $listed_names ),
+        )
+    ) . "\n\nSET NAMES utf8mb4;\n\n";
+    if ( false === file_put_contents( $filepath, $header ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- intentional SQL dump write under protected uploads.
+        return new WP_Error( 'tsootc_backup_write_failed', __( 'Could not write the backup file.', 'tso-options-tables-cleaner' ) );
+    }
+
+    $count = 0;
+    foreach ( array_chunk( $names, 100 ) as $chunk ) {
+        $placeholders = implode( ', ', array_fill( 0, count( $chunk ), '%s' ) );
+        // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPlaceholder -- count matches $chunk
+        $select_sql = "SELECT option_name, option_value, autoload FROM {$wpdb->options} WHERE option_name IN ($placeholders)";
+        $rows       = $wpdb->get_results( $wpdb->prepare( $select_sql, $chunk ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+        if ( empty( $rows ) ) {
+            continue;
+        }
+        $lines = '';
+        foreach ( $rows as $row ) {
+            $lines .= 'INSERT INTO ' . $quoted . ' (`option_name`, `option_value`, `autoload`) VALUES ('
+                . tsootc_sql_dump_value( $row['option_name'] ) . ', '
+                . tsootc_sql_dump_value( $row['option_value'] ) . ', '
+                . tsootc_sql_dump_value( $row['autoload'] )
+                . ') ON DUPLICATE KEY UPDATE `option_value` = VALUES(`option_value`), `autoload` = VALUES(`autoload`);' . "\n";
+            ++$count;
+        }
+        file_put_contents( $filepath, $lines, FILE_APPEND ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- intentional SQL dump write under protected uploads.
+    }
+
+    if ( 0 === $count ) {
+        wp_delete_file( $filepath );
+        return new WP_Error( 'tsootc_options_snapshot_empty', __( 'No options selected.', 'tso-options-tables-cleaner' ) );
+    }
+
+    tsootc_prune_options_snapshots( $backup_dir, 30 );
+
+    return array(
+        'filename'     => $filename,
+        'filepath'     => $filepath,
+        'size_kb'      => round( filesize( $filepath ) / 1024, 1 ),
+        'type'         => 'options_snapshot',
+        'tables'       => array( $table ),
+        'table_count'  => 1,
+        'option_count' => $count,
+    );
+}
+
+/**
+ * Keep only the newest options snapshots so the backups folder cannot grow without limit.
+ *
+ * Only files named options-snapshot-*.sql are ever removed.
+ *
+ * @param string $backup_dir Backups directory.
+ * @param int    $keep       Number of snapshots to keep.
+ * @return void
+ */
+function tsootc_prune_options_snapshots( $backup_dir, $keep = 30 ) {
+    $files = glob( trailingslashit( $backup_dir ) . 'options-snapshot-*.sql' );
+    if ( ! is_array( $files ) || count( $files ) <= $keep ) {
+        return;
+    }
+    usort(
+        $files,
+        static function ( $a, $b ) {
+            return (int) filemtime( $b ) - (int) filemtime( $a );
+        }
+    );
+    foreach ( array_slice( $files, (int) $keep ) as $old_file ) {
+        wp_delete_file( $old_file );
+    }
+}
+
+/**
+ * Option names stored in an options snapshot file without a names header (read from its INSERT lines).
+ *
+ * @param string $path Absolute file path.
+ * @return array<int,string>
+ */
+function tsootc_read_options_snapshot_names( $path ) {
+    if ( ! is_string( $path ) || ! is_file( $path ) || (int) filesize( $path ) > 2 * MB_IN_BYTES ) {
+        return array();
+    }
+    $sql = file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- small plugin-owned snapshot under protected uploads.
+    if ( ! is_string( $sql ) || '' === $sql ) {
+        return array();
+    }
+    $names = array();
+    if ( preg_match_all( '~^INSERT INTO\s+\S+\s+\([^)]*\)\s+VALUES\s+\(\'((?:[^\'\\\\]|\\\\.)*)\'~m', $sql, $found ) ) {
+        foreach ( $found[1] as $raw_name ) {
+            $names[] = stripslashes( (string) $raw_name );
+        }
+    }
+    $names = array_values( array_unique( $names ) );
+    sort( $names, SORT_STRING );
+
+    return $names;
+}
+
+/**
  * Read plugin metadata from a SQL backup file.
  *
  * @param string $path Absolute file path.
@@ -509,6 +678,8 @@ function tsootc_get_backup_file_metadata( $path ) {
         'version'     => '',
         'is_legacy'   => false,
         'source'      => 'external',
+        'option_names' => array(),
+        'option_count' => 0,
     );
 
     if ( ! is_string( $path ) || ! file_exists( $path ) || 'sql' !== strtolower( (string) pathinfo( $path, PATHINFO_EXTENSION ) ) ) {
@@ -564,7 +735,22 @@ function tsootc_get_backup_file_metadata( $path ) {
             $meta['table_count'] = absint( $match[1] );
         } elseif ( preg_match( '/^-- TSO Backup Created GMT:\s*(.+)$/', $line, $match ) ) {
             $meta['created_gmt'] = trim( $match[1] );
+        } elseif ( preg_match( '/^-- TSO Backup Option Count:\s*(\d+)$/', $line, $match ) ) {
+            $meta['option_count'] = absint( $match[1] );
+        } elseif ( preg_match( '/^-- TSO Backup Options:\s*(\[.*\])$/', $line, $match ) ) {
+            $decoded = json_decode( $match[1], true );
+            if ( is_array( $decoded ) ) {
+                $meta['option_names'] = array_values( array_filter( array_map( 'strval', array_filter( $decoded, 'is_scalar' ) ), 'strlen' ) );
+            }
         }
+    }
+
+    if ( 'options_snapshot' === $meta['type'] && empty( $meta['option_names'] ) ) {
+        // Snapshots made before the header listed the names: read them from the INSERT lines (small files only).
+        $meta['option_names'] = tsootc_read_options_snapshot_names( $path );
+    }
+    if ( 'options_snapshot' === $meta['type'] && (int) $meta['option_count'] < count( $meta['option_names'] ) ) {
+        $meta['option_count'] = count( $meta['option_names'] );
     }
 
     if ( 'full_db' === $meta['type'] ) {
@@ -574,6 +760,9 @@ function tsootc_get_backup_file_metadata( $path ) {
         $meta['valid']       = true;
         $meta['can_restore'] = true;
     } elseif ( 'table_snapshot' === $meta['type'] && ! empty( $meta['tables'] ) ) {
+        $meta['valid']       = true;
+        $meta['can_restore'] = true;
+    } elseif ( 'options_snapshot' === $meta['type'] && ! empty( $meta['tables'] ) ) {
         $meta['valid']       = true;
         $meta['can_restore'] = true;
     }
@@ -639,7 +828,7 @@ function tsootc_restore_backup_file( $path ) {
     }
     if ( function_exists( 'set_time_limit' ) ) {
         // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- long restores on shared hosts.
-        @set_time_limit( 300 );
+        @set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, Squiz.PHP.DiscouragedFunctions.Discouraged -- best-effort: the function may be disabled by the host
     }
 
     try {
@@ -702,16 +891,23 @@ function tsootc_restore_backup_file( $path ) {
         if ( $wpdb->last_error ) {
             ++$errors;
         }
+        if ( 'options_snapshot' === $meta['type'] && ! $wpdb->last_error && preg_match( '~^INSERT INTO\s+\S+\s+\([^)]*\)\s+VALUES\s+\(\'((?:[^\'\\\\]|\\\\.)*)\'~', $stmt, $opt_match ) ) {
+            wp_cache_delete( stripslashes( $opt_match[1] ), 'options' );
+        }
         ++$count;
         if ( 0 === $count % 1000 ) {
             $wpdb->queries = array();
             if ( function_exists( 'set_time_limit' ) ) {
                 // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- long restores on shared hosts.
-                @set_time_limit( 300 );
+                @set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, Squiz.PHP.DiscouragedFunctions.Discouraged -- best-effort: the function may be disabled by the host
             }
         }
     }
     unset( $file );
+    if ( 'options_snapshot' === $meta['type'] ) {
+        wp_cache_delete( 'alloptions', 'options' );
+        wp_cache_delete( 'notoptions', 'options' );
+    }
     $wpdb->query( 'SET FOREIGN_KEY_CHECKS=1' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
     if ( function_exists( 'tsootc_history_reset_caches' ) ) {
@@ -723,7 +919,12 @@ function tsootc_restore_backup_file( $path ) {
     if ( function_exists( 'tsootc_fragmentation_hint_flush_cache' ) ) {
         tsootc_fragmentation_hint_flush_cache();
     }
-    if ( function_exists( 'tsootc_options_tab_invalidate_cache' ) ) {
+    if ( 'options_snapshot' === $meta['type'] ) {
+        // Only wp_options rows changed: rebuild the options tab, but keep the plugin code-scan index (files on disk are unchanged).
+        if ( function_exists( 'tsootc_options_tab_flush_cache' ) ) {
+            tsootc_options_tab_flush_cache();
+        }
+    } elseif ( function_exists( 'tsootc_options_tab_invalidate_cache' ) ) {
         tsootc_options_tab_invalidate_cache();
     }
 
@@ -745,6 +946,10 @@ function tsootc_get_backup_type_label( $meta ) {
 
     if ( 'table_snapshot' === $type ) {
         return __( 'Table snapshot', 'tso-options-tables-cleaner' );
+    }
+
+    if ( 'options_snapshot' === $type ) {
+        return __( 'Options snapshot', 'tso-options-tables-cleaner' );
     }
 
     if ( 'full_db' === $type && ! empty( $meta['is_legacy'] ) ) {
@@ -881,6 +1086,14 @@ function tsootc_backup_handler() {
         return;
     }
 
+    // The result messages are built here, before the screen switches language: use the plugin language
+    // (CA / ES / EN) now too, otherwise they would be stored in the WordPress language.
+    $tso_ui_locale = function_exists( 'tsootc_get_ui_locale' ) ? tsootc_get_ui_locale() : '';
+    if ( in_array( $tso_ui_locale, array( 'ca', 'es_ES', 'en_US' ), true ) && function_exists( 'switch_to_locale' ) ) {
+        switch_to_locale( $tso_ui_locale );
+        tsootc_load_ui_textdomain( true );
+    }
+
     // Ensure protected uploads dir exists before create (also refreshes .htaccess / web.config).
     if ( 'create_backup' === $action ) {
         tsootc_ensure_backup_dir();
@@ -984,6 +1197,14 @@ function tsootc_backup_handler() {
                     $errors
                 )
                 : __( 'Table snapshot restored successfully. Re-check Extra tables detection if assignments look incomplete.', 'tso-options-tables-cleaner' );
+        } elseif ( isset( $meta['type'] ) && 'options_snapshot' === $meta['type'] ) {
+            $msg_text = $errors
+                ? sprintf(
+                    /* translators: %d: number of errors */
+                    __( 'Options restored with %d error(s).', 'tso-options-tables-cleaner' ),
+                    $errors
+                )
+                : __( 'Options restored successfully.', 'tso-options-tables-cleaner' );
         } else {
             $msg_text = $errors
                 ? sprintf(

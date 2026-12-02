@@ -1,5 +1,18 @@
 (function () {
     'use strict';
+
+    /**
+     * Replace the first %s / %d / %1$s placeholder of a translated template.
+     *
+     * @param {string} tpl Template coming from PHP (gettext).
+     * @param {*}      val Value to insert.
+     * @return {string}
+     */
+    function tsootcFmt(tpl, val) {
+        return String(tpl).replace(/%(?:\d+\$)?[sd]/, function () {
+            return String(val);
+        });
+    }
     var cfg = window.tsootcCronConfig || {};
     var admin = window.tsootcAdminConfig || {};
 
@@ -37,11 +50,11 @@
                         location.reload();
                     }
                 } else {
-                    alert(cfg.error + (res && res.data && res.data.msg ? res.data.msg : ''));
+                    alert(tsootcFmt(cfg.errorFmt || 'Error: %s', res && res.data && res.data.msg ? res.data.msg : ''));
                 }
             })
             .catch(function (err) {
-                alert(cfg.error + err);
+                alert(tsootcFmt(cfg.errorFmt || 'Error: %s', err));
             });
     }
 

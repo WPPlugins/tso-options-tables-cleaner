@@ -1,5 +1,18 @@
 (function () {
     'use strict';
+
+    /**
+     * Replace the first %s / %d / %1$s placeholder of a translated template.
+     *
+     * @param {string} tpl Template coming from PHP (gettext).
+     * @param {*}      val Value to insert.
+     * @return {string}
+     */
+    function tsootcFmt(tpl, val) {
+        return String(tpl).replace(/%(?:\d+\$)?[sd]/, function () {
+            return String(val);
+        });
+    }
     var cfg = window.tsootcOptionsConfig || {};
     var admin = window.tsootcAdminConfig || {};
     var tsootcAjaxUrl = admin.ajaxUrl || '';
@@ -90,6 +103,11 @@
         }
         body.classList.toggle('open');
         headEl.classList.toggle('open');
+        // A manual toggle is the admin's own choice: the search must not undo it.
+        var ownGrp = headEl.closest ? headEl.closest('.tso-plugin-group') : null;
+        if (ownGrp) {
+            ownGrp.removeAttribute('data-tsootc-auto-open');
+        }
     };
 
     var tsootcDeleteQueue = [];
@@ -112,19 +130,37 @@
             grp.style.display = 'none';
             return;
         }
-        var meta = grp.querySelector('.grp-meta');
+        window.tsootcSetGroupCount(grp, rows.length);
+    }
+
+    /**
+     * Rewrite the "N entries · size" counter of a group header with the translated template.
+     * The size comes from the data-size attribute, so the translated text is never parsed.
+     *
+     * @param {HTMLElement} grp   Group element.
+     * @param {number}      count Number of options now in the group.
+     */
+    window.tsootcSetGroupCount = function (grp, count) {
+        var meta = grp ? grp.querySelector('.grp-meta') : null;
         if (!meta) {
             return;
         }
-        var txt = meta.textContent || '';
-        var parts = txt.split('\u00b7');
-        var suffix = parts.length > 1 ? ' \u00b7' + parts.slice(1).join('\u00b7') : '';
-        var word = parts[0].replace(/^\d+\s*/, '').trim();
-        if (!word) {
-            word = cfg.entriesWord || 'entries';
+        var size = meta.getAttribute('data-size');
+        if (size === null) {
+            // Markup without data-size (cached HTML): only swap the leading number.
+            meta.textContent = (meta.textContent || '').replace(/^\d+/, String(count));
+            return;
         }
-        meta.textContent = rows.length + ' ' + word + suffix;
-    }
+        var tpl = count === 1 ? cfg.groupMetaOne : cfg.groupMetaMany;
+        if (!tpl) {
+            tpl = count === 1 ? '%1$s entry \u00b7 %2$s' : '%1$s entries \u00b7 %2$s';
+        }
+        meta.textContent = tpl.replace('%1$s', function () {
+            return String(count);
+        }).replace('%2$s', function () {
+            return size;
+        });
+    };
 
     function tsootcPostOptionDeletes(names, cb) {
         var fd = new FormData();
@@ -153,7 +189,7 @@
                     cb({
                         success: false,
                         data: {
-                            msg: (commonJs().parseErrorPrefix || 'Error: ') + text.substring(0, 200)
+                            msg: tsootcFmt(commonJs().errorFmt || 'Error: %s', text.substring(0, 200))
                         }
                     });
                 }
@@ -161,7 +197,7 @@
             .catch(function (e) {
                 cb({
                     success: false,
-                    data: { msg: (commonJs().networkError || 'Network error: ') + e }
+                    data: { msg: tsootcFmt(commonJs().networkErrorFmt || 'Network error: %s', e) }
                 });
             });
     }
@@ -237,8 +273,7 @@
                 }
             } else {
                 alert(
-                    (commonJs().parseErrorPrefix || 'Error: ') +
-                    (data && data.data ? data.data.msg : (commonJs().unknownShort || '?')) +
+                    tsootcFmt(commonJs().errorFmt || 'Error: %s', data && data.data ? data.data.msg : (commonJs().unknownShort || '?')) +
                     '\n' +
                     (cfg.reloadSync || '')
                 );
@@ -261,10 +296,8 @@
         }
     }
 
+    // Deleting one option needs no confirmation: a restore point (options snapshot) is saved first and can be restored from Backups.
     window.tsootcDeleteOnePost = function (name, confirmMsg, rowId) {
-        if (!confirm(confirmMsg || ((commonJs().deleteOptionPrefix || '\u2757 ') + name + '?'))) {
-            return;
-        }
         var row = rowId ? document.getElementById(rowId) : null;
         if (!row) {
             var all = document.getElementsByClassName('tso-opts-row');
@@ -280,12 +313,49 @@
         tsootcQueueOptionDeletes([name]);
     };
 
+    /**
+     * Whether an option row is out of sight: filtered out by the search / safety filters,
+     * or inside a group body that is currently collapsed.
+     *
+     * @param {HTMLElement|null} row Option row.
+     * @return {boolean}
+     */
+    function tsootcRowIsHidden(row) {
+        if (!row) {
+            return false;
+        }
+        if (row.style.display === 'none') {
+            return true;
+        }
+        var body = row.closest ? row.closest('.tso-plugin-group-body') : null;
+        return !!(body && !body.classList.contains('open'));
+    }
+
+    /**
+     * Checked option checkboxes of a form, ignoring rows hidden by the search / autoload / safety filters or by a collapsed group.
+     * A hidden row can never be acted on: what the admin does not see is never assigned or deleted.
+     *
+     * @param {HTMLElement} form Group form.
+     * @return {HTMLInputElement[]}
+     */
+    function tsootcCheckedVisibleOptions(form) {
+        var out = [];
+        form.querySelectorAll('input[type=checkbox][name="option_names[]"]:checked').forEach(function (c) {
+            var row = c.closest ? c.closest('.tso-opts-row') : null;
+            if (tsootcRowIsHidden(row)) {
+                return;
+            }
+            out.push(c);
+        });
+        return out;
+    }
+
     window.tsootcAssignSelected = function (formId) {
         var f = document.getElementById(formId);
         if (!f) {
             return;
         }
-        var checked = f.querySelectorAll('input[type=checkbox][name="option_names[]"]:checked');
+        var checked = tsootcCheckedVisibleOptions(f);
         if (checked.length === 0) {
             alert(cfg.selectAtLeast || '');
             return;
@@ -310,19 +380,24 @@
         if (!f) {
             return;
         }
-        var checked = f.querySelectorAll('input[type=checkbox][name="option_names[]"]:checked');
+        var checked = tsootcCheckedVisibleOptions(f);
         if (checked.length === 0) {
             alert(cfg.selectAtLeast || '');
-            return;
-        }
-        if (!confirm(tsootcLang.confirmDelete + checked.length + tsootcLang.tablesSelectedPl + '?')) {
             return;
         }
         var names = [];
         checked.forEach(function (c) {
             names.push(c.value);
         });
-        var delBtn = f.closest('.tso-plugin-group') && f.closest('.tso-plugin-group').querySelector('.tso-plugin-group-head button.button');
+        // Show exactly what will be deleted (first names), so a wrong selection is obvious before confirming.
+        var preview = names.slice(0, 12).join('\n') + (names.length > 12 ? '\n\u2026 (+' + (names.length - 12) + ')' : '');
+        var confirmTpl = checked.length === 1
+            ? (tsootcLang.confirmDeleteOptionsOne || 'DELETE %d selected option?')
+            : (tsootcLang.confirmDeleteOptionsMany || 'DELETE %d selected options?');
+        if (!confirm(tsootcFmt(confirmTpl, checked.length) + '\n\n' + preview)) {
+            return;
+        }
+        var delBtn = f.closest('.tso-plugin-group') && f.closest('.tso-plugin-group').querySelector('.tso-plugin-group-head button[data-tso-click="delete-selected"]');
         var prevLbl = delBtn ? delBtn.textContent : '';
         if (delBtn) {
             delBtn.disabled = true;
@@ -342,8 +417,7 @@
                 tsootcShowOptsNotice(msg);
             } else {
                 alert(
-                    (commonJs().parseErrorPrefix || 'Error: ') +
-                    (data && data.data ? data.data.msg : (commonJs().unknownShort || '?')) +
+                    tsootcFmt(commonJs().errorFmt || 'Error: %s', data && data.data ? data.data.msg : (commonJs().unknownShort || '?')) +
                     '\n' +
                     (cfg.reloadSync || '')
                 );
@@ -356,7 +430,13 @@
         if (!f) {
             return;
         }
+        // Only the rows currently shown: rows hidden by a search or filter must stay untouched.
         f.querySelectorAll('input[type=checkbox][name="option_names[]"]').forEach(function (c) {
+            var row = c.closest ? c.closest('.tso-opts-row') : null;
+            if (tsootcRowIsHidden(row)) {
+                c.checked = false;
+                return;
+            }
             c.checked = chk.checked;
         });
     };
@@ -377,12 +457,12 @@
             return;
         }
         if (isOn) {
-            btn.textContent = '🔇 auto';
+            btn.textContent = (cfg && cfg.autoloadLabelOff) || btn.textContent;
             btn.title = btn.getAttribute('data-title-off') || '';
             btn.classList.remove('on');
             btn.setAttribute('data-tso-act', 'option-autoload-off');
         } else {
-            btn.textContent = '🔊 auto';
+            btn.textContent = (cfg && cfg.autoloadLabelOn) || btn.textContent;
             btn.title = btn.getAttribute('data-title-on') || '';
             btn.classList.add('on');
             btn.setAttribute('data-tso-act', 'option-autoload-on');
@@ -390,7 +470,7 @@
     }
 
     window.tsootcAutoloadOff = function (name, rowId) {
-        if (!confirm((cfg.disableAutoloadPrefix || '') + name + '?')) {
+        if (!confirm(tsootcFmt(cfg.disableAutoloadConfirm || 'Disable autoload for %s?', name))) {
             return;
         }
         if (typeof window.tsootcPost !== 'function') {
@@ -401,15 +481,14 @@
                 tsootcUpdateAutoloadRow(rowId, 'no', false);
             } else {
                 alert(
-                    (commonJs().parseErrorPrefix || 'Error: ') +
-                    (data && data.data ? data.data.msg : (commonJs().unknownShort || '?'))
+                    tsootcFmt(commonJs().errorFmt || 'Error: %s', data && data.data ? data.data.msg : (commonJs().unknownShort || '?'))
                 );
             }
         });
     };
 
     window.tsootcAutoloadOn = function (name, rowId) {
-        if (!confirm((cfg.enableAutoloadPrefix || '') + name + '?')) {
+        if (!confirm(tsootcFmt(cfg.enableAutoloadConfirm || 'Enable autoload for %s?', name))) {
             return;
         }
         if (typeof window.tsootcPost !== 'function') {
@@ -420,8 +499,7 @@
                 tsootcUpdateAutoloadRow(rowId, 'yes', true);
             } else {
                 alert(
-                    (commonJs().parseErrorPrefix || 'Error: ') +
-                    (data && data.data ? data.data.msg : (commonJs().unknownShort || '?'))
+                    tsootcFmt(commonJs().errorFmt || 'Error: %s', data && data.data ? data.data.msg : (commonJs().unknownShort || '?'))
                 );
             }
         });
@@ -489,19 +567,36 @@
                 row.style.display = ok ? '' : 'none';
                 if (ok) {
                     anyVisible = true;
+                } else {
+                    // A row that leaves the list can no longer stay selected.
+                    var hiddenChk = row.querySelector('input[type=checkbox][name="option_names[]"]');
+                    if (hiddenChk) {
+                        hiddenChk.checked = false;
+                    }
                 }
             });
 
             grp.style.display = anyVisible ? '' : 'none';
 
-            if (search && groupMatch && anyVisible) {
-                var head = grp.querySelector('.tso-plugin-group-head');
-                var body = grp.querySelector('.tso-plugin-group-body');
-                if (head) {
-                    head.classList.add('open');
-                }
-                if (body) {
+            var head = grp.querySelector('.tso-plugin-group-head');
+            var body = grp.querySelector('.tso-plugin-group-body');
+            if (search && anyVisible) {
+                // Open the group for the search, and remember that the search (not the admin) opened it.
+                if (body && !body.classList.contains('open')) {
+                    grp.setAttribute('data-tsootc-auto-open', '1');
                     body.classList.add('open');
+                    if (head) {
+                        head.classList.add('open');
+                    }
+                }
+            } else if (grp.getAttribute('data-tsootc-auto-open') === '1') {
+                // The search no longer asks for this group: put it back as it was (closed).
+                grp.removeAttribute('data-tsootc-auto-open');
+                if (body) {
+                    body.classList.remove('open');
+                }
+                if (head) {
+                    head.classList.remove('open');
                 }
             }
         });

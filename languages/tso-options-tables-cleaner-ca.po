@@ -995,6 +995,14 @@ msgstr "Snapshot de taula restaurat correctament."
 
 #. translators: %d: number of errors
 #, php-format
+msgid "Options restored with %d error(s)."
+msgstr "Opcions restaurades amb %d error(s)."
+
+msgid "Options restored successfully."
+msgstr "Opcions restaurades correctament."
+
+#. translators: %d: number of errors
+#, php-format
 msgid "Database restored with %d error(s)."
 msgstr "Base de dades restaurada amb %d error(s)."
 
@@ -2657,8 +2665,8 @@ msgstr "Neteja general"
 msgid "Review options"
 msgstr "Revisar opcions"
 
-msgid "Options inventory cache is not ready yet — open wp_options once to complete the diagnosis."
-msgstr "Encara no hi ha inventari d'opcions en memòria cau — obre wp_options per completar el diagnòstic."
+msgid "The wp_options key detection has not been run yet — refresh it to complete the diagnosis."
+msgstr "La detecció de claus de la taula wp_options encara no s'ha executat — actualitza-la per completar el diagnòstic."
 
 msgid "Refresh now"
 msgstr "Actualitza ara"
@@ -3192,3 +3200,226 @@ msgid "%d year"
 msgid_plural "%d years"
 msgstr[0] "%d any"
 msgstr[1] "%d anys"
+
+#, php-format
+msgid "Latest full backup was on %s."
+msgstr "L'última còpia de seguretat completa va ser el %s."
+
+
+msgid "Hide always"
+msgstr "Amaga sempre"
+
+
+msgid "Hide this notice until you restore hidden notices"
+msgstr "Amaga aquest avís fins que restableixis els avisos amagats"
+
+#, php-format
+msgid "Show hidden notices (%s)"
+msgstr "Mostra els avisos amagats (%s)"
+
+#, php-format
+msgid "%s extra table has no plugin identified — review it before deleting anything."
+msgid_plural "%s extra tables have no plugin identified — review them before deleting anything."
+msgstr[0] "%s taula extra no té cap plugin identificat — revisa-la abans d'eliminar res."
+msgstr[1] "%s taules extra no tenen cap plugin identificat — revisa-les abans d'eliminar res."
+
+#, php-format
+msgid "%s extra table shows no sign of being in use."
+msgid_plural "%s extra tables show no sign of being in use."
+msgstr[0] "%s taula extra no mostra senyals d'estar en ús."
+msgstr[1] "%s taules extra no mostren senyals d'estar en ús."
+
+#, php-format
+msgid "Latest full backup was on %2$s (%1$s day ago) — download it or create a new one."
+msgid_plural "Latest full backup was on %2$s (%1$s days ago) — download it or create a new one."
+msgstr[0] "L'última còpia de seguretat completa va ser el %2$s (fa %1$s dia) — descarrega-la o crea'n una de nova."
+msgstr[1] "L'última còpia de seguretat completa va ser el %2$s (fa %1$s dies) — descarrega-la o crea'n una de nova."
+
+#, php-format
+msgid "%s option saved"
+msgid_plural "%s options saved"
+msgstr[0] "%s opció desada"
+msgstr[1] "%s opcions desades"
+
+#, php-format
+msgid "… and %s more"
+msgstr "… i %s més"
+
+#, php-format
+msgid "You keep %s backup of deleted options that is more than 30 days old — you may be able to delete it."
+msgid_plural "You keep %s backups of deleted options that are more than 30 days old — you may be able to delete them."
+msgstr[0] "Tens %s còpia de seguretat d'opcions eliminades de més de 30 dies — potser la pots esborrar."
+msgstr[1] "Tens %s còpies de seguretat d'opcions eliminades de més de 30 dies — potser les pots esborrar."
+
+#, php-format
+msgid "You keep %s backup of deleted tables that is more than 30 days old — you may be able to delete it."
+msgid_plural "You keep %s backups of deleted tables that are more than 30 days old — you may be able to delete them."
+msgstr[0] "Tens %s còpia de seguretat de taules eliminades de més de 30 dies — potser la pots esborrar."
+msgstr[1] "Tens %s còpies de seguretat de taules eliminades de més de 30 dies — potser les pots esborrar."
+
+msgid "Refresh detection"
+msgstr "Actualitza la detecció"
+
+msgid "autoload on"
+msgstr "autoload activat"
+
+msgid "autoload off"
+msgstr "autoload desactivat"
+
+msgid "outlier"
+msgstr "atípica"
+
+msgctxt "autoload toggle button label"
+msgid "auto"
+msgstr "auto"
+
+msgid "WordPress core (legacy, regenerated automatically)"
+msgstr "Nucli de WordPress (heretat, es regenera)"
+
+msgid "Unknown origin (stc_enabled, regenerated automatically)"
+msgstr "Origen desconegut (stc_enabled, es regenera)"
+
+msgid "Select an existing group or create a new one."
+msgstr "Selecciona un grup existent o crea'n un de nou."
+
+msgid "Error saving the assignment."
+msgstr "Error en desar l'assignació."
+
+msgid "Edit assignment"
+msgstr "Editar assignació"
+
+#, php-format
+msgid "%1$s entry · %2$s"
+msgid_plural "%1$s entries · %2$s"
+msgstr[0] "%1$s entrada · %2$s"
+msgstr[1] "%1$s entrades · %2$s"
+
+#, php-format
+msgctxt "Group header counter (JavaScript): one entry"
+msgid "%1$s entry · %2$s"
+msgstr "%1$s entrada · %2$s"
+
+#, php-format
+msgctxt "Group header counter (JavaScript): several entries"
+msgid "%1$s entries · %2$s"
+msgstr "%1$s entrades · %2$s"
+
+#, php-format
+msgctxt "Tables bulk bar: one selected (feminine)"
+msgid "%d selected"
+msgstr "%d seleccionada"
+
+#, php-format
+msgctxt "Tables bulk bar: several selected (feminine)"
+msgid "%d selected"
+msgstr "%d seleccionades"
+
+#, php-format
+msgid "DELETE %d selected option?"
+msgstr "ELIMINAR %d opció seleccionada?"
+
+#, php-format
+msgid "DELETE %d selected options?"
+msgstr "ELIMINAR %d opcions seleccionades?"
+
+#, php-format
+msgid "DELETE %s?"
+msgstr "ELIMINAR %s?"
+
+#, php-format
+msgid "Date: %s"
+msgstr "Data: %s"
+
+#, php-format
+msgid "Site: %s"
+msgstr "Lloc: %s"
+
+#, php-format
+msgid "Could not delete the table: %s"
+msgstr "No s'ha pogut eliminar la taula: %s"
+
+#, php-format
+msgid "Could not delete: %s"
+msgstr "No s'ha pogut eliminar: %s"
+
+#, php-format
+msgid "Deleting this option may affect the plugin."
+msgstr "Eliminar aquesta opció pot afectar el plugin."
+
+#, php-format
+msgid "⚠️ WARNING: the plugin is ACTIVE."
+msgstr "⚠️ AVÍS: el plugin està ACTIU."
+
+#, php-format
+msgid "Deletion blocked"
+msgstr "Eliminació bloquejada"
+
+#, php-format
+msgid "Some selected tables cannot be deleted safely:"
+msgstr "Algunes taules seleccionades no es poden eliminar de manera segura:"
+
+#, php-format
+msgid "Disable autoload for %s?"
+msgstr "Desactivar l'autoload de %s?"
+
+#, php-format
+msgid "Enable autoload for %s?"
+msgstr "Activar l'autoload de %s?"
+
+#, php-format
+msgid "Error deleting table: %s"
+msgstr "Error en eliminar la taula: %s"
+
+#, php-format
+msgid "Error exporting SQL: %s"
+msgstr "Error en exportar SQL: %s"
+
+#, php-format
+msgid "Error: %s"
+msgstr "Error: %s"
+
+#, php-format
+msgid "Network error: %s"
+msgstr "Error de xarxa: %s"
+
+#, php-format
+msgid "Restore point created: %s"
+msgstr "Punt de restauració creat: %s"
+
+#, php-format
+msgid "SQL error: %s"
+msgstr "Error SQL: %s"
+
+#, php-format
+msgid "Some tables were skipped from the export: %s"
+msgstr "Algunes taules s'han omès de l'exportació: %s"
+
+#, php-format
+msgid "ℹ️ Note: %s"
+msgstr "ℹ️ Nota: %s"
+
+#, php-format
+msgid "🔧 Optimization result — %d table processed"
+msgstr "🔧 Resultat de l'optimització — %d taula processada"
+
+#, php-format
+msgid "🔧 Optimization result — %d tables processed"
+msgstr "🔧 Resultat de l'optimització — %d taules processades"
+
+#, php-format
+msgid "%1$d %2$s"
+msgstr "%1$d %2$s"
+
+#, php-format
+msgid "(%s)"
+msgstr "(%s)"
+
+msgid "Options snapshot"
+msgstr "Instantània d'opcions"
+
+msgid "No options selected."
+msgstr "No hi ha cap opció seleccionada."
+
+#, php-format
+msgid "This will put back the options saved in file <strong>%s</strong>. Options with the same name are overwritten; no other option or table is changed."
+msgstr "Això tornarà a posar les opcions guardades al fitxer <strong>%s</strong>. Les opcions amb el mateix nom se sobreescriuen; no es canvia cap altra opció ni taula."

@@ -124,7 +124,8 @@ function tsootc_localize_optimize_table_msg( $lang, $msg_raw ) {
         return __( '🔧 Rebuilt', 'tso-options-tables-cleaner' );
     }
     if ( strpos( strtolower( $msg_raw ), 'note' ) !== false ) {
-        return __( 'ℹ️ Note: ', 'tso-options-tables-cleaner' ) . $msg_raw;
+        /* translators: %s: note text */
+        return sprintf( __( 'ℹ️ Note: %s', 'tso-options-tables-cleaner' ), $msg_raw );
     }
     return $msg_raw;
 }

@@ -314,7 +314,7 @@ function tsootc_page() {
         . esc_html( $tso_donate_label ) . '</a>';
     echo '<div class="tso-lang-switch">';
     echo '<span class="tso-lang-globe">🌐</span>';
-    echo '<a href="' . esc_url( $lang_url_auto ) . '" class="tso-lang-btn' . esc_attr( '' === $tso_lang_pin ? ' is-active' : '' ) . '">AUTO</a>';
+    echo '<a href="' . esc_url( $lang_url_auto ) . '" class="tso-lang-btn' . esc_attr( '' === $tso_lang_pin ? ' is-active' : '' ) . '">' . esc_html__( 'Auto', 'tso-options-tables-cleaner' ) . '</a>';
     echo '<a href="' . esc_url( $lang_url_ca ) . '" class="tso-lang-btn' . esc_attr( 'ca' === $tso_lang_pin ? ' is-active' : '' ) . '">CA</a>';
     echo '<a href="' . esc_url( $lang_url_es ) . '" class="tso-lang-btn' . esc_attr( 'es' === $tso_lang_pin ? ' is-active' : '' ) . '">ES</a>';
     echo '<a href="' . esc_url( $lang_url_en ) . '" class="tso-lang-btn' . esc_attr( 'en' === $tso_lang_pin ? ' is-active' : '' ) . '">EN</a>';
@@ -1012,8 +1012,8 @@ function tsootc_page() {
         echo '</div>';
         echo '<select id="tso-opts-autoload" data-tso-change="filter-opts" class="tso-cron-code">';
         echo '<option value="">' . esc_html( __( 'Autoload: all', 'tso-options-tables-cleaner' ) ) . '</option>';
-        echo '<option value="on"' . ( $filter_autoload === 'on' ? ' selected' : '' ) . '>autoload on</option>';
-        echo '<option value="off"' . ( $filter_autoload === 'off' ? ' selected' : '' ) . '>autoload off</option>';
+        echo '<option value="on"' . ( $filter_autoload === 'on' ? ' selected' : '' ) . '>' . esc_html__( 'autoload on', 'tso-options-tables-cleaner' ) . '</option>';
+        echo '<option value="off"' . ( $filter_autoload === 'off' ? ' selected' : '' ) . '>' . esc_html__( 'autoload off', 'tso-options-tables-cleaner' ) . '</option>';
         echo '</select>';
         echo '<select id="tso-opts-safety" data-tso-change="filter-opts" class="tso-cron-code">';
         echo '<option value="">' . esc_html( __( 'Safety: all', 'tso-options-tables-cleaner' ) ) . '</option>';
@@ -1131,6 +1131,23 @@ function tsootc_page() {
                 usort( $items_all, function( $a, $b ) { return $b->mida - $a->mida; } );
             }
 
+            if ( $filter_uncertain ) {
+                // "Uncertain only": list just the doubtful keys of the group (all of them when the group is flagged as a whole).
+                $uncertain_items = array_values(
+                    array_filter(
+                        $items_all,
+                        static function ( $opt ) {
+                            return ! empty( $opt->tsootc_detect_needs_confirm )
+                                || ( isset( $opt->tsootc_detect_source ) && 'unconfirmed' === (string) $opt->tsootc_detect_source )
+                                || ! empty( $opt->tsootc_detect_outlier );
+                        }
+                    )
+                );
+                if ( ! empty( $uncertain_items ) ) {
+                    $items_all = $uncertain_items;
+                }
+            }
+
             $group_id     = 'grpb-' . md5( $group_name );
             $bulk_form_id = 'bulk-' . $group_id;
             $grp_bytes    = (int) array_sum( array_map( function( $o ) { return intval( $o->mida ); }, $items_all ) );
@@ -1190,6 +1207,9 @@ function tsootc_page() {
                 $wrapper_class = 'tso-plugin-group';
             }
 
+            if ( $filter_uncertain ) {
+                $default_open = true; // The doubtful keys are what was asked for: show them without extra clicks.
+            }
             $head_class = 'tso-plugin-group-head' . ( $default_open ? ' open' : '' );
             $body_class = 'tso-plugin-group-body' . ( $default_open ? ' open' : '' );
 
@@ -1240,7 +1260,10 @@ function tsootc_page() {
                     . esc_html( __( 'Outliers', 'tso-options-tables-cleaner' ) )
                     . '</span>';
             }
-            echo '<span class="grp-meta">' . count( $items_all ) . ' ' . esc_html( __( 'entries', 'tso-options-tables-cleaner' ) ) . ' · ' . esc_html( $grp_fmt ) . '</span>';
+            $grp_count = count( $items_all );
+            /* translators: 1: number of entries, 2: total size (e.g. 12 KB) */
+            $grp_meta = sprintf( _n( '%1$s entry · %2$s', '%1$s entries · %2$s', $grp_count, 'tso-options-tables-cleaner' ), $grp_count, $grp_fmt );
+            echo '<span class="grp-meta" data-size="' . esc_attr( $grp_fmt ) . '">' . esc_html( $grp_meta ) . '</span>';
             if ( $can_delete ) {
                 echo '<button type="button" data-tso-click="assign-selected" data-tso-stop-propagation="1" data-tso-form-id="' . esc_attr( $bulk_form_id ) . '" '
                    . 'class="button button-small tso-btn-primary-outline">'
@@ -1338,8 +1361,12 @@ function tsootc_page() {
                 $auto_badge = '<span class="tso-badge tso-badge-' . esc_attr( (string) $opt->autoload ) . '" title="' . esc_attr( $auto_tip ) . '">' . esc_html( (string) $opt->autoload ) . '</span>';
                 $row_id      = 'row-' . md5( $name );
                 $is_custom   = tsootc_custom_map_get_plugin( $name ) !== null;
-                $del_confirm_active_text = __( '⚠️ WARNING: the plugin is ACTIVE.\nDeleting this option may affect the plugin.\n\nDelete: ', 'tso-options-tables-cleaner' ) . $name . '?';
-                $del_confirm_plain_text  = __( 'DELETE: ', 'tso-options-tables-cleaner' ) . $name . '?';
+                /* translators: %s: option name */
+                $del_confirm_question    = sprintf( __( 'DELETE %s?', 'tso-options-tables-cleaner' ), $name );
+                $del_confirm_active_text = __( '⚠️ WARNING: the plugin is ACTIVE.', 'tso-options-tables-cleaner' ) . "\n"
+                    . __( 'Deleting this option may affect the plugin.', 'tso-options-tables-cleaner' ) . "\n\n"
+                    . $del_confirm_question;
+                $del_confirm_plain_text  = $del_confirm_question;
 
                 echo '<tr class="tso-opts-row" id="' . esc_attr( $row_id ) . '"'
                    . ' data-name="' . esc_attr( $name ) . '"'
@@ -1368,7 +1395,7 @@ function tsootc_page() {
                             . esc_attr(
                                 __( 'Different owner than group', 'tso-options-tables-cleaner' )
                             )
-                            . '">outlier</span>';
+                            . '">' . esc_html__( 'outlier', 'tso-options-tables-cleaner' ) . '</span>';
                     }
                 }
                 if ( ! $is_custom && $group_name === $widgets_group_key && function_exists( 'tsootc_is_wp_core_widget_option' ) && tsootc_is_wp_core_widget_option( $name ) ) {
@@ -1418,18 +1445,20 @@ function tsootc_page() {
                 if ( $row_can_delete && $can_delete ) {
                     $autoload_off_tip = __( 'Disable autoload: this option will not be loaded automatically on every page, freeing memory.', 'tso-options-tables-cleaner' );
                     $autoload_on_tip  = __( 'Enable autoload: load this option on every page again.', 'tso-options-tables-cleaner' );
+                    $autoload_label_off = '🔇 ' . _x( 'auto', 'autoload toggle button label', 'tso-options-tables-cleaner' );
+                    $autoload_label_on  = '🔊 ' . _x( 'auto', 'autoload toggle button label', 'tso-options-tables-cleaner' );
                     if ( $is_autoload ) {
                         echo '<button type="button" class="btn-act autoload" id="autobtn-' . esc_attr( $row_id ) . '"'
                            . ' title="' . esc_attr( $autoload_off_tip ) . '"'
                            . ' data-title-off="' . esc_attr( $autoload_off_tip ) . '"'
                            . ' data-title-on="' . esc_attr( $autoload_on_tip ) . '"'
-                           . ' data-tso-act="option-autoload-off" data-option-name="' . esc_attr( $name ) . '" data-row-id="' . esc_attr( $row_id ) . '">🔇 auto</button>';
+                           . ' data-tso-act="option-autoload-off" data-option-name="' . esc_attr( $name ) . '" data-row-id="' . esc_attr( $row_id ) . '">' . esc_html( $autoload_label_off ) . '</button>';
                     } else {
                         echo '<button type="button" class="btn-act autoload on" id="autobtn-' . esc_attr( $row_id ) . '"'
                            . ' title="' . esc_attr( $autoload_on_tip ) . '"'
                            . ' data-title-off="' . esc_attr( $autoload_off_tip ) . '"'
                            . ' data-title-on="' . esc_attr( $autoload_on_tip ) . '"'
-                           . ' data-tso-act="option-autoload-on" data-option-name="' . esc_attr( $name ) . '" data-row-id="' . esc_attr( $row_id ) . '">🔊 auto</button>';
+                           . ' data-tso-act="option-autoload-on" data-option-name="' . esc_attr( $name ) . '" data-row-id="' . esc_attr( $row_id ) . '">' . esc_html( $autoload_label_on ) . '</button>';
                     }
                     if ( $row_safety === 'active' ) {
                         echo '<button type="button" class="btn-act delete" data-tso-act="option-delete" data-option-name="' . esc_attr( $name ) . '" data-row-id="' . esc_attr( $row_id ) . '" data-confirm-msg="' . esc_attr( $del_confirm_active_text ) . '">🗑️</button>';
@@ -1476,7 +1505,10 @@ function tsootc_page() {
         echo '<div class="tso-plugin-group-head" data-tso-click="toggle-group">';
         echo '<span class="tso-arrow">▶</span>';
         echo '<span class="grp-name">⏳ ' . esc_html( __( 'Transients / Temporary', 'tso-options-tables-cleaner' ) ) . '</span>';
-        echo '<span class="grp-meta">' . count( $transients ) . ' ' . esc_html( __( 'entries', 'tso-options-tables-cleaner' ) ) . ' · ' . esc_html( $trans_fmt ) . '</span>';
+        $trans_count = count( $transients );
+        /* translators: 1: number of entries, 2: total size (e.g. 12 KB) */
+        $trans_meta = sprintf( _n( '%1$s entry · %2$s', '%1$s entries · %2$s', $trans_count, 'tso-options-tables-cleaner' ), $trans_count, $trans_fmt );
+        echo '<span class="grp-meta" data-size="' . esc_attr( $trans_fmt ) . '">' . esc_html( $trans_meta ) . '</span>';
         if ( $n_expired > 0 ) {
             echo '<form method="post" class="tso-m0" data-tso-stop-propagation="form">';
             wp_nonce_field( TSOOTC_NONCE_FORM );
@@ -2557,6 +2589,7 @@ function tsootc_page() {
                 $mtime               = (int) filemtime( $f );
                 $backups[]           = array(
                     'file' => $base,
+                    'ts'   => $mtime,
                     'size' => round( filesize( $f ) / 1024, 1 ),
                     'date' => function_exists( 'wp_date' )
                         ? wp_date( 'd/m/Y H:i', $mtime )
@@ -2565,7 +2598,13 @@ function tsootc_page() {
                 );
             }
         }
-        usort( $backups, function( $a, $b ) { return strcmp( $b['file'], $a['file'] ); } );
+        // Newest first by real file date (the file name prefix differs per type, so sorting by name mixed them up).
+        usort(
+            $backups,
+            function ( $a, $b ) {
+                return ( (int) $b['ts'] <=> (int) $a['ts'] ) ?: strcmp( $b['file'], $a['file'] );
+            }
+        );
 
         // ---- Render ----
         echo $msg_backup; // phpcs:ignore
@@ -2673,7 +2712,7 @@ function tsootc_page() {
                 $backup_type_note = ! empty( $bk_meta['valid'] )
                     ? __( 'Generated by this plugin', 'tso-options-tables-cleaner' )
                     : __( 'Restore unavailable', 'tso-options-tables-cleaner' );
-                if ( isset( $bk_meta['type'] ) && 'table_snapshot' === $bk_meta['type'] && ! empty( $bk_meta['tables'] ) ) {
+                if ( isset( $bk_meta['type'] ) && in_array( $bk_meta['type'], array( 'table_snapshot', 'options_snapshot' ), true ) && ! empty( $bk_meta['tables'] ) ) {
                     $backup_scope = implode( ', ', array_map( 'strval', $bk_meta['tables'] ) );
                 } elseif ( isset( $bk_meta['type'] ) && 'full_db' === $bk_meta['type'] ) {
                     $backup_scope = __( 'Entire database', 'tso-options-tables-cleaner' );
@@ -2688,7 +2727,25 @@ function tsootc_page() {
                 echo '</td>';
                 echo '<td class="tso-backup-td tso-backup-td-file" data-label="' . esc_attr( $bk_td_lab_file ) . '">' . esc_html( $bk['file'] ) . '</td>';
                 echo '<td class="tso-backup-td" data-label="' . esc_attr( $bk_td_lab_type ) . '"><strong>' . esc_html( $backup_type ) . '</strong><span class="tso-table-muted">' . esc_html( $backup_type_note ) . '</span></td>';
-                echo '<td class="tso-backup-td" data-label="' . esc_attr( $bk_td_lab_tables ) . '">' . esc_html( $backup_scope ) . '</td>';
+                echo '<td class="tso-backup-td" data-label="' . esc_attr( $bk_td_lab_tables ) . '">' . esc_html( $backup_scope );
+                if ( isset( $bk_meta['type'] ) && 'options_snapshot' === $bk_meta['type'] && ! empty( $bk_meta['option_names'] ) && is_array( $bk_meta['option_names'] ) ) {
+                    $opt_total  = max( (int) $bk_meta['option_count'], count( $bk_meta['option_names'] ) );
+                    $opt_shown  = array_map( 'strval', $bk_meta['option_names'] );
+                    $opt_hidden = $opt_total - count( $opt_shown );
+                    /* translators: %s: number of options saved in the snapshot */
+                    $opt_summary = sprintf( _n( '%s option saved', '%s options saved', $opt_total, 'tso-options-tables-cleaner' ), number_format_i18n( $opt_total ) );
+                    echo '<details class="tso-backup-opts"><summary>' . esc_html( $opt_summary ) . '</summary><ul class="tso-backup-opts-list">';
+                    foreach ( $opt_shown as $opt_name ) {
+                        echo '<li><code>' . esc_html( $opt_name ) . '</code></li>';
+                    }
+                    if ( $opt_hidden > 0 ) {
+                        /* translators: %s: number of option names not listed */
+                        $opt_more = sprintf( __( '… and %s more', 'tso-options-tables-cleaner' ), number_format_i18n( $opt_hidden ) );
+                        echo '<li>' . esc_html( $opt_more ) . '</li>';
+                    }
+                    echo '</ul></details>';
+                }
+                echo '</td>';
                 echo '<td class="tso-backup-td tso-backup-td-right" data-label="' . esc_attr( $bk_td_lab_size ) . '">' . esc_html( $bk['size'] ) . ' KB</td>';
                 echo '<td class="tso-backup-td tso-backup-td-center" data-label="' . esc_attr( $bk_td_lab_date ) . '">' . esc_html( $bk['date'] ) . '</td>';
                 echo '<td class="tso-backup-td tso-backup-td-center tso-backup-actions-cell" data-label="' . esc_attr( $bk_td_lab_action ) . '">';
@@ -2727,7 +2784,13 @@ function tsootc_page() {
                     echo '<div class="tso-backup-restore-box">';
                     echo '<strong class="tso-backup-restore-warn">⚠️ ' . esc_html( __( 'IRREVERSIBLE RESTORE', 'tso-options-tables-cleaner' ) ) . '</strong><br>';
 
-                    if ( isset( $bk_meta['type'] ) && 'table_snapshot' === $bk_meta['type'] ) {
+                    if ( isset( $bk_meta['type'] ) && 'options_snapshot' === $bk_meta['type'] ) {
+                        $restore_p = sprintf(
+                            /* translators: %s: backup file name */
+                            __( 'This will put back the options saved in file <strong>%s</strong>. Options with the same name are overwritten; no other option or table is changed.', 'tso-options-tables-cleaner' ),
+                            esc_html( (string) $bk['file'] )
+                        );
+                    } elseif ( isset( $bk_meta['type'] ) && 'table_snapshot' === $bk_meta['type'] ) {
                         $restore_p = sprintf(
                             /* translators: %s: comma-separated table names */
                             __( 'This snapshot will restore only these tables: <strong>%s</strong>. Existing versions of these tables will be overwritten.', 'tso-options-tables-cleaner' ),

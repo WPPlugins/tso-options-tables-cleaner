@@ -1,5 +1,18 @@
 (function () {
     'use strict';
+
+    /**
+     * Replace the first %s / %d / %1$s placeholder of a translated template.
+     *
+     * @param {string} tpl Template coming from PHP (gettext).
+     * @param {*}      val Value to insert.
+     * @return {string}
+     */
+    function tsootcFmt(tpl, val) {
+        return String(tpl).replace(/%(?:\d+\$)?[sd]/, function () {
+            return String(val);
+        });
+    }
     var admin = window.tsootcAdminConfig || {};
     var hist = window.tsootcHistoryConfig || {};
     var tsootcCommonJs = admin.common || {};
@@ -26,7 +39,7 @@
         });
         if (typeof window.tsootcPost !== 'function') {
             tsootcHistoryRestoreClearButtons();
-            alert((tsootcCommonJs.parseErrorPrefix || 'Error: ') + (tsootcCommonJs.unknownLong || 'AJAX helper missing'));
+            alert(tsootcFmt(tsootcCommonJs.errorFmt || 'Error: %s', tsootcCommonJs.unknownLong || 'AJAX helper missing'));
             return;
         }
         window.tsootcPost('tsootc_clear_history', {}, function (data) {
@@ -37,7 +50,7 @@
             }
             tsootcHistoryRestoreClearButtons();
             var err = data && data.data && data.data.msg ? data.data.msg : tsootcCommonJs.unknownLong || 'Error';
-            alert((tsootcCommonJs.parseErrorPrefix || '') + err);
+            alert(tsootcFmt(tsootcCommonJs.errorFmt || 'Error: %s', err));
         });
     };
 

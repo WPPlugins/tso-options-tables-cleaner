@@ -75,6 +75,8 @@ define( 'TSOOTC_ADMIN_QUERY_DOWNLOAD_LEGACY', 'tso_download' );
 define( 'TSOOTC_ADMIN_QUERY_REFRESH', 'tsootc_refresh' );
 define( 'TSOOTC_ADMIN_QUERY_REFRESH_LEGACY', 'tso_refresh' );
 define( 'TSOOTC_ADMIN_QUERY_DISMISS_FINDING', 'tsootc_dismiss_finding' );
+define( 'TSOOTC_ADMIN_QUERY_DISMISS_FOREVER', 'tsootc_dismiss_forever' );
+define( 'TSOOTC_ADMIN_QUERY_RESTORE_FINDINGS', 'tsootc_restore_findings' );
 define( 'TSOOTC_ADMIN_QUERY_STATUS_REFRESH', 'tsootc_status_refresh' );
 
 /**
@@ -1207,15 +1209,57 @@ function tsootc_load_ui_textdomain( $force = false ) {
 		unload_textdomain( $domain );
 		$mofile = TSOOTC_PATH . 'languages/' . $domain . '-' . $locale . '.mo';
 		if ( is_readable( $mofile ) ) {
-			load_textdomain( $domain, $mofile, $locale );
+			// WordPress 6.5+ keeps each catalog under the locale given here and __() reads the
+			// active WordPress locale. Registering the bundled file under the locale in use
+			// (the file still decides the language) keeps it visible before and after any
+			// switch_to_locale(), e.g. while assets and AJAX messages are built.
+			$lookup = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+			if ( ! is_string( $lookup ) || '' === $lookup ) {
+				$lookup = $locale;
+			}
+			load_textdomain( $domain, $mofile, $lookup );
 		}
 	} elseif ( 'en_US' === $locale ) {
 		// Not reloadable: the source text is English, so no language pack may take over.
 		unload_textdomain( $domain );
 	}
+	// unload_textdomain() does nothing while the domain is not loaded yet, and WordPress would then load
+	// the site language pack the first time a string is translated. English must stay on the source text.
+	tsootc_english_catalog_lock( 'en_US' === $locale );
 	return $locale;
 }
 add_action( 'init', 'tsootc_load_ui_textdomain', 1 );
+
+/**
+ * Keep WordPress from loading a language pack of this plugin while English is the interface language.
+ *
+ * @param bool|null $lock True to block the loading, false to allow it, null to only read the state.
+ * @return bool
+ */
+function tsootc_english_catalog_lock( $lock = null ) {
+	static $locked = false;
+	if ( null !== $lock ) {
+		$locked = (bool) $lock;
+		if ( $locked && ! has_filter( 'override_load_textdomain', 'tsootc_block_textdomain_loading' ) ) {
+			add_filter( 'override_load_textdomain', 'tsootc_block_textdomain_loading', 10, 2 );
+		}
+	}
+	return $locked;
+}
+
+/**
+ * Filter callback: skip loading a catalog for this plugin while English is forced.
+ *
+ * @param bool   $override Whether loading is already overridden.
+ * @param string $domain   Text domain.
+ * @return bool
+ */
+function tsootc_block_textdomain_loading( $override, $domain ) {
+	if ( 'tso-options-tables-cleaner' === $domain && tsootc_english_catalog_lock() ) {
+		return true;
+	}
+	return $override;
+}
 
 /**
  * Persist the admin UI language preference for a user.
